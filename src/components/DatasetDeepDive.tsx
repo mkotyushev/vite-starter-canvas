@@ -43,13 +43,15 @@ const MODEL_PAIRS: Array<{
   baseKey: string;
   bestKey: string;
   color: string;
+  textColor?: string;
 }> = [
   {
     id: "bolt_think",
     label: "Nemotron-Bolt (Think)",
     baseKey: "bolt_base_think",
     bestKey: "bolt_e066_r2_think",
-    color: "#1B6B4A",
+    color: "#76B900",
+    textColor: "#4B7700",
   },
   {
     id: "bolt_nothink",
@@ -272,7 +274,7 @@ function DeepDiveExampleCard({
             className="rounded px-1.5 py-0.5 font-semibold"
             style={{
               backgroundColor: `${activePair.color}1c`,
-              color: activePair.color,
+              color: activePair.textColor ?? activePair.color,
             }}
           >
             Recipe {fPct}%
@@ -309,7 +311,7 @@ function DeepDiveExampleCard({
                 onChange={(e) => setShowRecipe(e.target.checked)}
                 className="accent-bolt"
               />
-              <span style={{ color: activePair.color }}>Recipe ({rBest?.num_pred ?? 0})</span>
+              <span style={{ color: activePair.textColor ?? activePair.color }}>Recipe ({rBest?.num_pred ?? 0})</span>
             </label>
           </div>
           <div className="flex items-center gap-1.5 text-[10px] text-muted-foreground">

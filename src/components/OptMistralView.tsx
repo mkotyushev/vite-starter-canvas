@@ -18,10 +18,10 @@ export function OptMistralView({ markdown, data }: OptMistralViewProps) {
             Headline · SFT Step Time (12 pts)
           </div>
           <div className="mt-1.5 flex items-baseline gap-2">
-            <span className="font-mono text-2xl font-semibold text-cobalt">
+            <span className="font-mono text-2xl font-semibold text-bolt">
               {data.headline.gain.toFixed(4)}x
             </span>
-            <span className="font-mono text-xs text-cobalt">+29.14%</span>
+            <span className="font-mono text-xs text-bolt">+29.14%</span>
           </div>
           <div className="mt-1 font-mono text-[11px] text-muted-foreground">
             {data.headline.baseline_tps.toLocaleString()} → {data.headline.head_tps.toLocaleString()} tok/s/GPU
@@ -78,7 +78,7 @@ export function OptMistralView({ markdown, data }: OptMistralViewProps) {
               href={`https://github.com/whitecircle/halo/tree/${data.base_commit}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="normal-case text-cobalt underline decoration-cobalt/40 underline-offset-2 transition hover:text-bolt hover:decoration-bolt"
+              className="normal-case text-muted-foreground underline decoration-border underline-offset-2 transition hover:text-bolt hover:decoration-bolt"
             >
               base {data.base_commit.slice(0, 8)}
             </a>
@@ -87,7 +87,7 @@ export function OptMistralView({ markdown, data }: OptMistralViewProps) {
               href={`https://github.com/mkotyushev/halo/tree/${data.head_commit}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="normal-case text-cobalt underline decoration-cobalt/40 underline-offset-2 transition hover:text-bolt hover:decoration-bolt"
+              className="normal-case text-muted-foreground underline decoration-border underline-offset-2 transition hover:text-bolt hover:decoration-bolt"
             >
               head {data.head_commit.slice(0, 8)}
             </a>
@@ -118,7 +118,7 @@ export function OptMistralView({ markdown, data }: OptMistralViewProps) {
                 <div className="sm:col-span-5">
                   <div className="relative h-6 w-full overflow-hidden rounded-sm bg-paper-warm">
                     <div
-                      className="flex h-full items-center rounded-sm bg-cobalt/88 px-2.5 font-mono text-[11px] font-semibold text-white transition-all"
+                      className="flex h-full items-center rounded-sm bg-bolt/88 px-2.5 font-mono text-[11px] font-semibold text-white transition-all"
                       style={{ width: `${pct}%` }}
                     >
                       {stage.speedup.toFixed(2)}x
@@ -178,10 +178,10 @@ export function OptMistralView({ markdown, data }: OptMistralViewProps) {
                     <td className="px-3 py-1.5 text-right font-semibold text-foreground">
                       {pt.head_tps.toFixed(1)}
                     </td>
-                    <td className="py-1.5 pr-1 pl-3 text-right font-semibold tabular-nums text-cobalt whitespace-nowrap">
+                    <td className="py-1.5 pr-1 pl-3 text-right font-semibold tabular-nums text-bolt whitespace-nowrap">
                       {pt.speedup.toFixed(4)}x
                     </td>
-                    <td className="py-1.5 pr-3 pl-0.5 text-right font-semibold tabular-nums text-cobalt whitespace-nowrap">
+                    <td className="py-1.5 pr-3 pl-0.5 text-right font-semibold tabular-nums text-bolt whitespace-nowrap">
                       ({pt.speedup >= 1 ? "+" : ""}
                       {((pt.speedup - 1) * 100).toFixed(2)}%)
                     </td>
@@ -202,10 +202,10 @@ export function OptMistralView({ markdown, data }: OptMistralViewProps) {
                 <td className="px-3 py-2 font-sans">Geometric mean (12 pts)</td>
                 <td className="px-3 py-2 text-right">{data.headline.baseline_tps.toFixed(1)}</td>
                 <td className="px-3 py-2 text-right">{data.headline.head_tps.toFixed(1)}</td>
-                <td className="py-2 pr-1 pl-3 text-right tabular-nums text-cobalt whitespace-nowrap">
+                <td className="py-2 pr-1 pl-3 text-right tabular-nums text-bolt whitespace-nowrap">
                   {data.headline.gain.toFixed(4)}x
                 </td>
-                <td className="py-2 pr-3 pl-0.5 text-right tabular-nums text-cobalt whitespace-nowrap">
+                <td className="py-2 pr-3 pl-0.5 text-right tabular-nums text-bolt whitespace-nowrap">
                   (+{((data.headline.gain - 1) * 100).toFixed(2)}%)
                 </td>
                 <td className="px-3 py-2 text-right">
@@ -225,7 +225,7 @@ export function OptMistralView({ markdown, data }: OptMistralViewProps) {
             <div key={cf.row} className="rounded border border-border/80 bg-paper-warm/70 p-3">
               <div className="flex items-center justify-between gap-2">
                 <span className="font-mono text-xs font-semibold text-foreground">{cf.row}</span>
-                <span className="font-mono text-xs font-semibold text-cobalt">{cf.gain.toFixed(4)}x</span>
+                <span className="font-mono text-xs font-semibold text-bolt">{cf.gain.toFixed(4)}x</span>
               </div>
               <div className="mt-0.5 font-mono text-[10.5px] text-muted-foreground">
                 {cf.hardware} · {cf.scope}

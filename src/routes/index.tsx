@@ -191,7 +191,7 @@ function ResearchMonographPage() {
                 onClick={() => selectTopTab("ft-nemotron")}
                 className={`inline-flex items-center gap-2 rounded-sm px-3.5 py-2 text-xs font-semibold transition ${
                   topTab === "ft-nemotron"
-                    ? "bg-bolt text-white shadow-2xs"
+                    ? "bg-nvidia text-[#141914] shadow-2xs"
                     : "text-foreground/80 hover:text-foreground"
                 }`}
               >
@@ -199,7 +199,7 @@ function ResearchMonographPage() {
                 <span>ft-nemotron</span>
                 <span
                   className={`hidden font-mono text-[10px] sm:inline ${
-                    topTab === "ft-nemotron" ? "text-white/80" : "text-muted-foreground"
+                    topTab === "ft-nemotron" ? "text-[#141914]/75" : "text-muted-foreground"
                   }`}
                 >
                   Post-Training
@@ -211,7 +211,7 @@ function ResearchMonographPage() {
                 onClick={() => selectTopTab("opt-mistral")}
                 className={`inline-flex items-center gap-2 rounded-sm px-3.5 py-2 text-xs font-semibold transition ${
                   topTab === "opt-mistral"
-                    ? "bg-cobalt text-white shadow-2xs"
+                    ? "bg-mistral-gold text-[#1A1815] shadow-2xs"
                     : "text-foreground/80 hover:text-foreground"
                 }`}
               >
@@ -219,7 +219,7 @@ function ResearchMonographPage() {
                 <span>opt-mistral</span>
                 <span
                   className={`hidden font-mono text-[10px] sm:inline ${
-                    topTab === "opt-mistral" ? "text-white/80" : "text-muted-foreground"
+                    topTab === "opt-mistral" ? "text-[#1A1815]/75" : "text-muted-foreground"
                   }`}
                 >
                   Optimization
@@ -292,7 +292,7 @@ function ResearchMonographPage() {
                   href={`https://github.com/whitecircle/halo/tree/${optMistral?.base_commit ?? OPT_BASE_SHA}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-cobalt underline decoration-cobalt/40 underline-offset-2 transition hover:text-bolt hover:decoration-bolt"
+                  className="underline decoration-border underline-offset-2 transition hover:text-bolt hover:decoration-bolt"
                 >
                   {(optMistral?.base_commit ?? OPT_BASE_SHA).slice(0, 8)}
                 </a>
@@ -301,7 +301,7 @@ function ResearchMonographPage() {
                   href={`https://github.com/mkotyushev/halo/tree/${optMistral?.head_commit ?? OPT_HEAD_SHA}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-cobalt underline decoration-cobalt/40 underline-offset-2 transition hover:text-bolt hover:decoration-bolt"
+                  className="underline decoration-border underline-offset-2 transition hover:text-bolt hover:decoration-bolt"
                 >
                   {(optMistral?.head_commit ?? OPT_HEAD_SHA).slice(0, 8)}
                 </a>

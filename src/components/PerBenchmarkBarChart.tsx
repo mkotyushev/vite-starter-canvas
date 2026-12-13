@@ -190,12 +190,12 @@ export function PerBenchmarkBarChart({ overview, onSelectTask }: PerBenchmarkBar
             <span className="inline-block h-2.5 w-3.5 rounded-[1px] bg-foreground/75" />
             Base
           </span>
-          <span className="inline-flex items-center gap-1.5 text-[#15803D]">
+          <span className="inline-flex items-center gap-1.5 text-bolt">
             <span
-              className="inline-block h-2.5 w-3.5 rounded-[1px] border border-dashed border-[#16A34A]"
+              className="inline-block h-2.5 w-3.5 rounded-[1px] border border-dashed border-bolt"
               style={{
                 backgroundImage:
-                  "repeating-linear-gradient(45deg, rgba(22,163,74,0.34) 0px, rgba(22,163,74,0.34) 2px, rgba(34,197,94,0.12) 2px, rgba(34,197,94,0.12) 5px)",
+                  "repeating-linear-gradient(45deg, rgba(27,107,74,0.34) 0px, rgba(27,107,74,0.34) 2px, rgba(27,107,74,0.10) 2px, rgba(27,107,74,0.10) 5px)",
               }}
             />
             +Recipe gain
@@ -247,8 +247,8 @@ export function PerBenchmarkBarChart({ overview, onSelectTask }: PerBenchmarkBar
               patternUnits="userSpaceOnUse"
               patternTransform="rotate(42)"
             >
-              <rect width="5" height="5" fill="#22C55E" fillOpacity="0.22" />
-              <line x1="0" y1="0" x2="0" y2="5" stroke="#16A34A" strokeWidth="1.9" strokeOpacity="0.74" />
+              <rect width="5" height="5" fill="#1B6B4A" fillOpacity="0.18" />
+              <line x1="0" y1="0" x2="0" y2="5" stroke="#1B6B4A" strokeWidth="1.9" strokeOpacity="0.82" />
             </pattern>
             <pattern
               id="pb-gain-hatch-muted"
@@ -257,8 +257,8 @@ export function PerBenchmarkBarChart({ overview, onSelectTask }: PerBenchmarkBar
               patternUnits="userSpaceOnUse"
               patternTransform="rotate(42)"
             >
-              <rect width="5" height="5" fill="#22C55E" fillOpacity="0.11" />
-              <line x1="0" y1="0" x2="0" y2="5" stroke="#16A34A" strokeWidth="1.6" strokeOpacity="0.42" />
+              <rect width="5" height="5" fill="#1B6B4A" fillOpacity="0.09" />
+              <line x1="0" y1="0" x2="0" y2="5" stroke="#1B6B4A" strokeWidth="1.6" strokeOpacity="0.46" />
             </pattern>
             <pattern
               id="pb-drop-hatch"
@@ -434,7 +434,7 @@ export function PerBenchmarkBarChart({ overview, onSelectTask }: PerBenchmarkBar
                         rx="1"
                       />
 
-                      {/* Dashed hatched gain cap (uniform bright green; bleaker for SAHI*) */}
+                      {/* Dashed hatched gain cap (Botanical Emerald; bleaker for SAHI**) */}
                       {isGain && (
                         <rect
                           x={x + 0.5}
@@ -442,7 +442,7 @@ export function PerBenchmarkBarChart({ overview, onSelectTask }: PerBenchmarkBar
                           width={Math.max(1, barW - 1)}
                           height={Math.max(1.5, yBase - yBest)}
                           fill={muted ? "url(#pb-gain-hatch-muted)" : "url(#pb-gain-hatch)"}
-                          stroke="#16A34A"
+                          stroke="#1B6B4A"
                           strokeOpacity={muted ? 0.52 : 1}
                           strokeWidth="1.2"
                           strokeDasharray="2.5 1.8"
@@ -526,7 +526,7 @@ export function PerBenchmarkBarChart({ overview, onSelectTask }: PerBenchmarkBar
                         : hover.best < hover.base - 0.04
                           ? "#B91C1C"
                           : hover.best > hover.base + 0.04
-                            ? "#15803D"
+                            ? "#1B6B4A"
                             : "#57534E",
                   }}
                 >

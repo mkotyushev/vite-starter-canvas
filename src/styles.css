@@ -41,6 +41,8 @@
   --color-ring-offset-background: var(--background);
 
   --color-bolt: var(--bolt);
+  --color-nvidia: var(--nvidia);
+  --color-mistral-gold: var(--mistral-gold);
   --color-mistral8: var(--mistral8);
   --color-mistral3: var(--mistral3);
   --color-qwen9: var(--qwen9);
@@ -86,6 +88,8 @@
 
   /* Model & track semantic tokens (colorblind-aware print inks) */
   --bolt: oklch(0.45 0.105 158);
+  --nvidia: oklch(0.708 0.195 129.5);
+  --mistral-gold: oklch(0.795 0.168 79);
   --mistral8: oklch(0.55 0.155 36);
   --mistral3: oklch(0.62 0.13 78);
   --qwen9: oklch(0.55 0.008 260);

@@ -149,12 +149,12 @@ export function TierBarChart({ data, onJumpToPerBenchmark }: TierBarChartProps) 
             <span className="inline-block h-2.5 w-3.5 rounded-[1px] bg-foreground/75" />
             Base
           </span>
-          <span className="inline-flex items-center gap-1.5 text-[#15803D]">
+          <span className="inline-flex items-center gap-1.5 text-bolt">
             <span
-              className="inline-block h-2.5 w-3.5 rounded-[1px] border border-dashed border-[#16A34A]"
+              className="inline-block h-2.5 w-3.5 rounded-[1px] border border-dashed border-bolt"
               style={{
                 backgroundImage:
-                  "repeating-linear-gradient(45deg, rgba(22,163,74,0.34) 0px, rgba(22,163,74,0.34) 2px, rgba(34,197,94,0.12) 2px, rgba(34,197,94,0.12) 5px)",
+                  "repeating-linear-gradient(45deg, rgba(27,107,74,0.34) 0px, rgba(27,107,74,0.34) 2px, rgba(27,107,74,0.10) 2px, rgba(27,107,74,0.10) 5px)",
               }}
             />
             +Recipe gain
@@ -189,8 +189,8 @@ export function TierBarChart({ data, onJumpToPerBenchmark }: TierBarChartProps) 
               patternUnits="userSpaceOnUse"
               patternTransform="rotate(42)"
             >
-              <rect width="6" height="6" fill="#22C55E" fillOpacity="0.22" />
-              <line x1="0" y1="0" x2="0" y2="6" stroke="#16A34A" strokeWidth="2.1" strokeOpacity="0.72" />
+              <rect width="6" height="6" fill="#1B6B4A" fillOpacity="0.18" />
+              <line x1="0" y1="0" x2="0" y2="6" stroke="#1B6B4A" strokeWidth="2.1" strokeOpacity="0.82" />
             </pattern>
             <pattern
               id="drop-hatch"
@@ -279,7 +279,7 @@ export function TierBarChart({ data, onJumpToPerBenchmark }: TierBarChartProps) 
                   const isDrop = delta != null && delta <= -0.05;
 
                   const topY = hasBest ? Math.min(yBase, yBest) : yBase;
-                  const isFlagship = model.role === "flagship" && viewMode === "universal";
+                  const isFlagship = model.key === "bolt_think";
 
                   return (
                     <g
@@ -309,7 +309,7 @@ export function TierBarChart({ data, onJumpToPerBenchmark }: TierBarChartProps) 
                         rx="1.5"
                       />
 
-                      {/* Dashed hatched improvement cap (uniform bright green across all models) */}
+                      {/* Dashed hatched improvement cap (Botanical Emerald gain across all models) */}
                       {isGain && (
                         <rect
                           x={x + 0.75}
@@ -317,7 +317,7 @@ export function TierBarChart({ data, onJumpToPerBenchmark }: TierBarChartProps) 
                           width={barW - 1.5}
                           height={Math.max(2, yBase - yBest)}
                           fill="url(#gain-hatch)"
-                          stroke="#16A34A"
+                          stroke="#1B6B4A"
                           strokeWidth="1.5"
                           strokeDasharray="3.5 2.2"
                           rx="1.5"
@@ -361,7 +361,7 @@ export function TierBarChart({ data, onJumpToPerBenchmark }: TierBarChartProps) 
                             x={x + barW / 2}
                             y={topY - 15}
                             textAnchor="middle"
-                            fill={isDrop ? "#B91C1C" : isGain ? "#15803D" : "#57534E"}
+                            fill={isDrop ? "#B91C1C" : isGain ? "#1B6B4A" : "#57534E"}
                             className="font-mono text-[9.5px] font-semibold"
                           >
                             {delta != null
@@ -474,7 +474,7 @@ export function TierBarChart({ data, onJumpToPerBenchmark }: TierBarChartProps) 
                         : hover.best < hover.base - 0.04
                           ? "#B91C1C"
                           : hover.best > hover.base + 0.04
-                            ? "#15803D"
+                            ? "#1B6B4A"
                             : "#57534E",
                   }}
                 >
