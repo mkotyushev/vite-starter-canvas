@@ -1,5 +1,7 @@
 This project reached its final recipe by testing and falsifying heavier alternatives across 68 tracked experiments, `E001–E069`, over seven directions (`D01` through `D07`). Total `ft-nemotron` cloud compute and API spend came to `$349.05`: `$126.65` on Hugging Face Jobs across 13 jobs and `30.3` GPU-hours, `$102.05` on NVIDIA Brev from the `$100` competition grant at `-$2.05` final balance, `$89.35` on Modal ablations and 100k SFT runs, `$25.60` on Nebius AI Cloud from an external `$25` Developer Program grant at `-$0.60` final balance, and `$5.40` in API calls, plus `100+` local RTX 3090 hours at `$0`.
 
+The initial idea was to bring the Vision Foundation Model (e.g. SAM 3) performance into VLM, ideally without much training while preserving the model's general text and multimodal capabilities. The idea got transformed to the final two-stage SFT + RL open-data post-training recipe in Halo, as the initial experiments revealed the limitations of direct vision-encoder surgery. The initial stages of the recipe experiments were focused on the Mistral 3B & 8B models, while the final solution targeted Nemotron-3.5-Bolt-VL-E4B as it provides stronger base performance. See the details below.
+
 ## Directions and major pivots
 
 1. **D01: Diagnosis before training (`E001–E011`):** Convention-swap probes (`E008`) and Oracle Set-of-Mark tests (`E010`) separated coordinate-format errors from perception bottlenecks on Ministral-3-8B. They also motivated building our leak-free fresh `rf-odv2-local` benchmark (`E011`).

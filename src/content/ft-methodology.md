@@ -1,6 +1,6 @@
 ## Open training dataset construction
 
-Every training example in `mkotyushev/halo-bolt-grounding-100k-v2-dual` comes from public open-license Hugging Face datasets with zero proprietary teacher distillation. The base `grounding_100k_v2` corpus (`scripts/before_training/build_grounding_100k.py`) holds 108,850 rows across 78,195 unique images, split into 106,672 train rows and 2,178 image-grouped held-out test rows. Building the full dataset takes 53 minutes on CPU.
+Every training example in `mkotyushev/halo-bolt-grounding-100k-v2-dual` comes from public open-license Hugging Face datasets with zero proprietary teacher distillation. The base `grounding_100k_v2` corpus (`scripts/before_training/build_grounding_100k.py`) holds 108,850 rows across 78,195 unique images, split into 106,672 train rows and 2,178 image-grouped held-out validation rows. Building the full dataset takes 53 minutes on CPU.
 
 | Source corpus | Rows | Role in mixture |
 |---|---:|---|
@@ -27,7 +27,7 @@ Controlled 5k ablations in `E042` showed that unfreezing the vision encoder or u
 
 ### Native discrete resolution buckets for Nemotron-Bolt
 
-Base Bolt-E4B defaults to 280 visual soft tokens. In `halo/data/vlm_render.py`, we unlocked Gemma-4's pretrained discrete soft-token buckets `{280, 560, 1120}` with tight per-batch vision padding and 25% training scale jitter (`E064`, `E065`). Snapping strictly to pretrained discrete buckets avoided a 20+ point out-of-distribution grid distortion seen with continuous intermediate widths.
+Base Bolt-E4B defaults to 280 visual soft tokens. In `halo/data/vlm_render.py`, we unlocked Gemma-4's pretrained discrete soft-token buckets `{280, 560, 1120}` with tight per-batch vision padding and 25% training scale jitter (`E064`, `E065`). Snapping strictly to pretrained discrete buckets avoided a 20+ point out-of-distribution grid distortion observed with continuous intermediate numbers of tokens.
 
 ### Memory-exact single-GPU training
 

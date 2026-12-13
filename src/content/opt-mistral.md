@@ -2,7 +2,7 @@
 
 Our `opt-mistral` submission accelerates Mistral training in Halo from `base_commit` `70cd62be` on Halo 1.3.0 across four pipeline stages: SFT step time and memory, multi-GPU weight loading, CPU data processing, and tokenization. Training behavior and loss trajectories stay within reference tolerances across 33 modified production files in `halo/` (`+5,357 / -245` lines), with zero files touched in `scripts/benchmarks/reference/`.
 
-On the headline 12-point SFT step-time sweep (`ministral-3-8b-sft-full-1gpu`), geometric-mean throughput rises from `10,898.2` to `14,073.5` tokens/s/GPU, a gain of `1.2914x` (`+29.14%`). We ran 3 interleaved repeats per side on `1x B200` (180 GB) across sequence lengths `1k` to `32k` at `batch=1` and the largest batch that fits. All 12 points clear the noise floor with a peak speedup of `1.4046x` at `2k x 32`, while peak allocated VRAM drops from `164.87` GiB to `79.98` GiB (`-84.89` GiB, `-51.5%`).
+On the headline 12-point SFT step-time sweep (`ministral-3-8b-sft-full-1gpu`), geometric-mean throughput rises from `10,898.2` to `14,073.5` tokens/s/GPU, a gain of `1.2914x` (`+29.14%`). We ran 3 interleaved repeats per side on `1 x B200` (180 GB) across sequence lengths `1k` to `32k` at `batch=1` and the largest batch that fits. All 12 points clear the noise floor with a peak speedup of `1.4046x` at `2k x 32`, while peak allocated VRAM drops from `164.87` GiB to `79.98` GiB (`-84.89` GiB, `-51.5%`).
 
 ## Breakdown by stage
 
