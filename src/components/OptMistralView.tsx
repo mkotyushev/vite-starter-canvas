@@ -199,7 +199,7 @@ export function OptMistralView({ markdown, data }: OptMistralViewProps) {
                 );
               })}
               <tr className="border-t-2 border-foreground bg-paper-warm font-semibold">
-                <td className="px-3 py-2 font-sans">Geometric mean (12 pts)</td>
+                <td className="px-3 py-2 font-sans">Geomean (12 pts) / Max VRAM</td>
                 <td className="px-3 py-2 text-right">{data.headline.baseline_tps.toFixed(1)}</td>
                 <td className="px-3 py-2 text-right">{data.headline.head_tps.toFixed(1)}</td>
                 <td className="py-2 pr-1 pl-3 text-right tabular-nums text-bolt whitespace-nowrap">
