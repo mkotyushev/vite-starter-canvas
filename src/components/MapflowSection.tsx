@@ -110,7 +110,7 @@ export function MapflowSection({ data }: MapflowSectionProps) {
       <div className="mt-5">
         <div className="mb-2.5 flex items-baseline justify-between gap-2">
           <h3 className="font-serif text-lg font-medium text-foreground">
-            Illustrative small raster crops (Base vs E066-R2 overlays)
+            Cherry-picked small raster crops (Base vs E066-R2 overlays)
           </h3>
           <span className="font-mono text-[10.5px] text-muted-foreground">
             3 small cropped previews · private GeoTIFFs/GT withheld
@@ -198,9 +198,7 @@ export function MapflowSection({ data }: MapflowSectionProps) {
           onClick={() => setShowAllTasks((v) => !v)}
           className="font-mono text-xs font-medium text-bolt underline underline-offset-4"
         >
-          {showAllTasks
-            ? "Hide 17-class Mapflow breakdown"
-            : "Show full 17-class Mapflow 3-seed score table (13 things + 4 stuff, w/ retries)"}
+          {showAllTasks ? "Hide" : "Show"} full 17-class Mapflow 3-seed score table (13 things + 4 stuff, w/ retries)
         </button>
 
         {showAllTasks && (

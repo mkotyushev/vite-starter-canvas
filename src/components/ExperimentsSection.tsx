@@ -176,7 +176,7 @@ export function ExperimentsSection({ markdown, data }: ExperimentsSectionProps) 
             </div>
           </div>
 
-          {/* 4 Final Model Highlight Cone Buttons + Show All */}
+          {/* 4 Final Model Highlight Cone Buttons + Show All (single clean row; checkbox moved to details box) */}
           <div className="flex flex-wrap items-center gap-2">
             {data.cones.map((cone) => {
               const active = activeConeId === cone.id;
@@ -213,66 +213,71 @@ export function ExperimentsSection({ markdown, data }: ExperimentsSectionProps) 
             <button
               type="button"
               onClick={() => setActiveConeId("all")}
-              className={`rounded border px-2.5 py-1.5 font-mono text-xs transition ${
+              className={`rounded border px-3 py-1.5 font-mono text-xs transition ${
                 activeConeId === "all"
-                  ? "border-foreground bg-secondary font-semibold text-foreground"
-                  : "border-border bg-background text-muted-foreground hover:text-foreground"
+                  ? "border-foreground bg-foreground text-background font-medium"
+                  : "border-border bg-paper-warm text-foreground hover:bg-accent"
               }`}
             >
               Show all
             </button>
-
-            {activeCone && (
-              <label className="ml-auto inline-flex cursor-pointer items-center gap-1.5 font-mono text-[11px] text-muted-foreground">
-                <input
-                  type="checkbox"
-                  checked={compactCone}
-                  onChange={(e) => setCompactCone(e.target.checked)}
-                  className="accent-bolt"
-                />
-                Compact cone only
-              </label>
-            )}
           </div>
 
-          {activeCone ? (
-            <div className="flex flex-wrap items-center justify-between gap-2 rounded border border-border/80 bg-paper-warm/80 px-3 py-2 text-xs">
-              <div>
-                <span className="font-semibold text-foreground">{activeCone.model_name}:</span>{" "}
-                <span className="text-muted-foreground">{activeCone.headline}</span>
-              </div>
-              <span className="font-mono text-[11px] font-semibold" style={{ color: activeCone.color }}>
-                Base: {activeCone.base_node} → Final: {activeCone.target_node}
-              </span>
-            </div>
-          ) : (
-            <div className="flex flex-wrap items-center justify-between gap-2 rounded border border-border/80 bg-paper-warm/80 px-3 py-2 text-[11px]">
-              <div className="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono">
-                {data.cones.map((c) => (
-                  <span key={c.id} className="inline-flex items-center gap-1.5">
-                    <span
-                      className="inline-block h-2.5 w-2.5 rounded-[2px]"
-                      style={{ backgroundColor: c.color }}
-                    />
-                    <span className="font-medium text-foreground">{c.label}:</span>
-                    <span style={{ color: c.color }}>
-                      {c.base_node} → {c.target_node}
-                    </span>
+          {/* Fixed-height Model Details Box (zero vertical shift across all 4 models + Show all) */}
+          <div className="flex min-h-[88px] flex-col justify-between gap-2 rounded border border-border/80 bg-paper-warm/80 px-3.5 py-2.5 text-xs">
+            {activeCone ? (
+              <>
+                <div className="leading-snug">
+                  <span className="font-semibold text-foreground">{activeCone.model_name}:</span>{" "}
+                  <span className="text-muted-foreground">{activeCone.headline}</span>
+                </div>
+                <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border/50 pt-1.5">
+                  <span className="font-mono text-[11px] font-semibold" style={{ color: activeCone.color }}>
+                    Base: {activeCone.base_node} → Final: {activeCone.target_node}
                   </span>
-                ))}
-              </div>
-              <div className="flex items-center gap-3 font-mono text-[10.5px] text-muted-foreground">
-                <span className="inline-flex items-center gap-1">
-                  <span className="inline-block h-2.5 w-4 rounded-[2px] border border-dashed border-foreground" />
-                  BASE
-                </span>
-                <span className="inline-flex items-center gap-1">
-                  <span className="inline-block h-2.5 w-4 rounded-[2px] border-2 border-foreground bg-foreground/15" />
-                  FINAL
-                </span>
-              </div>
-            </div>
-          )}
+                  <label className="inline-flex cursor-pointer items-center gap-1.5 font-mono text-[11px] text-muted-foreground">
+                    <input
+                      type="checkbox"
+                      checked={compactCone}
+                      onChange={(e) => setCompactCone(e.target.checked)}
+                      className="accent-bolt"
+                    />
+                    Compact cone only
+                  </label>
+                </div>
+              </>
+            ) : (
+              <>
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-[11px] leading-snug">
+                  {data.cones.map((c) => (
+                    <span key={c.id} className="inline-flex items-center gap-1.5">
+                      <span
+                        className="inline-block h-2.5 w-2.5 rounded-[2px]"
+                        style={{ backgroundColor: c.color }}
+                      />
+                      <span className="font-medium text-foreground">{c.label}:</span>
+                      <span style={{ color: c.color }}>
+                        {c.base_node} → {c.target_node}
+                      </span>
+                    </span>
+                  ))}
+                </div>
+                <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border/50 pt-1.5 font-mono text-[11px] text-muted-foreground">
+                  <div className="flex items-center gap-3.5 text-[10.5px]">
+                    <span className="inline-flex items-center gap-1.5">
+                      <span className="inline-block h-2.5 w-4 rounded-[2px] border border-dashed border-foreground" />
+                      BASE
+                    </span>
+                    <span className="inline-flex items-center gap-1.5">
+                      <span className="inline-block h-2.5 w-4 rounded-[2px] border-2 border-foreground bg-foreground/15" />
+                      FINAL
+                    </span>
+                  </div>
+                  <span className="text-[11px]">Showing all {data.nodes.length} nodes</span>
+                </div>
+              </>
+            )}
+          </div>
         </div>
 
         {/* Scrollable SVG Swimlane Graph */}

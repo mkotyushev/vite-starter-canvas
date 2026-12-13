@@ -161,7 +161,7 @@ export function OptMistralView({ markdown, data }: OptMistralViewProps) {
                 <th className="px-3 py-2">Point (Seq × Batch)</th>
                 <th className="px-3 py-2 text-right">Base (tok/s/GPU)</th>
                 <th className="px-3 py-2 text-right">Head (tok/s/GPU)</th>
-                <th className="px-3 py-2 text-right">Speedup</th>
+                <th colSpan={2} className="px-3 py-2 text-right">Speedup</th>
                 <th className="px-3 py-2 text-right">Peak Alloc (GiB)</th>
                 <th className="px-3 py-2 text-right">VRAM Δ</th>
               </tr>
@@ -178,8 +178,12 @@ export function OptMistralView({ markdown, data }: OptMistralViewProps) {
                     <td className="px-3 py-1.5 text-right font-semibold text-foreground">
                       {pt.head_tps.toFixed(1)}
                     </td>
-                    <td className="px-3 py-1.5 text-right font-semibold text-cobalt">
-                      {pt.speedup.toFixed(4)}x ({((pt.speedup - 1) * 100).toFixed(1)}%)
+                    <td className="py-1.5 pr-1 pl-3 text-right font-semibold tabular-nums text-cobalt whitespace-nowrap">
+                      {pt.speedup.toFixed(4)}x
+                    </td>
+                    <td className="py-1.5 pr-3 pl-0.5 text-right font-semibold tabular-nums text-cobalt whitespace-nowrap">
+                      ({pt.speedup >= 1 ? "+" : ""}
+                      {((pt.speedup - 1) * 100).toFixed(2)}%)
                     </td>
                     <td className="px-3 py-1.5 text-right text-muted-foreground">
                       {pt.base_alloc_gib.toFixed(1)} → {pt.head_alloc_gib.toFixed(1)}
@@ -198,8 +202,11 @@ export function OptMistralView({ markdown, data }: OptMistralViewProps) {
                 <td className="px-3 py-2 font-sans">Geometric mean (12 pts)</td>
                 <td className="px-3 py-2 text-right">{data.headline.baseline_tps.toFixed(1)}</td>
                 <td className="px-3 py-2 text-right">{data.headline.head_tps.toFixed(1)}</td>
-                <td className="px-3 py-2 text-right text-cobalt">
-                  {data.headline.gain.toFixed(4)}x (+29.14%)
+                <td className="py-2 pr-1 pl-3 text-right tabular-nums text-cobalt whitespace-nowrap">
+                  {data.headline.gain.toFixed(4)}x
+                </td>
+                <td className="py-2 pr-3 pl-0.5 text-right tabular-nums text-cobalt whitespace-nowrap">
+                  (+{((data.headline.gain - 1) * 100).toFixed(2)}%)
                 </td>
                 <td className="px-3 py-2 text-right">
                   max {data.headline.peak_alloc_base_gib.toFixed(1)} → {data.headline.peak_alloc_head_gib.toFixed(1)}

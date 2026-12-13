@@ -1,4 +1,4 @@
-This project reached its final recipe by testing and falsifying heavier alternatives across 68 tracked experiments (`E001–E069`) and seven directions (`D01` through `D07`, `$241` logged experiment compute plus Brev evaluation bursts).
+This project reached its final recipe by testing and falsifying heavier alternatives across 68 tracked experiments, `E001–E069`, over seven directions (`D01` through `D07`). Total `ft-nemotron` cloud compute and API spend came to `$349.05`: `$126.65` on Hugging Face Jobs across 13 jobs and `30.3` GPU-hours, `$102.05` on NVIDIA Brev from the `$100` competition grant at `-$2.05` final balance, `$89.35` on Modal ablations and 100k SFT runs, `$25.60` on Nebius AI Cloud from an external `$25` Developer Program grant at `-$0.60` final balance, and `$5.40` in API calls, plus `100+` local RTX 3090 hours at `$0`.
 
 ## Directions and major pivots
 
