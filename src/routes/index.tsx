@@ -35,7 +35,7 @@ type TopTab = "ft-nemotron" | "opt-mistral";
 type FtSubTab = "overview" | "methodology" | "evals" | "experiments";
 
 const FT_BASE_SHA = "4a6c0a60420262c1da8de11b32277a0d1bc1581b";
-const FT_HEAD_SHA = "943504f9157f376791dcb129546466a79a31e52b";
+const FT_HEAD_SHA = "8bda518b0e52591177f9312cc6c7469355df4e27";
 const OPT_BASE_SHA = "70cd62be9e925056afac9b8fa005bb72573079f8";
 const OPT_HEAD_SHA = "d66903209d0b75fa008aaadb3c0f1b29b0c3b99d";
 
