@@ -171,7 +171,7 @@ export function ExperimentsSection({ markdown, data }: ExperimentsSectionProps) 
                 Directions)
               </div>
               <h2 className="mt-0.5 font-serif text-xl font-medium text-foreground">
-                Highlight causal cone for each final model (Base &amp; Final highlighted)
+                Highlight causal cone for each model (Base &amp; Recipe highlighted)
               </h2>
             </div>
             <div className="font-mono text-[11px] text-muted-foreground">
@@ -236,7 +236,7 @@ export function ExperimentsSection({ markdown, data }: ExperimentsSectionProps) 
                 </div>
                 <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border/50 pt-1.5">
                   <span className="font-mono text-[11px] font-semibold" style={{ color: readableInk(activeCone.color) }}>
-                    Base: {activeCone.base_node} → Final: {activeCone.target_node}
+                    Base: {activeCone.base_node} → Recipe: {activeCone.target_node}
                   </span>
                   <label className="inline-flex cursor-pointer items-center gap-1.5 font-mono text-[11px] text-muted-foreground">
                     <input
@@ -273,7 +273,7 @@ export function ExperimentsSection({ markdown, data }: ExperimentsSectionProps) 
                     </span>
                     <span className="inline-flex items-center gap-1.5">
                       <span className="inline-block h-2.5 w-4 rounded-[2px] border-2 border-foreground bg-foreground/15" />
-                      FINAL
+                      RECIPE
                     </span>
                   </div>
                   <span className="text-[11px]">Showing all {data.nodes.length} nodes</span>
@@ -427,7 +427,7 @@ export function ExperimentsSection({ markdown, data }: ExperimentsSectionProps) 
                       <rect
                         x={x + 6}
                         y={y - 8}
-                        width={isFinal ? 38 : 34}
+                        width={isFinal ? 44 : 34}
                         height={13}
                         rx={3}
                         fill={isFinal ? endpointColor : "#FAF8F3"}
@@ -435,13 +435,13 @@ export function ExperimentsSection({ markdown, data }: ExperimentsSectionProps) 
                         strokeWidth={1.1}
                       />
                       <text
-                        x={x + 6 + (isFinal ? 19 : 17)}
+                        x={x + 6 + (isFinal ? 22 : 17)}
                         y={y + 1.5}
                         textAnchor="middle"
                         fill={isFinal ? pillInk(endpointColor) : readableInk(endpointColor)}
                         className="font-mono text-[8px] font-bold tracking-wide"
                       >
-                        {isFinal ? "FINAL" : "BASE"}
+                        {isFinal ? "RECIPE" : "BASE"}
                       </text>
                     </g>
                   )}
