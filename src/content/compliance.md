@@ -1,4 +1,4 @@
-Team lead: @mkotyushev
+Team lead: @mkotyushev ([X](https://x.com/mkotyushev) · [LinkedIn](https://www.linkedin.com/in/mkotyushev))
 
 ## Platforms used
 
@@ -14,7 +14,7 @@ Team lead: @mkotyushev
 | NVIDIA Brev | `—` | 2x H100 NVL 96 GB for `E068` Bolt Round-2 on-policy VLM-SMPO (`59 min`), all 16 native-resolution Eval v3 / 3-seed / SAHI runs across Bolt, Ministral-8B/3B, and Qwen3.5-9B, plus `E069` Qwen3.5-9B direct SMPO | `~15.5` node-hours (`2x H100 NVL`) |
 | Local RTX 3090 (24 GB) | `—` | Pure-CPU `grounding_100k_v2` dataset build and leak audit, Eval v2 diagnostics, `E064` discrete-bucket root-cause SFT, LoRA composition, GGUF exports, and Mapflow Interactive staging evaluations | `100+` local GPU-hours (`$0`) |
 
-Entered `partner_tracks`: `ft-nemotron` enters `modal`, `nebius`, and `lovable`; `opt-mistral` enters `modal` and `lovable`. `openrouter` and `firecrawl` are disclosed for completeness.
+Entered `partner_tracks`: `ft-nemotron` enters `modal`, `nebius`, and `lovable`; `opt-mistral` enters `modal` and `lovable`. `openrouter` and `firecrawl` are disclosed for completeness. Hugging Face and NVIDIA Brev do not have Best-use `partner_tracks` IDs (they sponsor the `hf` and `nemotron` model tracks), and are listed above for full compute disclosure.
 
 ## Third-party models, datasets, and code
 

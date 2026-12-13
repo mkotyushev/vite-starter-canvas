@@ -139,18 +139,38 @@ function ResearchMonographPage() {
       <header className="border-b border-border bg-card/90 backdrop-blur-xs">
         <div className="h-[3px] w-full bg-foreground" />
         <div className="mx-auto max-w-6xl px-4 py-4 sm:px-6">
-          <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
-            <div>
+          <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between md:gap-4">
+            <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] tracking-wider text-muted-foreground uppercase">
                 <span>White Circle Halo Competition</span>
                 <span>·</span>
                 <span>December 2026</span>
                 <span>·</span>
-                <span>Team lead: @mkotyushev</span>
+                <span>
+                  Team lead: @mkotyushev (
+                  <a
+                    href="https://x.com/mkotyushev"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="underline decoration-border underline-offset-2 transition hover:text-bolt hover:decoration-bolt"
+                  >
+                    X
+                  </a>
+                  {" · "}
+                  <a
+                    href="https://www.linkedin.com/in/mkotyushev"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="underline decoration-border underline-offset-2 transition hover:text-bolt hover:decoration-bolt"
+                  >
+                    LinkedIn
+                  </a>
+                  )
+                </span>
               </div>
-              <h1 className="mt-1 font-serif text-2xl font-medium tracking-tight text-foreground sm:text-[1.75rem]">
+              <h1 className="mt-1 font-serif text-xl font-medium leading-snug tracking-tight text-foreground sm:text-[1.45rem] lg:text-[1.58rem]">
                 {topTab === "ft-nemotron"
-                  ? "Universal Open-Data Dense Vision Grounding on Nemotron-3.5-Bolt-E4B"
+                  ? "Open-Data Dense Vision Grounding on Nemotron-3.5-Bolt-E4B"
                   : "Full-Stack Mistral Training Acceleration in Halo"}
               </h1>
             </div>
@@ -208,7 +228,7 @@ function ResearchMonographPage() {
               href="https://github.com/mkotyushev/halo"
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1 hover:text-foreground"
+              className="inline-flex items-center gap-1 transition hover:text-bolt"
             >
               <GitBranch className="h-3 w-3" /> GitHub Fork (
               {topTab === "ft-nemotron" ? "branch: ft-nemotron" : "branch: opt-mistral"})
@@ -250,7 +270,7 @@ function ResearchMonographPage() {
               href="https://huggingface.co/datasets/mkotyushev/halo-competition-trajectories"
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1 hover:text-foreground"
+              className="inline-flex items-center gap-1 transition hover:text-bolt"
             >
               Agent Trajectories <ExternalLink className="h-2.5 w-2.5 opacity-60" />
             </a>

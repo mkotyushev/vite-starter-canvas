@@ -442,7 +442,7 @@ function AlignedScoreCells({
       <td className="px-0.5 py-1.5 text-center text-muted-foreground/55 select-none">→</td>
       <td
         className={`px-0.5 py-1.5 text-right tabular-nums whitespace-nowrap ${
-          boldRow ? "font-bold text-foreground" : "font-semibold text-foreground"
+          boldRow ? "font-bold text-foreground" : "font-normal text-foreground"
         }`}
       >
         {recipe != null ? recipe.toFixed(2) : "…"}
@@ -591,8 +591,13 @@ export function DatasetDeepDive({ overview }: DatasetDeepDiveProps) {
 
   return (
     <div className="space-y-6">
+      {/* Compact Guide Block at the top of the Evals tab so readers spot Table 1, Deep-Dive & Mapflow */}
+      <aside className="rounded-md border border-border bg-paper-warm/75 px-5 py-3.5">
+        <MarkdownBlock content={ftEvalsIntroMd} className="!text-[0.87rem] [&>p]:!my-0" />
+      </aside>
+
       {/* Section 1: Detailed Per-Dataset Breakdown Table + Per-Benchmark Plot in ONE card */}
-      <section className="rounded-md border border-border bg-card p-5">
+      <section id="table-1-breakdown" className="scroll-mt-6 rounded-md border border-border bg-card p-5">
         <div className="flex flex-wrap items-end justify-between gap-2 border-b border-border/80 pb-3">
           <div>
             <div className="font-mono text-[11px] tracking-wider text-muted-foreground uppercase">
@@ -733,11 +738,6 @@ export function DatasetDeepDive({ overview }: DatasetDeepDiveProps) {
         {/* Per-Benchmark Grouped Bar Plot inside the same Table 1 element */}
         <PerBenchmarkBarChart overview={overview} onSelectTask={jumpToTaskInDeepDive} />
       </section>
-
-      {/* Compact Guide Block directly below Table 1 + Plot so readers spot Deep-Dive & Mapflow */}
-      <aside className="rounded-md border border-border bg-paper-warm/75 px-5 py-3.5">
-        <MarkdownBlock content={ftEvalsIntroMd} className="!text-[0.87rem] [&>p]:!my-0" />
-      </aside>
 
       {/* Section 2: Simplified Dataset Deep-Dive Browser (Base vs Recipe, Mode: All items default) */}
       <section id="dataset-deep-dive" className="scroll-mt-6 rounded-md border border-border bg-card p-5">

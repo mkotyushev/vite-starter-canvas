@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { memo, useMemo, useState } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { Check, Copy, Link2 } from "lucide-react";
@@ -7,6 +7,7 @@ export interface TocHeading {
   id: string;
   level: 2 | 3;
   text: string;
+  line: number;
 }
 
 export function slugifyHeading(raw: string): string {
@@ -22,7 +23,9 @@ export function extractTocHeadings(markdown: string): TocHeading[] {
   const counts = new Map<string, number>();
   let inCodeFence = false;
 
-  for (const line of markdown.split(/\r?\n/)) {
+  const lines = markdown.split(/\r?\n/);
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
     if (line.trim().startsWith("```")) {
       inCodeFence = !inCodeFence;
       continue;
@@ -36,9 +39,36 @@ export function extractTocHeadings(markdown: string): TocHeading[] {
     const n = counts.get(base) ?? 0;
     counts.set(base, n + 1);
     const id = n === 0 ? base : `${base}-${n + 1}`;
-    headings.push({ id, level, text });
+    headings.push({ id, level, text, line: i + 1 });
   }
   return headings;
+}
+
+/**
+ * Pure, immutable line->anchorId lookup computed once from the raw markdown string.
+ * Because it never mutates state during React render, IDs are 100% deterministic
+ * under React 19 StrictMode double-renders, SSR hydration, and re-renders.
+ */
+function buildLineAnchorMap(markdown: string): {
+  headingByLine: Map<number, string>;
+  sectionByLine: Map<number, string>;
+} {
+  const headings = extractTocHeadings(markdown);
+  const headingByLine = new Map<number, string>();
+  const sectionByLine = new Map<number, string>();
+  const totalLines = markdown.split(/\r?\n/).length;
+
+  for (const h of headings) {
+    headingByLine.set(h.line, h.id);
+  }
+
+  let currentSection = "intro";
+  for (let lineNo = 1; lineNo <= totalLines; lineNo++) {
+    const hId = headingByLine.get(lineNo);
+    if (hId) currentSection = hId;
+    sectionByLine.set(lineNo, currentSection);
+  }
+  return { headingByLine, sectionByLine };
 }
 
 function extractNodeText(node: React.ReactNode): string {
@@ -102,7 +132,11 @@ function AnchorLinkButton({
     if (typeof window === "undefined") return;
     const query = anchorBaseQuery ?? window.location.search;
     const url = `${window.location.origin}${window.location.pathname}${query}#${id}`;
-    window.history.replaceState({}, "", `${window.location.pathname}${query}#${id}`);
+    try {
+      window.history.replaceState({}, "", `${window.location.pathname}${query}#${id}`);
+    } catch {
+      // Ignore history restrictions in sandboxed preview frames
+    }
     if (navigator.clipboard) {
       navigator.clipboard.writeText(url).then(() => {
         setCopied(true);
@@ -142,34 +176,19 @@ interface MarkdownBlockProps {
   anchorBaseQuery?: string;
 }
 
-export function MarkdownBlock({
+export const MarkdownBlock = memo(function MarkdownBlock({
   content,
   className = "",
   enableAnchors = false,
   anchorBaseQuery,
 }: MarkdownBlockProps) {
-  // Pure per-render deterministic counter so heading & paragraph IDs match extractTocHeadings() identically.
-  const slugCounts = new Map<string, number>();
-  let currentSection = "intro";
-  let paragraphIdx = 0;
+  const { headingByLine, sectionByLine } = useMemo(
+    () => (enableAnchors ? buildLineAnchorMap(content) : { headingByLine: new Map<number, string>(), sectionByLine: new Map<number, string>() }),
+    [content, enableAnchors],
+  );
 
-  const nextHeadingId = (text: string) => {
-    const base = slugifyHeading(text);
-    const n = slugCounts.get(base) ?? 0;
-    slugCounts.set(base, n + 1);
-    const id = n === 0 ? base : `${base}-${n + 1}`;
-    currentSection = id;
-    paragraphIdx = 0;
-    return id;
-  };
-
-  const nextParagraphId = () => {
-    paragraphIdx += 1;
-    return `${currentSection}-p${paragraphIdx}`;
-  };
-
-  return (
-    <div className={`editorial-prose ${className}`}>
+  const rendered = useMemo(() => {
+    return (
       <ReactMarkdown
         remarkPlugins={[remarkGfm]}
         components={{
@@ -179,10 +198,11 @@ export function MarkdownBlock({
               <table className="!my-0">{children}</table>
             </div>
           ),
-          h2: ({ children }) => {
+          h2: ({ node, children }) => {
             if (!enableAnchors) return <h2>{children}</h2>;
             const text = extractNodeText(children).trim();
-            const id = nextHeadingId(text);
+            const line = node?.position?.start?.line;
+            const id = (line != null ? headingByLine.get(line) : undefined) ?? slugifyHeading(text);
             return (
               <h2 id={id} className="group editorial-anchor-target scroll-mt-6">
                 <span>{children}</span>
@@ -190,10 +210,11 @@ export function MarkdownBlock({
               </h2>
             );
           },
-          h3: ({ children }) => {
+          h3: ({ node, children }) => {
             if (!enableAnchors) return <h3>{children}</h3>;
             const text = extractNodeText(children).trim();
-            const id = nextHeadingId(text);
+            const line = node?.position?.start?.line;
+            const id = (line != null ? headingByLine.get(line) : undefined) ?? slugifyHeading(text);
             return (
               <h3 id={id} className="group editorial-anchor-target scroll-mt-6">
                 <span>{children}</span>
@@ -201,9 +222,11 @@ export function MarkdownBlock({
               </h3>
             );
           },
-          p: ({ children }) => {
+          p: ({ node, children }) => {
             if (!enableAnchors) return <p>{children}</p>;
-            const id = nextParagraphId();
+            const line = node?.position?.start?.line;
+            const sec = (line != null ? sectionByLine.get(line) : undefined) ?? "p";
+            const id = line != null ? `${sec}-L${line}` : `p-${slugifyHeading(extractNodeText(children).slice(0, 24))}`;
             return (
               <p id={id} className="group editorial-anchor-target scroll-mt-8">
                 {children}
@@ -223,7 +246,15 @@ export function MarkdownBlock({
                       e.preventDefault();
                       target.scrollIntoView({ behavior: "smooth", block: "start" });
                       if (typeof window !== "undefined") {
-                        window.history.replaceState({}, "", `${window.location.pathname}${window.location.search}${href}`);
+                        try {
+                          window.history.replaceState(
+                            {},
+                            "",
+                            `${window.location.pathname}${window.location.search}${href}`,
+                          );
+                        } catch {
+                          // Ignore history restrictions inside preview iframes
+                        }
                       }
                     }
                   }}
@@ -242,6 +273,8 @@ export function MarkdownBlock({
       >
         {content}
       </ReactMarkdown>
-    </div>
-  );
-}
+    );
+  }, [content, enableAnchors, anchorBaseQuery, headingByLine, sectionByLine]);
+
+  return <div className={`editorial-prose ${className}`}>{rendered}</div>;
+});

@@ -172,30 +172,30 @@ export function PerBenchmarkBarChart({ overview, onSelectTask }: PerBenchmarkBar
             Base vs. recipe scores across every benchmark in Table 1 order
           </h3>
         </div>
-        <div className="flex flex-wrap items-center gap-3 font-mono text-[11px] text-muted-foreground">
+        <div className="flex flex-wrap items-center gap-3.5 font-mono text-[11px] text-muted-foreground">
           <span className="inline-flex items-center gap-1.5">
             <span className="inline-block h-2.5 w-3.5 rounded-[1px] bg-foreground/75" />
             Base
           </span>
-          <span className="inline-flex items-center gap-1.5">
+          <span className="inline-flex items-center gap-1.5 text-[#15803D]">
             <span
-              className="inline-block h-2.5 w-3.5 rounded-[1px] border border-dashed border-foreground/80"
+              className="inline-block h-2.5 w-3.5 rounded-[1px] border border-dashed border-[#16A34A]"
               style={{
                 backgroundImage:
-                  "repeating-linear-gradient(45deg, rgba(30,30,28,0.22) 0px, rgba(30,30,28,0.22) 2px, transparent 2px, transparent 5px)",
+                  "repeating-linear-gradient(45deg, rgba(22,163,74,0.34) 0px, rgba(22,163,74,0.34) 2px, rgba(34,197,94,0.12) 2px, rgba(34,197,94,0.12) 5px)",
               }}
             />
             +Recipe gain
           </span>
-          <span className="inline-flex items-center gap-1.5">
+          <span className="inline-flex items-center gap-1.5 text-[#B91C1C]">
             <span
-              className="inline-block h-2.5 w-3.5 rounded-[1px] border border-dashed border-[#8a2c20]"
+              className="inline-block h-2.5 w-3.5 rounded-[1px] border border-dashed border-[#DC2626]"
               style={{
                 backgroundImage:
-                  "repeating-linear-gradient(-45deg, rgba(138,44,32,0.35) 0px, rgba(138,44,32,0.35) 2px, transparent 2px, transparent 5px)",
+                  "repeating-linear-gradient(-45deg, rgba(220,38,38,0.36) 0px, rgba(220,38,38,0.36) 2px, rgba(239,68,68,0.12) 2px, rgba(239,68,68,0.12) 5px)",
               }}
             />
-            Drop
+            -Recipe drop
           </span>
         </div>
       </div>
@@ -227,19 +227,16 @@ export function PerBenchmarkBarChart({ overview, onSelectTask }: PerBenchmarkBar
           onMouseLeave={() => setHover(null)}
         >
           <defs>
-            {models.map((m) => (
-              <pattern
-                key={m.key}
-                id={`pb-hatch-${m.key}`}
-                width="5"
-                height="5"
-                patternUnits="userSpaceOnUse"
-                patternTransform="rotate(42)"
-              >
-                <rect width="5" height="5" fill={m.color} fillOpacity="0.16" />
-                <line x1="0" y1="0" x2="0" y2="5" stroke={m.color} strokeWidth="1.9" strokeOpacity="0.65" />
-              </pattern>
-            ))}
+            <pattern
+              id="pb-gain-hatch"
+              width="5"
+              height="5"
+              patternUnits="userSpaceOnUse"
+              patternTransform="rotate(42)"
+            >
+              <rect width="5" height="5" fill="#22C55E" fillOpacity="0.22" />
+              <line x1="0" y1="0" x2="0" y2="5" stroke="#16A34A" strokeWidth="1.9" strokeOpacity="0.74" />
+            </pattern>
             <pattern
               id="pb-drop-hatch"
               width="5"
@@ -247,7 +244,8 @@ export function PerBenchmarkBarChart({ overview, onSelectTask }: PerBenchmarkBar
               patternUnits="userSpaceOnUse"
               patternTransform="rotate(-45)"
             >
-              <line x1="0" y1="0" x2="0" y2="5" stroke="#8a2c20" strokeWidth="1.3" strokeOpacity="0.62" />
+              <rect width="5" height="5" fill="#EF4444" fillOpacity="0.18" />
+              <line x1="0" y1="0" x2="0" y2="5" stroke="#DC2626" strokeWidth="1.6" strokeOpacity="0.74" />
             </pattern>
           </defs>
 
@@ -388,22 +386,22 @@ export function PerBenchmarkBarChart({ overview, onSelectTask }: PerBenchmarkBar
                         rx="1"
                       />
 
-                      {/* Dashed hatched gain cap */}
+                      {/* Dashed hatched gain cap (uniform bright green across all models) */}
                       {isGain && (
                         <rect
                           x={x + 0.5}
                           y={yBest}
                           width={Math.max(1, barW - 1)}
                           height={Math.max(1.5, yBase - yBest)}
-                          fill={`url(#pb-hatch-${model.key})`}
-                          stroke={model.color}
-                          strokeWidth="1.1"
+                          fill="url(#pb-gain-hatch)"
+                          stroke="#16A34A"
+                          strokeWidth="1.2"
                           strokeDasharray="2.5 1.8"
                           rx="1"
                         />
                       )}
 
-                      {/* Honest crimson drop band */}
+                      {/* Honest crimson drop band (uniform red across all models) */}
                       {isDrop && (
                         <rect
                           x={x + 0.5}
@@ -411,8 +409,8 @@ export function PerBenchmarkBarChart({ overview, onSelectTask }: PerBenchmarkBar
                           width={Math.max(1, barW - 1)}
                           height={Math.max(1.5, yBest - yBase)}
                           fill="url(#pb-drop-hatch)"
-                          stroke="#8a2c20"
-                          strokeWidth="1"
+                          stroke="#DC2626"
+                          strokeWidth="1.15"
                           strokeDasharray="2 1.6"
                           rx="1"
                         />
@@ -471,7 +469,13 @@ export function PerBenchmarkBarChart({ overview, onSelectTask }: PerBenchmarkBar
                   className="font-semibold"
                   style={{
                     color:
-                      hover.best != null && hover.best < hover.base ? "#8a2c20" : hover.model.color,
+                      hover.best == null
+                        ? undefined
+                        : hover.best < hover.base - 0.04
+                          ? "#B91C1C"
+                          : hover.best > hover.base + 0.04
+                            ? "#15803D"
+                            : "#57534E",
                   }}
                 >
                   {hover.best != null

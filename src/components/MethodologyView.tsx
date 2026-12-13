@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { ListTree, PanelLeftClose, PanelLeftOpen } from "lucide-react";
 import { extractTocHeadings, MarkdownBlock } from "./MarkdownBlock";
 
@@ -11,17 +11,20 @@ export function MethodologyView({ markdown }: MethodologyViewProps) {
   const headings = useMemo(() => extractTocHeadings(markdown), [markdown]);
   const [activeId, setActiveId] = useState<string>(headings[0]?.id ?? "");
 
+  const scrollToElementId = useCallback((id: string) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.scrollIntoView({ behavior: "smooth", block: "start" });
+  }, []);
+
   // Scroll to deep-linked heading/paragraph hash on mount or hashchange
   useEffect(() => {
     if (typeof window === "undefined") return;
     const scrollToHash = () => {
       const hash = window.location.hash.replace(/^#/, "");
       if (!hash) return;
-      const el = document.getElementById(hash);
-      if (el) {
-        el.scrollIntoView({ behavior: "smooth", block: "start" });
-        if (headings.some((h) => h.id === hash)) setActiveId(hash);
-      }
+      scrollToElementId(hash);
+      if (headings.some((h) => h.id === hash)) setActiveId(hash);
     };
     const timer = window.setTimeout(scrollToHash, 80);
     window.addEventListener("hashchange", scrollToHash);
@@ -29,7 +32,7 @@ export function MethodologyView({ markdown }: MethodologyViewProps) {
       window.clearTimeout(timer);
       window.removeEventListener("hashchange", scrollToHash);
     };
-  }, [headings]);
+  }, [headings, scrollToElementId]);
 
   // Track active visible section in sidebar
   useEffect(() => {
@@ -55,13 +58,17 @@ export function MethodologyView({ markdown }: MethodologyViewProps) {
     return () => observer.disconnect();
   }, [headings]);
 
-  const jumpTo = (id: string) => {
+  const jumpTo = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
+    e.preventDefault();
     setActiveId(id);
-    const el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    scrollToElementId(id);
     if (typeof window !== "undefined") {
-      const url = `${window.location.pathname}?tab=ft-nemotron&sub=methodology#${id}`;
-      window.history.replaceState({}, "", url);
+      try {
+        const url = `${window.location.pathname}?tab=ft-nemotron&sub=methodology#${id}`;
+        window.history.replaceState({}, "", url);
+      } catch {
+        // Ignore history restriction inside sandboxed preview iframes
+      }
     }
   };
 
@@ -108,10 +115,10 @@ export function MethodologyView({ markdown }: MethodologyViewProps) {
               {headings.map((h) => {
                 const active = activeId === h.id;
                 return (
-                  <button
+                  <a
                     key={h.id}
-                    type="button"
-                    onClick={() => jumpTo(h.id)}
+                    href={`#${h.id}`}
+                    onClick={(e) => jumpTo(e, h.id)}
                     className={`block w-full rounded-xs border-l-2 py-1 text-left transition ${
                       h.level === 3 ? "pl-4 text-[11.5px]" : "pl-2.5 text-xs font-medium"
                     } ${
@@ -121,7 +128,7 @@ export function MethodologyView({ markdown }: MethodologyViewProps) {
                     }`}
                   >
                     {h.text}
-                  </button>
+                  </a>
                 );
               })}
             </nav>

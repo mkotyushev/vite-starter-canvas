@@ -144,20 +144,30 @@ export function TierBarChart({ data, onJumpToPerBenchmark }: TierBarChartProps) 
           ))}
         </div>
 
-        <div className="flex items-center gap-3.5 font-mono text-[11px] text-muted-foreground">
+        <div className="flex flex-wrap items-center gap-3.5 font-mono text-[11px] text-muted-foreground">
           <span className="inline-flex items-center gap-1.5">
             <span className="inline-block h-2.5 w-3.5 rounded-[1px] bg-foreground/75" />
             Base
           </span>
-          <span className="inline-flex items-center gap-1.5">
+          <span className="inline-flex items-center gap-1.5 text-[#15803D]">
             <span
-              className="inline-block h-2.5 w-3.5 rounded-[1px] border border-dashed border-foreground/80"
+              className="inline-block h-2.5 w-3.5 rounded-[1px] border border-dashed border-[#16A34A]"
               style={{
                 backgroundImage:
-                  "repeating-linear-gradient(45deg, rgba(30,30,28,0.22) 0px, rgba(30,30,28,0.22) 2px, transparent 2px, transparent 5px)",
+                  "repeating-linear-gradient(45deg, rgba(22,163,74,0.34) 0px, rgba(22,163,74,0.34) 2px, rgba(34,197,94,0.12) 2px, rgba(34,197,94,0.12) 5px)",
               }}
             />
             +Recipe gain
+          </span>
+          <span className="inline-flex items-center gap-1.5 text-[#B91C1C]">
+            <span
+              className="inline-block h-2.5 w-3.5 rounded-[1px] border border-dashed border-[#DC2626]"
+              style={{
+                backgroundImage:
+                  "repeating-linear-gradient(-45deg, rgba(220,38,38,0.36) 0px, rgba(220,38,38,0.36) 2px, rgba(239,68,68,0.12) 2px, rgba(239,68,68,0.12) 5px)",
+              }}
+            />
+            -Recipe drop
           </span>
         </div>
       </div>
@@ -172,19 +182,16 @@ export function TierBarChart({ data, onJumpToPerBenchmark }: TierBarChartProps) 
           onMouseLeave={() => setHover(null)}
         >
           <defs>
-            {data.models.map((m) => (
-              <pattern
-                key={m.key}
-                id={`hatch-${m.key}`}
-                width="6"
-                height="6"
-                patternUnits="userSpaceOnUse"
-                patternTransform="rotate(42)"
-              >
-                <rect width="6" height="6" fill={m.color} fillOpacity="0.14" />
-                <line x1="0" y1="0" x2="0" y2="6" stroke={m.color} strokeWidth="2.1" strokeOpacity="0.62" />
-              </pattern>
-            ))}
+            <pattern
+              id="gain-hatch"
+              width="6"
+              height="6"
+              patternUnits="userSpaceOnUse"
+              patternTransform="rotate(42)"
+            >
+              <rect width="6" height="6" fill="#22C55E" fillOpacity="0.22" />
+              <line x1="0" y1="0" x2="0" y2="6" stroke="#16A34A" strokeWidth="2.1" strokeOpacity="0.72" />
+            </pattern>
             <pattern
               id="drop-hatch"
               width="5"
@@ -192,7 +199,8 @@ export function TierBarChart({ data, onJumpToPerBenchmark }: TierBarChartProps) 
               patternUnits="userSpaceOnUse"
               patternTransform="rotate(-45)"
             >
-              <line x1="0" y1="0" x2="0" y2="5" stroke="#8a2c20" strokeWidth="1.3" strokeOpacity="0.55" />
+              <rect width="5" height="5" fill="#EF4444" fillOpacity="0.18" />
+              <line x1="0" y1="0" x2="0" y2="5" stroke="#DC2626" strokeWidth="1.8" strokeOpacity="0.72" />
             </pattern>
           </defs>
 
@@ -301,22 +309,22 @@ export function TierBarChart({ data, onJumpToPerBenchmark }: TierBarChartProps) 
                         rx="1.5"
                       />
 
-                      {/* Dashed hatched improvement cap */}
+                      {/* Dashed hatched improvement cap (uniform bright green across all models) */}
                       {isGain && (
                         <rect
                           x={x + 0.75}
                           y={yBest}
                           width={barW - 1.5}
                           height={Math.max(2, yBase - yBest)}
-                          fill={`url(#hatch-${model.key})`}
-                          stroke={model.color}
-                          strokeWidth="1.4"
+                          fill="url(#gain-hatch)"
+                          stroke="#16A34A"
+                          strokeWidth="1.5"
                           strokeDasharray="3.5 2.2"
                           rx="1.5"
                         />
                       )}
 
-                      {/* Honest negative-delta hatch band when best < base */}
+                      {/* Honest negative-delta hatch band when best < base (uniform crimson red) */}
                       {isDrop && (
                         <g>
                           <rect
@@ -325,8 +333,8 @@ export function TierBarChart({ data, onJumpToPerBenchmark }: TierBarChartProps) 
                             width={barW - 1.5}
                             height={Math.max(2, yBest - yBase)}
                             fill="url(#drop-hatch)"
-                            stroke="#8a2c20"
-                            strokeWidth="1.1"
+                            stroke="#DC2626"
+                            strokeWidth="1.4"
                             strokeDasharray="2.5 2"
                             rx="1"
                           />
@@ -353,7 +361,7 @@ export function TierBarChart({ data, onJumpToPerBenchmark }: TierBarChartProps) 
                             x={x + barW / 2}
                             y={topY - 15}
                             textAnchor="middle"
-                            fill={isDrop ? "#8a2c20" : model.color}
+                            fill={isDrop ? "#B91C1C" : isGain ? "#15803D" : "#57534E"}
                             className="font-mono text-[9.5px] font-semibold"
                           >
                             {delta != null
@@ -461,7 +469,13 @@ export function TierBarChart({ data, onJumpToPerBenchmark }: TierBarChartProps) 
                   className="font-semibold"
                   style={{
                     color:
-                      hover.best != null && hover.best < hover.base ? "#8a2c20" : hover.model.color,
+                      hover.best == null
+                        ? undefined
+                        : hover.best < hover.base - 0.04
+                          ? "#B91C1C"
+                          : hover.best > hover.base + 0.04
+                            ? "#15803D"
+                            : "#57534E",
                   }}
                 >
                   {hover.best != null

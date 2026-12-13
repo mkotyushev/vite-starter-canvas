@@ -118,29 +118,38 @@ export function MapflowSection({ data }: MapflowSectionProps) {
         </div>
 
         <div className="grid gap-4 lg:grid-cols-3">
-          {data.crops.map((crop) => (
-            <article
-              key={crop.task}
-              className="flex flex-col overflow-hidden rounded border border-border bg-background"
-            >
-              <div className="flex items-center justify-between border-b border-border/80 bg-paper-warm px-3 py-2">
-                <div>
-                  <div className="text-xs font-semibold text-foreground">{crop.title}</div>
-                  <div className="font-mono text-[10px] text-muted-foreground">
-                    class: {crop.class_name} · {crop.seed}
+          {data.crops.map((crop) => {
+            const seedLabel = crop.seed.replace(/^s(\d+)$/i, "seed $1");
+            const seedDeltaPp = (crop.ft_f1 - crop.base_f1) * 100;
+            return (
+              <article
+                key={crop.task}
+                className="flex flex-col overflow-hidden rounded border border-border bg-background"
+              >
+                <div className="flex items-start justify-between gap-2 border-b border-border/80 bg-paper-warm px-3 py-2">
+                  <div>
+                    <div className="text-xs font-semibold text-foreground">{crop.title}</div>
+                    <div className="font-mono text-[10px] text-muted-foreground">
+                      class: {crop.class_name} · {seedLabel}
+                    </div>
+                  </div>
+                  <div className="flex flex-col items-end gap-0.5">
+                    <span
+                      className={`rounded px-1.5 py-0.5 font-mono text-[10.5px] font-semibold ${
+                        seedDeltaPp >= 0
+                          ? "bg-bolt/12 text-bolt"
+                          : "bg-destructive/10 text-destructive"
+                      }`}
+                    >
+                      {seedLabel}: {seedDeltaPp >= 0 ? "+" : ""}
+                      {seedDeltaPp.toFixed(1)} pp
+                    </span>
+                    <span className="font-mono text-[9.5px] text-muted-foreground">
+                      3-seed mean: {crop.mean_delta_f1_pp >= 0 ? "+" : ""}
+                      {crop.mean_delta_f1_pp.toFixed(1)} pp
+                    </span>
                   </div>
                 </div>
-                <span
-                  className={`rounded px-1.5 py-0.5 font-mono text-[10.5px] font-semibold ${
-                    crop.mean_delta_f1_pp >= 0
-                      ? "bg-bolt/12 text-bolt"
-                      : "bg-secondary text-foreground"
-                  }`}
-                >
-                  3-seed Δ {crop.mean_delta_f1_pp >= 0 ? "+" : ""}
-                  {crop.mean_delta_f1_pp.toFixed(1)} pp
-                </span>
-              </div>
 
               <div className="grid grid-cols-2 gap-1.5 bg-paper-warm/50 p-2">
                 <div>
@@ -177,7 +186,8 @@ export function MapflowSection({ data }: MapflowSectionProps) {
                 {crop.caption}
               </p>
             </article>
-          ))}
+            );
+          })}
         </div>
       </div>
 
@@ -205,12 +215,18 @@ export function MapflowSection({ data }: MapflowSectionProps) {
                     <th className="px-2.5 py-1.5 text-right">Base F1</th>
                     <th className="px-2.5 py-1.5 text-right">E066-R2 F1 (w/ retry)</th>
                     <th className="px-2.5 py-1.5 text-right">Δ F1</th>
-                    <th className="px-2.5 py-1.5 text-right">Area IoU (Base → FT)</th>
+                    <th colSpan={3} className="border-l border-border/60 px-2.5 py-1.5 text-center">
+                      Area IoU (Base → FT)
+                    </th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-border font-mono text-[11px]">
                   {data.tasks.map((row) => {
                     const df1 = (row.ft_f1 - row.base_f1) * 100;
+                    const baseIouPct = row.base_area_iou * 100;
+                    const ftIouPct = row.ft_area_iou * 100;
+                    const baseIouBest = baseIouPct > ftIouPct + 0.005;
+                    const ftIouBest = ftIouPct > baseIouPct + 0.005;
                     return (
                       <tr key={row.task} className="hover:bg-paper-warm/70">
                         <td className="px-2.5 py-1.5 font-sans font-medium text-foreground">
@@ -220,28 +236,39 @@ export function MapflowSection({ data }: MapflowSectionProps) {
                         <td className="px-2.5 py-1.5 text-[10px] text-muted-foreground uppercase">
                           {row.type}
                         </td>
-                        <td className="px-2.5 py-1.5 text-right text-muted-foreground">
+                        <td className="px-2.5 py-1.5 text-right tabular-nums text-muted-foreground">
                           {row.gt_count}
                         </td>
-                        <td className="px-2.5 py-1.5 text-right text-muted-foreground">
-                          {(row.base_f1 * 100).toFixed(1)}%
+                        <td className="px-2.5 py-1.5 text-right tabular-nums text-muted-foreground">
+                          {(row.base_f1 * 100).toFixed(2)}%
                         </td>
-                        <td className="px-2.5 py-1.5 text-right font-semibold text-foreground">
-                          {(row.ft_f1 * 100).toFixed(1)}%
+                        <td className="px-2.5 py-1.5 text-right tabular-nums font-normal text-foreground">
+                          {(row.ft_f1 * 100).toFixed(2)}%
                         </td>
                         <td
-                          className={`px-2.5 py-1.5 text-right font-semibold ${
+                          className={`px-2.5 py-1.5 text-right tabular-nums font-semibold ${
                             df1 > 1 ? "text-bolt" : df1 < -1 ? "text-destructive" : "text-muted-foreground"
                           }`}
                         >
                           {df1 >= 0 ? "+" : ""}
-                          {df1.toFixed(1)} pp
+                          {df1.toFixed(2)} pp
                         </td>
-                        <td className="px-2.5 py-1.5 text-right text-muted-foreground">
-                          {(row.base_area_iou * 100).toFixed(1)}% →{" "}
-                          <span className="font-semibold text-foreground">
-                            {(row.ft_area_iou * 100).toFixed(1)}%
-                          </span>
+                        <td
+                          className={`border-l border-border/60 py-1.5 pr-1 pl-2.5 text-right tabular-nums whitespace-nowrap ${
+                            baseIouBest ? "font-semibold text-foreground" : "text-muted-foreground"
+                          }`}
+                        >
+                          {baseIouPct.toFixed(2)}%
+                        </td>
+                        <td className="w-5 px-0.5 py-1.5 text-center text-muted-foreground/60 select-none">
+                          →
+                        </td>
+                        <td
+                          className={`py-1.5 pr-2.5 pl-1 text-right tabular-nums whitespace-nowrap ${
+                            ftIouBest ? "font-semibold text-foreground" : "text-muted-foreground"
+                          }`}
+                        >
+                          {ftIouPct.toFixed(2)}%
                         </td>
                       </tr>
                     );
