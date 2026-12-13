@@ -9,6 +9,7 @@ import optMistralMd from "../content/opt-mistral.md?raw";
 import complianceMd from "../content/compliance.md?raw";
 
 import { MarkdownBlock } from "../components/MarkdownBlock";
+import { DisclosuresFooter } from "../components/DisclosuresFooter";
 import { MethodologyView } from "../components/MethodologyView";
 import { TierBarChart } from "../components/TierBarChart";
 import { DatasetDeepDive } from "../components/DatasetDeepDive";
@@ -325,8 +326,8 @@ function ResearchMonographPage() {
               {(
                 [
                   ["overview", "Overview", BarChart3],
-                  ["methodology", "Methodology", BookOpen],
                   ["evals", "Evals & Deep-Dive", Layers],
+                  ["methodology", "Methodology", BookOpen],
                   ["experiments", "Experiments", FlaskConical],
                 ] as const
               ).map(([id, label, Icon]) => {
@@ -432,13 +433,6 @@ function ResearchMonographPage() {
                   <div className="mt-5 flex flex-wrap gap-2 border-t border-border/80 pt-4 text-xs">
                     <button
                       type="button"
-                      onClick={() => selectFtSubTab("methodology")}
-                      className="rounded border border-border bg-paper-warm px-3 py-1.5 font-medium text-foreground hover:bg-accent"
-                    >
-                      Read data &amp; eval methodology →
-                    </button>
-                    <button
-                      type="button"
                       onClick={() => selectFtSubTab("evals", "#per-benchmark-plot")}
                       className="rounded border border-bolt/40 bg-bolt/8 px-3 py-1.5 font-medium text-bolt hover:bg-bolt/15"
                     >
@@ -450,6 +444,13 @@ function ResearchMonographPage() {
                       className="rounded border border-border bg-paper-warm px-3 py-1.5 font-medium text-foreground hover:bg-accent"
                     >
                       Dataset Deep-Dive &amp; Mapflow →
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => selectFtSubTab("methodology")}
+                      className="rounded border border-border bg-paper-warm px-3 py-1.5 font-medium text-foreground hover:bg-accent"
+                    >
+                      Read data &amp; eval methodology →
                     </button>
                     <button
                       type="button"
@@ -492,13 +493,8 @@ function ResearchMonographPage() {
           </div>
         )}
 
-        {/* Persistent Required Competition Disclosures (Team Lead + Platforms Used + 3rd-Party Materials) */}
-        <footer className="mt-12 rounded-md border border-border bg-card p-6 sm:p-8">
-          <div className="mb-3 font-mono text-[11px] tracking-wider text-muted-foreground uppercase">
-            Competition Disclosures · Platforms Used &amp; Third-Party Attribution
-          </div>
-          <MarkdownBlock content={complianceMd} />
-        </footer>
+        {/* Compact Competition Disclosures Footer (Always-visible Team Lead + Partner Summary + Native <details> Spoiler) */}
+        <DisclosuresFooter content={complianceMd} />
       </main>
     </div>
   );

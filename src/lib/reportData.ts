@@ -133,7 +133,7 @@ export function adaptOverview(raw: any): OverviewBundle {
     {
       key: "bolt_nothink",
       name: "Nemotron-3.5-Bolt-VL-E4B (Fast NoThink)",
-      shortName: "Bolt NoThink",
+      shortName: "Nemotron-Bolt NoThink",
       architecture: "Gemma-4 fast",
       role: "flagship",
       trackLabel: "ft-nemotron",

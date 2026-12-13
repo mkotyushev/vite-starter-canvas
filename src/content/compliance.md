@@ -1,5 +1,9 @@
 Team lead: @mkotyushev ([X](https://x.com/mkotyushev) · [LinkedIn](https://www.linkedin.com/in/mkotyushev))
 
+Entered `partner_tracks`: `ft-nemotron` enters `modal`, `nebius`, and `lovable`; `opt-mistral` enters `modal` and `lovable`. `openrouter` and `firecrawl` are disclosed below; Hugging Face and NVIDIA Brev sponsor the `hf` and `nemotron` model tracks rather than Best-use partner IDs. Total cloud compute across both tracks: Modal (`$232.29`), HF Jobs & Hub (`$152.03`), NVIDIA Brev (`$102.05`), Nebius AI Cloud (`$25.60` external Developer Program grant) & Token Factory (`$1.32`), OpenRouter (`$4.08`), Firecrawl/Tavily, Lovable, plus `100+` local RTX 3090 hours (`$0`).
+
+<!-- details -->
+
 ## Platforms used
 
 | Platform | Partner ID (`submission.yaml`) | What we used it for | Usage / Spend |
@@ -13,8 +17,6 @@ Team lead: @mkotyushev ([X](https://x.com/mkotyushev) · [LinkedIn](https://www.
 | Hugging Face Jobs & Hub | `—` | 15 Jobs on H200/Blackwell (`34.2` GPU-hours: `E049`/`E051`/`E053`/`E054` 100k SFT and 2-round SMPO, Phase 2 arms, `opt-mistral` cross-family `qwen3-4b` and `qwen3.5-35b-a3b` EP8 checks, `E069-R1` Qwen3.5-9B Eval v3), plus model, dataset, eval-media, and trajectory hosting | `$152.03` billed (`$146.12` metered Jobs: `$126.65` `ft-nemotron`, `$19.47` `opt-mistral`, plus storage/overhead) · `49.8 GB` artifact buckets |
 | NVIDIA Brev | `—` | 2x H100 NVL 96 GB for `E068` Bolt Round-2 on-policy VLM-SMPO (`59 min`), all 16 native-resolution Eval v3 / 3-seed / SAHI runs across Bolt, Ministral-8B/3B, and Qwen3.5-9B, plus `E069` Qwen3.5-9B direct SMPO | `$102.05` (`$100.00` competition grant; final balance `-$2.05` · `~15.5` node-hours on `2x H100 NVL`) |
 | Local RTX 3090 (24 GB) | `—` | Pure-CPU `grounding_100k_v2` dataset build and leak audit, Eval v2 diagnostics, `E064` discrete-bucket root-cause SFT, LoRA composition, GGUF exports, and Mapflow Interactive staging evaluations | `100+` local GPU-hours (`$0`) |
-
-Entered `partner_tracks`: `ft-nemotron` enters `modal`, `nebius`, and `lovable`; `opt-mistral` enters `modal` and `lovable`. `openrouter` and `firecrawl` are disclosed for completeness. Hugging Face and NVIDIA Brev do not have Best-use `partner_tracks` IDs (they sponsor the `hf` and `nemotron` model tracks), and are listed above for full compute disclosure.
 
 ## Third-party models, datasets, and code
 

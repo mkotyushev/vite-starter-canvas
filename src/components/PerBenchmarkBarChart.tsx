@@ -175,15 +175,15 @@ export function PerBenchmarkBarChart({ overview, onSelectTask }: PerBenchmarkBar
   ];
 
   return (
-    <div id="per-benchmark-plot" className="mt-6 scroll-mt-6 border-t border-border pt-5">
-      <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+    <div id="per-benchmark-plot" className="scroll-mt-6">
+      <div className="flex flex-col gap-2 border-b border-border/80 pb-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <div className="font-mono text-[11px] tracking-wider text-muted-foreground uppercase">
             Figure 1B · Per-Benchmark Eval v3 Breakdown (All 12 Tasks + Tier Averages)
           </div>
-          <h3 className="mt-0.5 font-serif text-lg font-medium text-foreground">
+          <h2 className="mt-0.5 font-serif text-xl font-medium text-foreground">
             Base vs. recipe scores across every benchmark in Table 1 order
-          </h3>
+          </h2>
         </div>
         <div className="flex flex-wrap items-center gap-3.5 font-mono text-[11px] text-muted-foreground">
           <span className="inline-flex items-center gap-1.5">

@@ -623,21 +623,26 @@ export function DatasetDeepDive({ overview }: DatasetDeepDiveProps) {
         <MarkdownBlock content={ftEvalsIntroMd} className="!text-[0.87rem] [&>p]:!my-0" />
       </aside>
 
-      {/* Section 1: Detailed Per-Dataset Breakdown Table + Per-Benchmark Plot in ONE card */}
-      <section id="table-1-breakdown" className="scroll-mt-6 rounded-md border border-border bg-card p-5">
-        <div className="flex flex-wrap items-end justify-between gap-2 border-b border-border/80 pb-3">
-          <div>
-            <div className="font-mono text-[11px] tracking-wider text-muted-foreground uppercase">
-              Table 1 · Eval v3 Per-Benchmark Breakdown (Base → Recipe)
+      {/* Section 1: Per-Benchmark Plot (Figure 1B) + Detailed Table 1 + 4-Point Summary in ONE card */}
+      <section className="rounded-md border border-border bg-card p-5">
+        {/* Figure 1B first (visual overview on top) */}
+        <PerBenchmarkBarChart overview={overview} onSelectTask={jumpToTaskInDeepDive} />
+
+        {/* Table 1 directly below Figure 1B */}
+        <div id="table-1-breakdown" className="mt-6 scroll-mt-6 border-t border-border pt-5">
+          <div className="flex flex-wrap items-end justify-between gap-2 border-b border-border/80 pb-3">
+            <div>
+              <div className="font-mono text-[11px] tracking-wider text-muted-foreground uppercase">
+                Table 1 · Eval v3 Per-Benchmark Breakdown (Base → Recipe)
+              </div>
+              <h3 className="mt-0.5 font-serif text-lg font-medium text-foreground">
+                Every task across Nemotron-Bolt (flagship) and 3 cross-architecture companions
+              </h3>
             </div>
-            <h2 className="mt-0.5 font-serif text-xl font-medium text-foreground">
-              Every task across Nemotron-Bolt (flagship) and 3 cross-architecture companions
-            </h2>
+            <div className="font-mono text-[11px] text-muted-foreground">
+              Native unclamped resolution · Greedy decoding
+            </div>
           </div>
-          <div className="font-mono text-[11px] text-muted-foreground">
-            Native unclamped resolution · Greedy decoding
-          </div>
-        </div>
 
         <div className="mt-3 overflow-x-auto">
           <table className="w-full border-collapse text-left text-xs">
@@ -784,20 +789,18 @@ export function DatasetDeepDive({ overview }: DatasetDeepDiveProps) {
             </tbody>
           </table>
         </div>
-        <p className="mt-2.5 text-[11px] leading-relaxed text-muted-foreground">
-          Click any benchmark row above to load its item-level predictions in the Dataset Deep-Dive inspector below.{" "}
-          <span className="font-mono font-medium text-foreground">* RF-ODv2 SAHI</span> uses inference-time dynamic
-          tiled resolution (<span className="font-mono">3×3@560</span> crops + global pass + WBF fusion, seed 42 on
-          Nemotron-Bolt; <span className="font-mono">38.45%</span> in NoThink) and is a secondary diagnostic not
-          scored in the Tier-2 or All-12 averages.{" "}
-          <span className="font-medium text-foreground">* Qwen3.5-9B</span> ran Stage-2 Round-1 SMPO only (no
-          Stage-1 SFT).
-        </p>
+          <p className="mt-2.5 text-[11px] leading-relaxed text-muted-foreground">
+            Click any benchmark row above to load its item-level predictions in the Dataset Deep-Dive inspector below.{" "}
+            <span className="font-mono font-medium text-foreground">* RF-ODv2 SAHI</span> uses inference-time dynamic
+            tiled resolution (<span className="font-mono">3×3@560</span> crops + global pass + WBF fusion, seed 42 on
+            Nemotron-Bolt; <span className="font-mono">38.45%</span> in NoThink) and is a secondary diagnostic not
+            scored in the Tier-2 or All-12 averages.{" "}
+            <span className="font-medium text-foreground">* Qwen3.5-9B</span> ran Stage-2 Round-1 SMPO only (no
+            Stage-1 SFT).
+          </p>
+        </div>
 
-        {/* Per-Benchmark Grouped Bar Plot inside the same Table 1 element */}
-        <PerBenchmarkBarChart overview={overview} onSelectTask={jumpToTaskInDeepDive} />
-
-        {/* Concise 4-point results discussion directly below Figure 1B */}
+        {/* Concise 4-point results discussion directly below Table 1 */}
         <div className="mt-5 border-t border-border/80 pt-4">
           <MarkdownBlock
             content={ftEvalsDiscussionMd}
