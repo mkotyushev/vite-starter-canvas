@@ -10,6 +10,7 @@ import complianceMd from "../content/compliance.md?raw";
 
 import { MarkdownBlock } from "../components/MarkdownBlock";
 import { DisclosuresFooter } from "../components/DisclosuresFooter";
+import { ThemeFooterBar } from "../components/ThemeFooterBar";
 import { MethodologyView } from "../components/MethodologyView";
 import { TierBarChart } from "../components/TierBarChart";
 import { DatasetDeepDive } from "../components/DatasetDeepDive";
@@ -495,6 +496,9 @@ function ResearchMonographPage() {
 
         {/* Compact Competition Disclosures Footer (Always-visible Team Lead + Partner Summary + Native <details> Spoiler) */}
         <DisclosuresFooter content={complianceMd} />
+
+        {/* Bottom-of-Page Auto-Detect Theme Switch (System · Light · Dark) */}
+        <ThemeFooterBar />
       </main>
     </div>
   );

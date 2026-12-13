@@ -150,23 +150,11 @@ export function TierBarChart({ data, onJumpToPerBenchmark }: TierBarChartProps) 
             Base
           </span>
           <span className="inline-flex items-center gap-1.5 text-bolt">
-            <span
-              className="inline-block h-2.5 w-3.5 rounded-[1px] border border-dashed border-bolt"
-              style={{
-                backgroundImage:
-                  "repeating-linear-gradient(45deg, rgba(27,107,74,0.34) 0px, rgba(27,107,74,0.34) 2px, rgba(27,107,74,0.10) 2px, rgba(27,107,74,0.10) 5px)",
-              }}
-            />
+            <span className="hatch-gain-swatch inline-block h-2.5 w-3.5 rounded-[1px] border border-dashed border-bolt" />
             +Recipe gain
           </span>
-          <span className="inline-flex items-center gap-1.5 text-[#B91C1C]">
-            <span
-              className="inline-block h-2.5 w-3.5 rounded-[1px] border border-dashed border-[#DC2626]"
-              style={{
-                backgroundImage:
-                  "repeating-linear-gradient(-45deg, rgba(220,38,38,0.36) 0px, rgba(220,38,38,0.36) 2px, rgba(239,68,68,0.12) 2px, rgba(239,68,68,0.12) 5px)",
-              }}
-            />
+          <span className="inline-flex items-center gap-1.5 text-drop-ink">
+            <span className="hatch-drop-swatch inline-block h-2.5 w-3.5 rounded-[1px] border border-dashed border-drop-stroke" />
             -Recipe drop
           </span>
         </div>
@@ -189,8 +177,8 @@ export function TierBarChart({ data, onJumpToPerBenchmark }: TierBarChartProps) 
               patternUnits="userSpaceOnUse"
               patternTransform="rotate(42)"
             >
-              <rect width="6" height="6" fill="#1B6B4A" fillOpacity="0.18" />
-              <line x1="0" y1="0" x2="0" y2="6" stroke="#1B6B4A" strokeWidth="2.1" strokeOpacity="0.82" />
+              <rect width="6" height="6" fill="var(--bolt)" fillOpacity="0.2" />
+              <line x1="0" y1="0" x2="0" y2="6" stroke="var(--bolt)" strokeWidth="2.1" strokeOpacity="0.86" />
             </pattern>
             <pattern
               id="drop-hatch"
@@ -199,8 +187,8 @@ export function TierBarChart({ data, onJumpToPerBenchmark }: TierBarChartProps) 
               patternUnits="userSpaceOnUse"
               patternTransform="rotate(-45)"
             >
-              <rect width="5" height="5" fill="#EF4444" fillOpacity="0.18" />
-              <line x1="0" y1="0" x2="0" y2="5" stroke="#DC2626" strokeWidth="1.8" strokeOpacity="0.72" />
+              <rect width="5" height="5" fill="var(--drop-stroke)" fillOpacity="0.2" />
+              <line x1="0" y1="0" x2="0" y2="5" stroke="var(--drop-stroke)" strokeWidth="1.8" strokeOpacity="0.78" />
             </pattern>
           </defs>
 
@@ -224,8 +212,8 @@ export function TierBarChart({ data, onJumpToPerBenchmark }: TierBarChartProps) 
                   width={groupW + 12}
                   height={plotH + 8}
                   rx="4"
-                  fill="#EDE9DF"
-                  fillOpacity="0.52"
+                  fill="var(--chart-avg-band)"
+                  fillOpacity="0.62"
                 />
               </g>
             );
@@ -241,7 +229,7 @@ export function TierBarChart({ data, onJumpToPerBenchmark }: TierBarChartProps) 
                   y1={y}
                   x2={width - pad.right}
                   y2={y}
-                  stroke="#D9D4C8"
+                  stroke="var(--chart-grid)"
                   strokeWidth={tick === 0 ? 1.2 : 0.75}
                   strokeDasharray={tick === 0 ? undefined : "2 3"}
                 />
@@ -317,7 +305,7 @@ export function TierBarChart({ data, onJumpToPerBenchmark }: TierBarChartProps) 
                           width={barW - 1.5}
                           height={Math.max(2, yBase - yBest)}
                           fill="url(#gain-hatch)"
-                          stroke="#1B6B4A"
+                          stroke="var(--bolt)"
                           strokeWidth="1.5"
                           strokeDasharray="3.5 2.2"
                           rx="1.5"
@@ -333,7 +321,7 @@ export function TierBarChart({ data, onJumpToPerBenchmark }: TierBarChartProps) 
                             width={barW - 1.5}
                             height={Math.max(2, yBest - yBase)}
                             fill="url(#drop-hatch)"
-                            stroke="#DC2626"
+                            stroke="var(--drop-stroke)"
                             strokeWidth="1.4"
                             strokeDasharray="2.5 2"
                             rx="1"
@@ -361,7 +349,7 @@ export function TierBarChart({ data, onJumpToPerBenchmark }: TierBarChartProps) 
                             x={x + barW / 2}
                             y={topY - 15}
                             textAnchor="middle"
-                            fill={isDrop ? "#B91C1C" : isGain ? "#1B6B4A" : "#57534E"}
+                            fill={isDrop ? "var(--drop-ink)" : isGain ? "var(--bolt)" : "var(--muted-foreground)"}
                             className="font-mono text-[9.5px] font-semibold"
                           >
                             {delta != null
@@ -472,10 +460,10 @@ export function TierBarChart({ data, onJumpToPerBenchmark }: TierBarChartProps) 
                       hover.best == null
                         ? undefined
                         : hover.best < hover.base - 0.04
-                          ? "#B91C1C"
+                          ? "var(--drop-ink)"
                           : hover.best > hover.base + 0.04
-                            ? "#1B6B4A"
-                            : "#57534E",
+                            ? "var(--bolt)"
+                            : "var(--muted-foreground)",
                   }}
                 >
                   {hover.best != null

@@ -154,7 +154,7 @@ export function MapflowSection({ data }: MapflowSectionProps) {
               <div className="grid grid-cols-2 gap-1.5 bg-paper-warm/50 p-2">
                 <div>
                   <div className="mb-1 flex items-center justify-between font-mono text-[10px]">
-                    <span className="text-[#c24d2c]">Base</span>
+                    <span className="text-mistral8">Base</span>
                     <span className="text-muted-foreground">
                       F1 {(crop.base_f1 * 100).toFixed(1)}%
                     </span>

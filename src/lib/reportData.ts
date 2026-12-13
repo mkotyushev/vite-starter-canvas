@@ -15,11 +15,11 @@ import type {
 const MEDIA_BASE_URL = "https://huggingface.co/datasets/mkotyushev/halo-eval-v3-media/resolve/main";
 
 const MODEL_COLORS: Record<string, string> = {
-  bolt_think: "#3B5B78",
-  bolt_nothink: "#0E7490",
-  ministral_8b: "#C24D2C",
-  ministral_3b: "#B5811C",
-  qwen35_9b: "#71717A",
+  bolt_think: "var(--model-bolt)",
+  bolt_nothink: "var(--model-nothink)",
+  ministral_8b: "var(--mistral8)",
+  ministral_3b: "var(--mistral3)",
+  qwen35_9b: "var(--qwen9)",
 };
 
 const pct = (v: unknown): number | null => {
@@ -322,7 +322,7 @@ export function adaptTaskDeepDive(raw: any): TaskDeepDiveBundle {
       model_key: rm.run_key,
       variant: String(rm.run_key).includes("base") ? "base" : "best",
       label: rm.label ?? rm.run_key,
-      color: rm.color ?? "#1B6B4A",
+      color: rm.color ?? "var(--bolt)",
       mean_score: perRun[rm.run_key]?.mean_score ?? null,
       n_items: perRun[rm.run_key]?.n_items ?? items.length,
     })),
@@ -552,7 +552,7 @@ export function adaptExperiments(raw: any): ExperimentsBundle {
     ([id, val]) => {
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       const c = val as any;
-      const meta = coneMeta[id] ?? { modelName: c.label ?? id, baseNode: "E001", color: "#1B6B4A", headline: "" };
+      const meta = coneMeta[id] ?? { modelName: c.label ?? id, baseNode: "E001", color: "var(--bolt)", headline: "" };
       const edgeKeys = new Set<string>();
       for (const eid of c.research_edge_ids ?? []) {
         const k = rEdgeById.get(eid);

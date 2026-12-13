@@ -12,7 +12,7 @@ interface ExperimentsSectionProps {
 const VERDICT_STYLE: Record<string, string> = {
   verified_win: "bg-bolt/12 text-bolt border-bolt/30",
   stepping_stone: "bg-cobalt/10 text-cobalt border-cobalt/25",
-  open: "bg-mistral3/14 text-[#8c610d] border-mistral3/35",
+  open: "bg-mistral3/14 text-[#8c610d] dark:text-mistral3 border-mistral3/35",
   conditional_kill: "bg-destructive/10 text-destructive border-destructive/25",
   killed: "bg-destructive/10 text-destructive border-destructive/25",
   planned_ready: "bg-secondary text-muted-foreground border-border",
@@ -196,7 +196,7 @@ export function ExperimentsSection({ markdown, data }: ExperimentsSectionProps) 
                 >
                   <span
                     className="inline-block h-2.5 w-2.5 rounded-full"
-                    style={{ backgroundColor: active ? "#faf9f6" : cone.color }}
+                    style={{ backgroundColor: active ? "var(--background)" : cone.color }}
                   />
                   <span>{cone.label}</span>
                   <span
@@ -296,15 +296,15 @@ export function ExperimentsSection({ markdown, data }: ExperimentsSectionProps) 
                   y={lane.y}
                   width={layout.width}
                   height={layout.laneHeight}
-                  fill={idx % 2 === 0 ? "#FAF8F3" : "#F3F0E8"}
-                  fillOpacity="0.65"
+                  fill={idx % 2 === 0 ? "var(--graph-lane-even)" : "var(--graph-lane-odd)"}
+                  fillOpacity="0.82"
                 />
                 <line
                   x1={0}
                   y1={lane.y + layout.laneHeight}
                   x2={layout.width}
                   y2={lane.y + layout.laneHeight}
-                  stroke="#E0DBD0"
+                  stroke="var(--border)"
                   strokeWidth="1"
                 />
                 <text
@@ -353,7 +353,7 @@ export function ExperimentsSection({ markdown, data }: ExperimentsSectionProps) 
                   key={`${edgeKey}-${idx}`}
                   d={path}
                   fill="none"
-                  stroke={inCone ? (activeCone?.color ?? "#6D6A63") : "#BDB8AC"}
+                  stroke={inCone ? (activeCone?.color ?? "var(--muted-foreground)") : "var(--border)"}
                   strokeWidth={inCone ? (crossLane ? 1.8 : 1.5) : 0.9}
                   strokeDasharray={crossLane ? "4 3" : undefined}
                   strokeOpacity={inCone ? (activeCone ? 0.85 : 0.45) : 0.22}
@@ -386,16 +386,10 @@ export function ExperimentsSection({ markdown, data }: ExperimentsSectionProps) 
               const strokeColor = endpointColor
                 ? endpointColor
                 : isSelected
-                  ? "#1A1917"
+                  ? "var(--foreground)"
                   : inCone
-                    ? (activeCone?.color ?? "#8C887F")
-                    : "#D3CEC2";
-
-              const fillColor = isFinal
-                ? `${endpointColor}24`
-                : isBase
-                  ? `${endpointColor}14`
-                  : "#FFFFFF";
+                    ? (activeCone?.color ?? "var(--muted-foreground)")
+                    : "var(--border)";
 
               const strokeW = isFinal ? 2.4 : isBase ? 2.0 : isSelected ? 2 : 1.1;
 
@@ -412,13 +406,25 @@ export function ExperimentsSection({ markdown, data }: ExperimentsSectionProps) 
                     width={layout.nodeW}
                     height={layout.nodeH}
                     rx={4}
-                    fill={fillColor}
+                    fill="var(--card)"
                     stroke={strokeColor}
                     strokeWidth={strokeW}
                     strokeDasharray={isBase && !isFinal ? "4.5 2.5" : undefined}
                   />
+                  {(isFinal || isBase) && endpointColor && (
+                    <rect
+                      x={x}
+                      y={y}
+                      width={layout.nodeW}
+                      height={layout.nodeH}
+                      rx={4}
+                      fill={endpointColor}
+                      fillOpacity={isFinal ? 0.16 : 0.09}
+                      pointerEvents="none"
+                    />
+                  )}
 
-                  {/* Crisp perched BASE / FINAL pill badge */}
+                  {/* Crisp perched BASE / RECIPE pill badge */}
                   {(isFinal || isBase) && endpointColor && (
                     <g>
                       <rect
@@ -427,7 +433,7 @@ export function ExperimentsSection({ markdown, data }: ExperimentsSectionProps) 
                         width={isFinal ? 44 : 34}
                         height={13}
                         rx={3}
-                        fill={isFinal ? endpointColor : "#FAF8F3"}
+                        fill={isFinal ? endpointColor : "var(--card)"}
                         stroke={endpointColor}
                         strokeWidth={1.1}
                       />
@@ -435,7 +441,7 @@ export function ExperimentsSection({ markdown, data }: ExperimentsSectionProps) 
                         x={x + 6 + (isFinal ? 22 : 17)}
                         y={y + 1.5}
                         textAnchor="middle"
-                        fill={isFinal ? "#FFFFFF" : endpointColor}
+                        fill={isFinal ? "var(--graph-pill-ink)" : endpointColor}
                         className="font-mono text-[8px] font-bold tracking-wide"
                       >
                         {isFinal ? "RECIPE" : "BASE"}
@@ -446,7 +452,6 @@ export function ExperimentsSection({ markdown, data }: ExperimentsSectionProps) 
                   <text
                     x={x + 8}
                     y={y + 18}
-                    fill={endpointColor ? "#181715" : undefined}
                     className="fill-foreground font-mono text-[10.5px] font-semibold"
                   >
                     {node.id}
@@ -456,7 +461,7 @@ export function ExperimentsSection({ markdown, data }: ExperimentsSectionProps) 
                       x={x + layout.nodeW - 7}
                       y={y + 18}
                       textAnchor="end"
-                      fill={endpointColor ?? "#4A4842"}
+                      fill={endpointColor ?? "var(--muted-foreground)"}
                       className="font-mono text-[9.5px] font-semibold"
                     >
                       RF {node.rf_odv2.toFixed(1)}

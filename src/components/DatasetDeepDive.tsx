@@ -50,35 +50,35 @@ const MODEL_PAIRS: Array<{
     label: "Nemotron-Bolt (Think)",
     baseKey: "bolt_base_think",
     bestKey: "bolt_e066_r2_think",
-    color: "#3B5B78",
+    color: "var(--model-bolt)",
   },
   {
     id: "bolt_nothink",
     label: "Nemotron-Bolt (NoThink)",
     baseKey: "bolt_base_nothink",
     bestKey: "bolt_e066_r2_nothink",
-    color: "#0E7490",
+    color: "var(--model-nothink)",
   },
   {
     id: "ministral_8b",
     label: "Ministral-3-8B",
     baseKey: "ministral8b_base",
     bestKey: "ministral8b_e058",
-    color: "#C24D2C",
+    color: "var(--mistral8)",
   },
   {
     id: "ministral_3b",
     label: "Ministral-3-3B",
     baseKey: "ministral3b_base",
     bestKey: "ministral3b_e056",
-    color: "#B5811C",
+    color: "var(--mistral3)",
   },
   {
     id: "qwen35_9b",
     label: "Qwen3.5-9B*",
     baseKey: "qwen35_9b_base_nothink",
     bestKey: "qwen35_9b_e069_r1",
-    color: "#71717A",
+    color: "var(--qwen9)",
   },
 ];
 
@@ -131,7 +131,7 @@ function ImageBoxOverlay({
   return (
     <div className="flex w-full items-center justify-center rounded border border-border bg-paper-warm p-1">
       <div
-        className="relative w-full overflow-hidden rounded-xs bg-neutral-900/5"
+        className="relative w-full overflow-hidden rounded-xs bg-foreground/5"
         style={
           hasDims
             ? { aspectRatio: `${width} / ${height}`, maxHeight: "300px" }
@@ -268,11 +268,11 @@ function DeepDiveExampleCard({
           #{item.index} · {item.item_id}
         </span>
         <div className="flex shrink-0 items-center gap-1.5">
-          <span className="rounded bg-[#c24d2c]/12 px-1.5 py-0.5 text-[#c24d2c]">Base {bPct}%</span>
+          <span className="rounded bg-mistral8/14 px-1.5 py-0.5 text-mistral8">Base {bPct}%</span>
           <span
             className="rounded px-1.5 py-0.5 font-semibold"
             style={{
-              backgroundColor: `${activePair.color}1c`,
+              backgroundColor: `color-mix(in srgb, ${activePair.color} 15%, transparent)`,
               color: activePair.textColor ?? activePair.color,
             }}
           >
@@ -290,18 +290,18 @@ function DeepDiveExampleCard({
                 type="checkbox"
                 checked={showGt}
                 onChange={(e) => setShowGt(e.target.checked)}
-                className="accent-[#15803d]"
+                className="accent-gt-green"
               />
-              <span className="text-[#15803d]">GT ({item.gt_boxes?.length ?? 0})</span>
+              <span className="text-gt-green">GT ({item.gt_boxes?.length ?? 0})</span>
             </label>
             <label className="inline-flex cursor-pointer items-center gap-1">
               <input
                 type="checkbox"
                 checked={showBase}
                 onChange={(e) => setShowBase(e.target.checked)}
-                className="accent-[#c24d2c]"
+                className="accent-mistral8"
               />
-              <span className="text-[#c24d2c]">Base ({rBase?.num_pred ?? 0})</span>
+              <span className="text-mistral8">Base ({rBase?.num_pred ?? 0})</span>
             </label>
             <label className="inline-flex cursor-pointer items-center gap-1">
               <input
@@ -386,7 +386,7 @@ function DeepDiveExampleCard({
           )}
           <div className="grid gap-2 sm:grid-cols-2">
             <div>
-              <div className="font-mono text-[10px] text-[#c24d2c] uppercase">Base output</div>
+              <div className="font-mono text-[10px] text-mistral8 uppercase">Base output</div>
               <div className="mt-0.5 max-h-32 overflow-y-auto rounded bg-paper-warm p-2 font-mono text-[10.5px] whitespace-pre-wrap">
                 {rBase?.pred_text || "—"}
               </div>
@@ -854,7 +854,7 @@ export function DatasetDeepDive({ overview }: DatasetDeepDiveProps) {
                 >
                   <span
                     className="inline-block h-2 w-2 rounded-full"
-                    style={{ backgroundColor: active ? "#faf9f6" : pair.color }}
+                    style={{ backgroundColor: active ? "var(--background)" : pair.color }}
                   />
                   {pair.label}
                 </button>

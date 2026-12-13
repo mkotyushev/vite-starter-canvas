@@ -118,7 +118,7 @@ export function OptMistralView({ markdown, data }: OptMistralViewProps) {
                 <div className="sm:col-span-5">
                   <div className="relative h-6 w-full overflow-hidden rounded-sm bg-paper-warm">
                     <div
-                      className="flex h-full items-center rounded-sm bg-bolt/88 px-2.5 font-mono text-[11px] font-semibold text-white transition-all"
+                      className="flex h-full items-center rounded-sm bg-bolt px-2.5 font-mono text-[11px] font-semibold text-primary-foreground transition-all"
                       style={{ width: `${pct}%` }}
                     >
                       {stage.speedup.toFixed(2)}x

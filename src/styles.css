@@ -1,5 +1,6 @@
 /*
  * Tailwind v4 entry: Editorial Research Monograph / Cartographic Lab Notebook palette.
+ * Light = Warm Archival Paper; Dark = Warm Obsidian Paper (auto-detected via system preference + manual override).
  * All tokens use oklch format per Lovable TanStack Start conventions.
  * Fonts (Newsreader, Plus Jakarta Sans, IBM Plex Mono) are loaded via <link> in src/routes/__root.tsx.
  */
@@ -41,12 +42,17 @@
   --color-ring-offset-background: var(--background);
 
   --color-bolt: var(--bolt);
+  --color-model-bolt: var(--model-bolt);
+  --color-model-nothink: var(--model-nothink);
   --color-nvidia: var(--nvidia);
   --color-mistral-gold: var(--mistral-gold);
   --color-mistral8: var(--mistral8);
   --color-mistral3: var(--mistral3);
   --color-qwen9: var(--qwen9);
   --color-cobalt: var(--cobalt);
+  --color-drop-ink: var(--drop-ink);
+  --color-drop-stroke: var(--drop-stroke);
+  --color-gt-green: var(--gt-green);
   --color-paper-warm: var(--paper-warm);
   --color-ink-subtle: var(--ink-subtle);
 
@@ -58,6 +64,7 @@
 }
 
 :root {
+  color-scheme: light;
   --radius: 0.375rem;
 
   /* Archival warm paper & deep carbon ink */
@@ -68,8 +75,8 @@
   --popover: oklch(0.996 0.003 85);
   --popover-foreground: oklch(0.185 0.012 72);
 
-  /* Primary = Botanical Emerald (Nemotron-Bolt flagship accent) */
-  --primary: oklch(0.45 0.105 158);
+  /* Primary = Botanical Emerald (shared UI & gains accent) */
+  --primary: oklch(0.4714 0.0931 161.2);
   --primary-foreground: oklch(0.985 0.004 85);
 
   --secondary: oklch(0.952 0.008 82);
@@ -79,29 +86,112 @@
   --accent: oklch(0.935 0.012 82);
   --accent-foreground: oklch(0.185 0.012 72);
 
-  --destructive: oklch(0.54 0.18 28);
+  --destructive: oklch(0.5054 0.1905 27.5);
   --destructive-foreground: oklch(0.985 0.004 85);
 
   --border: oklch(0.875 0.012 80);
   --input: oklch(0.875 0.012 80);
-  --ring: oklch(0.45 0.105 158);
+  --ring: oklch(0.4714 0.0931 161.2);
 
   /* Model & track semantic tokens (colorblind-aware print inks) */
-  --bolt: oklch(0.45 0.105 158);
+  --bolt: oklch(0.4714 0.0931 161.2);
+  --model-bolt: oklch(0.4591 0.0607 246.9);
+  --model-nothink: oklch(0.5198 0.0936 223.1);
   --nvidia: oklch(0.708 0.195 129.5);
   --mistral-gold: oklch(0.795 0.168 79);
-  --mistral8: oklch(0.55 0.155 36);
-  --mistral3: oklch(0.62 0.13 78);
-  --qwen9: oklch(0.55 0.008 260);
-  --cobalt: oklch(0.43 0.12 254);
+  --mistral8: oklch(0.5706 0.1576 36.4);
+  --mistral3: oklch(0.6393 0.125 78.1);
+  --qwen9: oklch(0.5517 0.0138 285.9);
+  --cobalt: oklch(0.4678 0.142 259);
+  --drop-ink: oklch(0.5054 0.1905 27.5);
+  --drop-stroke: oklch(0.5771 0.2152 27.3);
+  --gt-green: oklch(0.5273 0.1371 150.1);
   --paper-warm: oklch(0.962 0.007 82);
   --ink-subtle: oklch(0.54 0.014 75);
 
-  --chart-1: oklch(0.45 0.105 158);
-  --chart-2: oklch(0.55 0.155 36);
-  --chart-3: oklch(0.62 0.13 78);
-  --chart-4: oklch(0.55 0.008 260);
-  --chart-5: oklch(0.43 0.12 254);
+  /* Chart & causal-graph surface tokens */
+  --chart-grid: oklch(0.87 0.012 82);
+  --chart-bracket: oklch(0.815 0.014 82);
+  --chart-avg-band: oklch(0.935 0.01 82);
+  --chart-avg-grand: oklch(0.908 0.015 80);
+  --chart-sahi-bg: oklch(0.958 0.008 82);
+  --chart-sahi-border: oklch(0.81 0.012 80);
+  --graph-lane-even: oklch(0.98 0.005 85);
+  --graph-lane-odd: oklch(0.955 0.008 82);
+  --graph-pill-ink: oklch(0.99 0.002 85);
+  --code-block-bg: oklch(0.2 0.012 72);
+  --code-block-fg: oklch(0.95 0.005 85);
+
+  --chart-1: var(--bolt);
+  --chart-2: var(--mistral8);
+  --chart-3: var(--mistral3);
+  --chart-4: var(--qwen9);
+  --chart-5: var(--cobalt);
+}
+
+.dark {
+  color-scheme: dark;
+
+  /* Warm Obsidian Paper & archival cream ink */
+  --background: oklch(0.1916 0.0043 84.6);
+  --foreground: oklch(0.9319 0.0115 84.6);
+  --card: oklch(0.2221 0.0059 91.6);
+  --card-foreground: oklch(0.9319 0.0115 84.6);
+  --popover: oklch(0.2221 0.0059 91.6);
+  --popover-foreground: oklch(0.9319 0.0115 84.6);
+
+  /* Lifted Botanical Emerald for >=6.6:1 contrast on Warm Obsidian */
+  --primary: oklch(0.6915 0.1352 160.4);
+  --primary-foreground: oklch(0.165 0.015 160);
+
+  --secondary: oklch(0.2648 0.0095 88.8);
+  --secondary-foreground: oklch(0.9 0.01 84);
+  --muted: oklch(0.2527 0.0079 84.6);
+  --muted-foreground: oklch(0.7011 0.0172 82.8);
+  --accent: oklch(0.285 0.011 91.7);
+  --accent-foreground: oklch(0.9319 0.0115 84.6);
+
+  --destructive: oklch(0.7106 0.1661 22.2);
+  --destructive-foreground: oklch(0.165 0.01 25);
+
+  --border: oklch(0.3066 0.0098 80.7);
+  --input: oklch(0.3066 0.0098 80.7);
+  --ring: oklch(0.6915 0.1352 160.4);
+
+  /* Dark-adapted print inks (same hues, lifted lightness for crisp dark contrast) */
+  --bolt: oklch(0.6915 0.1352 160.4);
+  --model-bolt: oklch(0.6235 0.08 246.4);
+  --model-nothink: oklch(0.6681 0.1158 221.6);
+  --nvidia: oklch(0.708 0.195 129.5);
+  --mistral-gold: oklch(0.795 0.168 79);
+  --mistral8: oklch(0.6541 0.1512 37.3);
+  --mistral3: oklch(0.7389 0.1327 80);
+  --qwen9: oklch(0.65 0.0147 286);
+  --cobalt: oklch(0.7137 0.1434 254.6);
+  --drop-ink: oklch(0.7106 0.1661 22.2);
+  --drop-stroke: oklch(0.6368 0.2078 25.3);
+  --gt-green: oklch(0.8003 0.1821 151.7);
+  --paper-warm: oklch(0.2527 0.0079 84.6);
+  --ink-subtle: oklch(0.64 0.014 82);
+
+  /* Dark chart & causal-graph surface tokens */
+  --chart-grid: oklch(0.3142 0.0113 84.6);
+  --chart-bracket: oklch(0.41 0.012 82);
+  --chart-avg-band: oklch(0.266 0.0101 80.6);
+  --chart-avg-grand: oklch(0.295 0.0136 81.7);
+  --chart-sahi-bg: oklch(0.2443 0.008 84.6);
+  --chart-sahi-border: oklch(0.3852 0.0148 79.7);
+  --graph-lane-even: oklch(0.209 0.006 91.6);
+  --graph-lane-odd: oklch(0.2358 0.0081 84.6);
+  --graph-pill-ink: oklch(0.16 0.005 84);
+  --code-block-bg: oklch(0.1688 0.0044 84.6);
+  --code-block-fg: oklch(0.9319 0.0115 84.6);
+
+  --chart-1: var(--bolt);
+  --chart-2: var(--mistral8);
+  --chart-3: var(--mistral3);
+  --chart-4: var(--qwen9);
+  --chart-5: var(--cobalt);
 }
 
 @layer base {
@@ -137,6 +227,27 @@
     font-family: var(--font-mono);
     font-variant-numeric: tabular-nums;
   }
+}
+
+/* Theme-aware legend hatch swatches for Figure 1, 2 & 1B */
+.hatch-gain-swatch {
+  background-image: repeating-linear-gradient(
+    45deg,
+    color-mix(in srgb, var(--bolt) 36%, transparent) 0px,
+    color-mix(in srgb, var(--bolt) 36%, transparent) 2px,
+    color-mix(in srgb, var(--bolt) 12%, transparent) 2px,
+    color-mix(in srgb, var(--bolt) 12%, transparent) 5px
+  );
+}
+
+.hatch-drop-swatch {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    color-mix(in srgb, var(--drop-stroke) 38%, transparent) 0px,
+    color-mix(in srgb, var(--drop-stroke) 38%, transparent) 2px,
+    color-mix(in srgb, var(--drop-stroke) 12%, transparent) 2px,
+    color-mix(in srgb, var(--drop-stroke) 12%, transparent) 5px
+  );
 }
 
 /* Editorial prose styling for user-editable Markdown sections */
@@ -210,7 +321,7 @@
   color: var(--color-bolt);
   text-decoration: underline;
   text-underline-offset: 3px;
-  text-decoration-color: oklch(0.45 0.105 158 / 0.4);
+  text-decoration-color: color-mix(in oklch, var(--bolt) 42%, transparent);
 }
 
 .editorial-prose a:hover {
@@ -226,8 +337,9 @@
 }
 
 .editorial-prose pre {
-  background-color: oklch(0.2 0.012 72);
-  color: oklch(0.95 0.005 85);
+  background-color: var(--code-block-bg);
+  color: var(--code-block-fg);
+  border: 1px solid var(--color-border);
   border-radius: var(--radius);
   padding: 0.9rem 1.05rem;
   overflow-x: auto;
@@ -275,13 +387,13 @@
 }
 
 .editorial-prose tbody tr:hover {
-  background-color: oklch(0.96 0.006 82 / 0.6);
+  background-color: color-mix(in oklch, var(--paper-warm) 72%, transparent);
 }
 
 /* Subtle highlight when navigating to a deep-linked heading or paragraph */
 .editorial-anchor-target:target {
-  background-color: oklch(0.935 0.032 82 / 0.72);
+  background-color: color-mix(in oklch, var(--bolt) 12%, var(--paper-warm));
   border-radius: 4px;
-  box-shadow: -6px 0 0 oklch(0.45 0.105 158 / 0.55);
+  box-shadow: -6px 0 0 color-mix(in oklch, var(--bolt) 55%, transparent);
   transition: background-color 0.35s ease;
 }

@@ -191,23 +191,11 @@ export function PerBenchmarkBarChart({ overview, onSelectTask }: PerBenchmarkBar
             Base
           </span>
           <span className="inline-flex items-center gap-1.5 text-bolt">
-            <span
-              className="inline-block h-2.5 w-3.5 rounded-[1px] border border-dashed border-bolt"
-              style={{
-                backgroundImage:
-                  "repeating-linear-gradient(45deg, rgba(27,107,74,0.34) 0px, rgba(27,107,74,0.34) 2px, rgba(27,107,74,0.10) 2px, rgba(27,107,74,0.10) 5px)",
-              }}
-            />
+            <span className="hatch-gain-swatch inline-block h-2.5 w-3.5 rounded-[1px] border border-dashed border-bolt" />
             +Recipe gain
           </span>
-          <span className="inline-flex items-center gap-1.5 text-[#B91C1C]">
-            <span
-              className="inline-block h-2.5 w-3.5 rounded-[1px] border border-dashed border-[#DC2626]"
-              style={{
-                backgroundImage:
-                  "repeating-linear-gradient(-45deg, rgba(220,38,38,0.36) 0px, rgba(220,38,38,0.36) 2px, rgba(239,68,68,0.12) 2px, rgba(239,68,68,0.12) 5px)",
-              }}
-            />
+          <span className="inline-flex items-center gap-1.5 text-drop-ink">
+            <span className="hatch-drop-swatch inline-block h-2.5 w-3.5 rounded-[1px] border border-dashed border-drop-stroke" />
             -Recipe drop
           </span>
         </div>
@@ -247,8 +235,8 @@ export function PerBenchmarkBarChart({ overview, onSelectTask }: PerBenchmarkBar
               patternUnits="userSpaceOnUse"
               patternTransform="rotate(42)"
             >
-              <rect width="5" height="5" fill="#1B6B4A" fillOpacity="0.18" />
-              <line x1="0" y1="0" x2="0" y2="5" stroke="#1B6B4A" strokeWidth="1.9" strokeOpacity="0.82" />
+              <rect width="5" height="5" fill="var(--bolt)" fillOpacity="0.2" />
+              <line x1="0" y1="0" x2="0" y2="5" stroke="var(--bolt)" strokeWidth="1.9" strokeOpacity="0.86" />
             </pattern>
             <pattern
               id="pb-gain-hatch-muted"
@@ -257,8 +245,8 @@ export function PerBenchmarkBarChart({ overview, onSelectTask }: PerBenchmarkBar
               patternUnits="userSpaceOnUse"
               patternTransform="rotate(42)"
             >
-              <rect width="5" height="5" fill="#1B6B4A" fillOpacity="0.09" />
-              <line x1="0" y1="0" x2="0" y2="5" stroke="#1B6B4A" strokeWidth="1.6" strokeOpacity="0.46" />
+              <rect width="5" height="5" fill="var(--bolt)" fillOpacity="0.1" />
+              <line x1="0" y1="0" x2="0" y2="5" stroke="var(--bolt)" strokeWidth="1.6" strokeOpacity="0.48" />
             </pattern>
             <pattern
               id="pb-drop-hatch"
@@ -267,8 +255,8 @@ export function PerBenchmarkBarChart({ overview, onSelectTask }: PerBenchmarkBar
               patternUnits="userSpaceOnUse"
               patternTransform="rotate(-45)"
             >
-              <rect width="5" height="5" fill="#EF4444" fillOpacity="0.18" />
-              <line x1="0" y1="0" x2="0" y2="5" stroke="#DC2626" strokeWidth="1.6" strokeOpacity="0.74" />
+              <rect width="5" height="5" fill="var(--drop-stroke)" fillOpacity="0.2" />
+              <line x1="0" y1="0" x2="0" y2="5" stroke="var(--drop-stroke)" strokeWidth="1.6" strokeOpacity="0.78" />
             </pattern>
             <pattern
               id="pb-drop-hatch-muted"
@@ -277,8 +265,8 @@ export function PerBenchmarkBarChart({ overview, onSelectTask }: PerBenchmarkBar
               patternUnits="userSpaceOnUse"
               patternTransform="rotate(-45)"
             >
-              <rect width="5" height="5" fill="#EF4444" fillOpacity="0.1" />
-              <line x1="0" y1="0" x2="0" y2="5" stroke="#DC2626" strokeWidth="1.4" strokeOpacity="0.42" />
+              <rect width="5" height="5" fill="var(--drop-stroke)" fillOpacity="0.11" />
+              <line x1="0" y1="0" x2="0" y2="5" stroke="var(--drop-stroke)" strokeWidth="1.4" strokeOpacity="0.44" />
             </pattern>
           </defs>
 
@@ -294,7 +282,7 @@ export function PerBenchmarkBarChart({ overview, onSelectTask }: PerBenchmarkBar
                   y1={24}
                   x2={xEnd - 2}
                   y2={24}
-                  stroke="#C9C3B6"
+                  stroke="var(--chart-bracket)"
                   strokeWidth="1"
                 />
                 <text
@@ -321,8 +309,8 @@ export function PerBenchmarkBarChart({ overview, onSelectTask }: PerBenchmarkBar
                     width={groupW + 5}
                     height={plotH + 4}
                     rx="3"
-                    fill={slot.isGrandSummary ? "#E7E1D3" : "#EFECE3"}
-                    fillOpacity={slot.isGrandSummary ? "0.7" : "0.62"}
+                    fill={slot.isGrandSummary ? "var(--chart-avg-grand)" : "var(--chart-avg-band)"}
+                    fillOpacity={slot.isGrandSummary ? "0.74" : "0.66"}
                   />
                 )}
                 {slot.isSecondaryDiagnostic && (
@@ -332,9 +320,9 @@ export function PerBenchmarkBarChart({ overview, onSelectTask }: PerBenchmarkBar
                     width={groupW + 4}
                     height={plotH + 4}
                     rx="3"
-                    fill="#F4F2EC"
-                    fillOpacity="0.55"
-                    stroke="#C7C1B5"
+                    fill="var(--chart-sahi-bg)"
+                    fillOpacity="0.62"
+                    stroke="var(--chart-sahi-border)"
                     strokeWidth="0.9"
                     strokeDasharray="3 2.5"
                   />
@@ -345,8 +333,8 @@ export function PerBenchmarkBarChart({ overview, onSelectTask }: PerBenchmarkBar
                     y1={pad.top - 8}
                     x2={left + groupW + (baseGap + tierBreakExtra) / 2}
                     y2={pad.top + plotH + 12}
-                    stroke="#3D3A34"
-                    strokeOpacity={si === 15 ? 0.34 : 0.22}
+                    stroke="var(--foreground)"
+                    strokeOpacity={si === 15 ? 0.3 : 0.2}
                     strokeWidth={si === 15 ? 1.3 : 1}
                     strokeDasharray="3 3"
                   />
@@ -365,7 +353,7 @@ export function PerBenchmarkBarChart({ overview, onSelectTask }: PerBenchmarkBar
                   y1={y}
                   x2={width - pad.right}
                   y2={y}
-                  stroke="#D9D4C8"
+                  stroke="var(--chart-grid)"
                   strokeWidth={tick === 0 ? 1.2 : 0.7}
                   strokeDasharray={tick === 0 ? undefined : "2 3"}
                 />
@@ -442,7 +430,7 @@ export function PerBenchmarkBarChart({ overview, onSelectTask }: PerBenchmarkBar
                           width={Math.max(1, barW - 1)}
                           height={Math.max(1.5, yBase - yBest)}
                           fill={muted ? "url(#pb-gain-hatch-muted)" : "url(#pb-gain-hatch)"}
-                          stroke="#1B6B4A"
+                          stroke="var(--bolt)"
                           strokeOpacity={muted ? 0.52 : 1}
                           strokeWidth="1.2"
                           strokeDasharray="2.5 1.8"
@@ -458,7 +446,7 @@ export function PerBenchmarkBarChart({ overview, onSelectTask }: PerBenchmarkBar
                           width={Math.max(1, barW - 1)}
                           height={Math.max(1.5, yBest - yBase)}
                           fill={muted ? "url(#pb-drop-hatch-muted)" : "url(#pb-drop-hatch)"}
-                          stroke="#DC2626"
+                          stroke="var(--drop-stroke)"
                           strokeOpacity={muted ? 0.52 : 1}
                           strokeWidth="1.15"
                           strokeDasharray="2 1.6"
@@ -524,10 +512,10 @@ export function PerBenchmarkBarChart({ overview, onSelectTask }: PerBenchmarkBar
                       hover.best == null
                         ? undefined
                         : hover.best < hover.base - 0.04
-                          ? "#B91C1C"
+                          ? "var(--drop-ink)"
                           : hover.best > hover.base + 0.04
-                            ? "#1B6B4A"
-                            : "#57534E",
+                            ? "var(--bolt)"
+                            : "var(--muted-foreground)",
                   }}
                 >
                   {hover.best != null
