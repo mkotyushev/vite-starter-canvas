@@ -382,7 +382,7 @@ function ResearchMonographPage() {
                     </div>
                     <div className="mt-1 flex items-baseline gap-2 font-mono">
                       <span className="text-2xl font-semibold text-foreground">29.57%</span>
-                      <span className="text-xs font-semibold text-bolt">8.8x base</span>
+                      <span className="text-xs font-semibold text-bolt">+26.21 pp</span>
                     </div>
                     <div className="mt-0.5 font-mono text-[10.5px] text-muted-foreground">
                       37.87% Think / 38.45% NoThink SAHI · 0% loops
