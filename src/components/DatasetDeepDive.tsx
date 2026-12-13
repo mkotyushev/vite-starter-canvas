@@ -3,6 +3,7 @@ import { ChevronLeft, ChevronRight, Eye, Search } from "lucide-react";
 import ftEvalsIntroMd from "../content/ft-evals-intro.md?raw";
 import ftEvalsDiscussionMd from "../content/ft-evals-discussion.md?raw";
 import { adaptTaskDeepDive } from "../lib/reportData";
+import { BoltThinkingTable } from "./BoltThinkingTable";
 import { MarkdownBlock } from "./MarkdownBlock";
 import { PerBenchmarkBarChart } from "./PerBenchmarkBarChart";
 import type {
@@ -808,6 +809,9 @@ export function DatasetDeepDive({ overview }: DatasetDeepDiveProps) {
           />
         </div>
       </section>
+
+      {/* Section 1B: Table 2 — Nemotron-Bolt Reasoning Trace Lengths (Base vs Recipe) */}
+      <BoltThinkingTable />
 
       {/* Section 2: Simplified Dataset Deep-Dive Browser (Base vs Recipe, Mode: All items default) */}
       <section id="dataset-deep-dive" className="scroll-mt-6 rounded-md border border-border bg-card p-5">

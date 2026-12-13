@@ -72,7 +72,7 @@ export function TierBarChart({ data, onJumpToPerBenchmark }: TierBarChartProps) 
       <div className="flex flex-col gap-3 border-b border-border/80 pb-3.5 md:flex-row md:items-center md:justify-between md:gap-4">
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-2 font-mono text-[11px] tracking-wider text-muted-foreground uppercase">
-            <span>Figure 1</span>
+            <span>{viewMode === "universal" ? "Figure 1" : "Figure 2"}</span>
             <span>·</span>
             <span>Eval v3 Native Resolution</span>
           </div>

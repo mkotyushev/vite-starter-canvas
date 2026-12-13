@@ -203,6 +203,15 @@ export function MapflowSection({ data }: MapflowSectionProps) {
 
         {showAllTasks && (
           <div className="mt-3">
+            <div className="mb-2 flex flex-wrap items-baseline justify-between gap-2">
+              <div className="font-mono text-[11px] tracking-wider text-muted-foreground uppercase">
+                Table 3 · Mapflow Interactive 17-Class 3-Seed Breakdown (Base vs E066-R2, w/ retries)
+              </div>
+              <div className="font-mono text-[10.5px] text-muted-foreground">
+                13 countable Things (F1@0.5) · 4 uncountable Stuff regions (Area IoU)
+              </div>
+            </div>
+
             <div className="overflow-x-auto">
               <table className="w-full border-collapse text-left text-xs">
                 <thead>
@@ -271,6 +280,76 @@ export function MapflowSection({ data }: MapflowSectionProps) {
                       </tr>
                     );
                   })}
+
+                  {/* Total summary rows matching the 3 headline KPI boxes above verbatim */}
+                  {(() => {
+                    const thingsGt = data.tasks
+                      .filter((t) => t.type === "thing")
+                      .reduce((acc, t) => acc + t.gt_count, 0);
+                    const allGt = data.tasks.reduce((acc, t) => acc + t.gt_count, 0);
+                    const dMacro = (ft_retry_sensitivity.macro_f1 - base_raw.macro_f1) * 100;
+                    const dMicro = (ft_retry_sensitivity.micro_f1 - base_raw.micro_f1) * 100;
+                    return (
+                      <>
+                        <tr className="border-t-2 border-foreground bg-paper-warm/75 font-semibold">
+                          <td className="px-2.5 py-2 font-sans text-[11.5px] text-foreground">
+                            Total · Macro F1 (13 Things) / Area IoU (4 Stuff)
+                          </td>
+                          <td className="px-2.5 py-2 text-[10px] text-foreground uppercase">MACRO</td>
+                          <td className="px-2.5 py-2 text-right font-normal tabular-nums text-muted-foreground">
+                            {thingsGt.toLocaleString()}
+                          </td>
+                          <td className="px-2.5 py-2 text-right font-medium tabular-nums text-foreground/80">
+                            {(base_raw.macro_f1 * 100).toFixed(2)}%
+                          </td>
+                          <td className="px-2.5 py-2 text-right font-bold tabular-nums text-foreground">
+                            {(ft_retry_sensitivity.macro_f1 * 100).toFixed(2)}%
+                          </td>
+                          <td className="px-2.5 py-2 text-right font-semibold tabular-nums text-bolt">
+                            {dMacro >= 0 ? "+" : ""}
+                            {dMacro.toFixed(2)} pp
+                          </td>
+                          <td className="border-l border-border/60 py-2 pr-1 pl-2.5 text-right font-medium tabular-nums text-muted-foreground whitespace-nowrap">
+                            {(base_raw.macro_area_iou * 100).toFixed(2)}%
+                          </td>
+                          <td className="w-5 px-0.5 py-2 text-center font-normal text-muted-foreground/60 select-none">
+                            →
+                          </td>
+                          <td className="py-2 pr-2.5 pl-1 text-right font-bold tabular-nums text-foreground whitespace-nowrap">
+                            {(ft_retry_sensitivity.macro_area_iou * 100).toFixed(2)}%
+                          </td>
+                        </tr>
+                        <tr className="border-t border-border bg-paper-warm font-semibold">
+                          <td className="px-2.5 py-2 font-sans text-[11.5px] text-foreground">
+                            Total · Instance Micro F1 (13 Things) / All-17 Area IoU
+                          </td>
+                          <td className="px-2.5 py-2 text-[10px] text-foreground uppercase">MICRO</td>
+                          <td className="px-2.5 py-2 text-right font-normal tabular-nums text-muted-foreground">
+                            {allGt.toLocaleString()}
+                          </td>
+                          <td className="px-2.5 py-2 text-right font-medium tabular-nums text-foreground/80">
+                            {(base_raw.micro_f1 * 100).toFixed(2)}%
+                          </td>
+                          <td className="px-2.5 py-2 text-right font-bold tabular-nums text-foreground">
+                            {(ft_retry_sensitivity.micro_f1 * 100).toFixed(2)}%
+                          </td>
+                          <td className="px-2.5 py-2 text-right font-semibold tabular-nums text-bolt">
+                            {dMicro >= 0 ? "+" : ""}
+                            {dMicro.toFixed(2)} pp
+                          </td>
+                          <td className="border-l border-border/60 py-2 pr-1 pl-2.5 text-right font-medium tabular-nums text-muted-foreground whitespace-nowrap">
+                            {(base_raw.all17_area_iou * 100).toFixed(2)}%
+                          </td>
+                          <td className="w-5 px-0.5 py-2 text-center font-normal text-muted-foreground/60 select-none">
+                            →
+                          </td>
+                          <td className="py-2 pr-2.5 pl-1 text-right font-bold tabular-nums text-foreground whitespace-nowrap">
+                            {(ft_retry_sensitivity.all17_area_iou * 100).toFixed(2)}%
+                          </td>
+                        </tr>
+                      </>
+                    );
+                  })()}
                 </tbody>
               </table>
             </div>

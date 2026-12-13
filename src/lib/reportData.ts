@@ -393,6 +393,7 @@ export function adaptMapflow(raw: any): MapflowBundle {
         micro_f1_sd: b.micro_f1?.sd ?? 0.0318,
         macro_area_iou: b.stuff4_area_iou?.mean ?? 0.5016,
         macro_area_iou_sd: b.stuff4_area_iou?.sd ?? 0.0127,
+        all17_area_iou: b.all17_area_iou?.mean ?? 0.4988,
         finished: finishedStr(b.per_seed),
         mean_calls: meanCalls(b.per_seed) || 19.1,
         mean_runs: 3.3,
@@ -404,6 +405,7 @@ export function adaptMapflow(raw: any): MapflowBundle {
         micro_f1_sd: f.micro_f1?.sd ?? 0.0343,
         macro_area_iou: f.stuff4_area_iou?.mean ?? 0.4777,
         macro_area_iou_sd: f.stuff4_area_iou?.sd ?? 0.0764,
+        all17_area_iou: f.all17_area_iou?.mean ?? 0.496,
         finished: finishedStr(f.per_seed),
         mean_calls: meanCalls(f.per_seed) || 20.9,
         mean_runs: 2.8,
@@ -415,6 +417,7 @@ export function adaptMapflow(raw: any): MapflowBundle {
         micro_f1_sd: r.micro_f1?.sd ?? 0.025,
         macro_area_iou: r.stuff4_area_iou?.mean ?? 0.5161,
         macro_area_iou_sd: r.stuff4_area_iou?.sd ?? 0.0164,
+        all17_area_iou: r.all17_area_iou?.mean ?? 0.5196,
         finished: finishedStr(r.per_seed) || "50/51",
         explanation:
           hl.retry_note ??

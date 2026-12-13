@@ -164,7 +164,7 @@ export function ExperimentsSection({ markdown, data }: ExperimentsSectionProps) 
           <div className="flex flex-wrap items-end justify-between gap-2">
             <div>
               <div className="font-mono text-[11px] tracking-wider text-muted-foreground uppercase">
-                Figure 2 · Causal Experiment Lineage ({data.nodes.length} Nodes · {data.directions.length}{" "}
+                Figure 3 · Causal Experiment Lineage ({data.nodes.length} Nodes · {data.directions.length}{" "}
                 Directions)
               </div>
               <h2 className="mt-0.5 font-serif text-xl font-medium text-foreground">
@@ -520,7 +520,7 @@ export function ExperimentsSection({ markdown, data }: ExperimentsSectionProps) 
         <div className="flex flex-col gap-3 border-b border-border/80 pb-3.5 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <div className="font-mono text-[11px] tracking-wider text-muted-foreground uppercase">
-              Table 2 · Complete Experiment Ledger ({filteredTable.length} / {data.nodes.length} shown)
+              Table 4 · Complete Experiment Ledger ({filteredTable.length} / {data.nodes.length} shown)
             </div>
             <h2 className="mt-0.5 font-serif text-xl font-medium text-foreground">
               Flat experiments table

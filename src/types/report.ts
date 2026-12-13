@@ -172,6 +172,7 @@ export interface MapflowBundle {
       micro_f1_sd: number;
       macro_area_iou: number;
       macro_area_iou_sd: number;
+      all17_area_iou: number;
       finished: string;
       mean_calls: number;
       mean_runs: number;
@@ -183,6 +184,7 @@ export interface MapflowBundle {
       micro_f1_sd: number;
       macro_area_iou: number;
       macro_area_iou_sd: number;
+      all17_area_iou: number;
       finished: string;
       mean_calls: number;
       mean_runs: number;
@@ -194,6 +196,7 @@ export interface MapflowBundle {
       micro_f1_sd: number;
       macro_area_iou: number;
       macro_area_iou_sd: number;
+      all17_area_iou: number;
       finished: string;
       explanation: string;
     };
