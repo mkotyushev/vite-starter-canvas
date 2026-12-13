@@ -127,16 +127,16 @@ function ImageBoxOverlay({
   const dense = totalBoxes > 40;
   const strokeW = dense ? 2.2 : 4.2;
   const hasDims = Boolean(width && height && width > 0 && height > 0);
+  const cappedMaxW = hasDims ? Math.round(300 * (width! / height!)) : 400;
 
   return (
-    <div className="flex w-full items-center justify-center rounded border border-border bg-paper-warm p-1">
+    <div className="flex w-full min-w-0 max-w-full items-center justify-center overflow-hidden rounded border border-border bg-paper-warm p-1">
       <div
-        className="relative w-full overflow-hidden rounded-xs bg-foreground/5"
-        style={
-          hasDims
-            ? { aspectRatio: `${width} / ${height}`, maxHeight: "300px" }
-            : { aspectRatio: "4 / 3" }
-        }
+        className="relative w-full max-w-full overflow-hidden rounded-xs bg-foreground/5"
+        style={{
+          aspectRatio: hasDims ? `${width} / ${height}` : "4 / 3",
+          maxWidth: `${cappedMaxW}px`,
+        }}
       >
         {!imgFailed ? (
           <img
@@ -262,9 +262,9 @@ function DeepDiveExampleCard({
       : "";
 
   return (
-    <article className="flex flex-col rounded border border-border bg-background p-3.5">
-      <div className="mb-2 flex items-center justify-between gap-2 font-mono text-[11px]">
-        <span className="truncate font-semibold text-foreground">
+    <article className="flex min-w-0 max-w-full flex-col overflow-hidden rounded border border-border bg-background p-3 sm:p-3.5">
+      <div className="mb-2 flex flex-wrap items-center justify-between gap-1.5 font-mono text-[11px]">
+        <span className="min-w-0 flex-1 truncate font-semibold text-foreground">
           #{item.index} · {item.item_id}
         </span>
         <div className="flex shrink-0 items-center gap-1.5">
@@ -360,7 +360,7 @@ function DeepDiveExampleCard({
       )}
 
       {item.prompt && (
-        <p className="mt-2 line-clamp-2 text-xs text-muted-foreground">
+        <p className="mt-2 line-clamp-2 break-words text-xs text-muted-foreground">
           <span className="font-semibold text-foreground">Prompt:</span> {item.prompt}
         </p>
       )}
@@ -384,18 +384,18 @@ function DeepDiveExampleCard({
               </div>
             </div>
           )}
-          <div className="grid gap-2 sm:grid-cols-2">
-            <div>
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+            <div className="min-w-0">
               <div className="font-mono text-[10px] text-mistral8 uppercase">Base output</div>
-              <div className="mt-0.5 max-h-32 overflow-y-auto rounded bg-paper-warm p-2 font-mono text-[10.5px] whitespace-pre-wrap">
+              <div className="mt-0.5 max-h-32 overflow-y-auto break-words rounded bg-paper-warm p-2 font-mono text-[10.5px] whitespace-pre-wrap">
                 {rBase?.pred_text || "—"}
               </div>
             </div>
-            <div>
+            <div className="min-w-0">
               <div className="font-mono text-[10px] uppercase" style={{ color: activePair.color }}>
                 Recipe output
               </div>
-              <div className="mt-0.5 max-h-32 overflow-y-auto rounded bg-paper-warm p-2 font-mono text-[10.5px] whitespace-pre-wrap">
+              <div className="mt-0.5 max-h-32 overflow-y-auto break-words rounded bg-paper-warm p-2 font-mono text-[10.5px] whitespace-pre-wrap">
                 {rBest?.pred_text || "—"}
               </div>
             </div>
@@ -821,7 +821,7 @@ export function DatasetDeepDive({ overview }: DatasetDeepDiveProps) {
       <BoltThinkingTable />
 
       {/* Section 2: Simplified Dataset Deep-Dive Browser (Base vs Recipe, Mode: All items default) */}
-      <section id="dataset-deep-dive" className="scroll-mt-6 rounded-md border border-border bg-card p-5">
+      <section id="dataset-deep-dive" className="scroll-mt-6 overflow-hidden rounded-md border border-border bg-card p-3.5 sm:p-5">
         <div className="flex flex-col gap-3 border-b border-border/80 pb-4">
           <div className="flex flex-wrap items-end justify-between gap-2">
             <div>
@@ -937,14 +937,14 @@ export function DatasetDeepDive({ overview }: DatasetDeepDiveProps) {
               )}
             </div>
 
-            <div className="relative">
+            <div className="relative w-full sm:w-auto">
               <Search className="pointer-events-none absolute top-1/2 left-2.5 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" />
               <input
                 type="text"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search item, class, prompt…"
-                className="w-52 rounded border border-border bg-background py-1 pr-2.5 pl-8 text-xs text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-bolt"
+                className="w-full rounded border border-border bg-background py-1 pr-2.5 pl-8 text-xs text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-bolt sm:w-52"
               />
             </div>
           </div>
@@ -997,11 +997,11 @@ export function DatasetDeepDive({ overview }: DatasetDeepDiveProps) {
           )}
           {!loadingTask && !loadError && taskData && (
             <>
-              <div className="mb-3 flex items-center justify-between font-mono text-[11px] text-muted-foreground">
+              <div className="mb-3 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-muted-foreground">
                 <span>
                   Showing {pagedItems.length} of {filteredItems.length} items (total {taskData.items.length})
                 </span>
-                <div className="flex items-center gap-1.5">
+                <div className="flex shrink-0 items-center gap-1.5 whitespace-nowrap">
                   <button
                     type="button"
                     disabled={page === 0}
@@ -1010,7 +1010,7 @@ export function DatasetDeepDive({ overview }: DatasetDeepDiveProps) {
                   >
                     <ChevronLeft className="h-3.5 w-3.5" />
                   </button>
-                  <span>
+                  <span className="whitespace-nowrap">
                     Page {page + 1} / {totalPages}
                   </span>
                   <button
@@ -1024,7 +1024,7 @@ export function DatasetDeepDive({ overview }: DatasetDeepDiveProps) {
                 </div>
               </div>
 
-              <div className="grid gap-4 md:grid-cols-2">
+              <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                 {pagedItems.map((item) => (
                   <DeepDiveExampleCard
                     key={`${selectedTask}-${activePair.id}-${item.item_id}`}
@@ -1038,11 +1038,11 @@ export function DatasetDeepDive({ overview }: DatasetDeepDiveProps) {
 
               {/* Bottom pagination bar mirroring top selector */}
               {filteredItems.length > 0 && (
-                <div className="mt-4 flex items-center justify-between border-t border-border/70 pt-3 font-mono text-[11px] text-muted-foreground">
+                <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-border/70 pt-3 font-mono text-[11px] text-muted-foreground">
                   <span>
                     Showing {pagedItems.length} of {filteredItems.length} items (total {taskData.items.length})
                   </span>
-                  <div className="flex items-center gap-1.5">
+                  <div className="flex shrink-0 items-center gap-1.5 whitespace-nowrap">
                     <button
                       type="button"
                       disabled={page === 0}
@@ -1054,7 +1054,7 @@ export function DatasetDeepDive({ overview }: DatasetDeepDiveProps) {
                     >
                       <ChevronLeft className="h-3.5 w-3.5" />
                     </button>
-                    <span>
+                    <span className="whitespace-nowrap">
                       Page {page + 1} / {totalPages}
                     </span>
                     <button

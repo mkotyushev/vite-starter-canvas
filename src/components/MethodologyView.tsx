@@ -98,14 +98,14 @@ export function MethodologyView({ markdown }: MethodologyViewProps) {
       </div>
 
       <div
-        className={`grid items-start gap-6 ${
-          showToc ? "lg:grid-cols-[240px_minmax(0,1fr)]" : "grid-cols-1"
+        className={`grid grid-cols-1 items-start gap-6 ${
+          showToc ? "lg:grid-cols-[240px_minmax(0,1fr)]" : ""
         }`}
       >
         {showToc && (
           <aside
             aria-label="Methodology Table of Contents"
-            className="rounded-md border border-border bg-card p-4 lg:sticky lg:top-5"
+            className="min-w-0 max-w-full rounded-md border border-border bg-card p-4 lg:sticky lg:top-5"
           >
             <div className="mb-2.5 flex items-center gap-1.5 border-b border-border/80 pb-2 font-mono text-[10.5px] font-semibold tracking-wider text-muted-foreground uppercase">
               <ListTree className="h-3.5 w-3.5 text-bolt" />
@@ -135,7 +135,7 @@ export function MethodologyView({ markdown }: MethodologyViewProps) {
           </aside>
         )}
 
-        <section className="rounded-md border border-border bg-card p-6 sm:p-8">
+        <section className="min-w-0 max-w-full overflow-hidden rounded-md border border-border bg-card p-4 sm:p-8">
           <MarkdownBlock
             content={markdown}
             enableAnchors

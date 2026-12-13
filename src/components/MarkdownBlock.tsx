@@ -194,7 +194,7 @@ export const MarkdownBlock = memo(function MarkdownBlock({
         components={{
           pre: ({ children }) => <CopyablePre>{children}</CopyablePre>,
           table: ({ children }) => (
-            <div className="my-4 overflow-x-auto rounded border border-border bg-card">
+            <div className="my-4 w-full max-w-full overflow-x-auto rounded border border-border bg-card">
               <table className="!my-0">{children}</table>
             </div>
           ),
@@ -276,5 +276,5 @@ export const MarkdownBlock = memo(function MarkdownBlock({
     );
   }, [content, enableAnchors, anchorBaseQuery, headingByLine, sectionByLine]);
 
-  return <div className={`editorial-prose ${className}`}>{rendered}</div>;
+  return <div className={`editorial-prose min-w-0 max-w-full ${className}`}>{rendered}</div>;
 });
