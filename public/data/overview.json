@@ -1,0 +1,2806 @@
+{
+  "schema": "halo.writeup.overview/1",
+  "eval_version": "v3",
+  "eval_protocol_note": "Unclamped native-resolution Eval v3 (max_image_side=0, rf_odv2_max_image_side=0, qwen_max_pixels=2.56M, Bolt discrete {280,560,1120}). Flagship Bolt-E4B Think=med and Ministral-3-8B evaluated across 3 seeds (42, 43, 44).",
+  "media_rel_prefix": "eval_media",
+  "box_format": "xyxy_1000",
+  "task_order": [
+    "refcoco_m",
+    "countbench",
+    "coco_det",
+    "ocrbench",
+    "cvbench",
+    "behavior_ground",
+    "behavior_vqa",
+    "rf_odv2_local",
+    "mmmu",
+    "realworldqa",
+    "mmlu_pro",
+    "ifeval"
+  ],
+  "tasks": [
+    {
+      "id": "refcoco_m",
+      "label": "RefCOCO-M",
+      "short_label": "RefCOCO",
+      "tier": "tier1",
+      "tier_label": "Tier 1: Perception",
+      "primary_metric": "acc50",
+      "primary_label": "Acc@0.5",
+      "source": "moondream/refcoco-m (val, 250)",
+      "has_images": true,
+      "has_boxes": true,
+      "description": "Single-object referring expression grounding in normalized [0, 1000] coordinates.",
+      "secondary_metrics": [
+        [
+          "acc75",
+          "Acc@0.75",
+          "pct"
+        ],
+        [
+          "mean_iou",
+          "Mean IoU",
+          "pct"
+        ],
+        [
+          "parse_rate",
+          "Parse %",
+          "pct"
+        ],
+        [
+          "thinking_truncated_rate",
+          "Trunc %",
+          "pct"
+        ]
+      ],
+      "optional": false
+    },
+    {
+      "id": "countbench",
+      "label": "CountBenchQA",
+      "short_label": "Count",
+      "tier": "tier1",
+      "tier_label": "Tier 1: Perception",
+      "primary_metric": "exact_match",
+      "primary_label": "Exact Match",
+      "source": "vikhyatk/CountBenchQA (test, 250)",
+      "has_images": true,
+      "has_boxes": false,
+      "description": "Integer object counting stratified across ground-truth counts 2..10.",
+      "secondary_metrics": [
+        [
+          "mae",
+          "MAE",
+          "num"
+        ],
+        [
+          "parse_rate",
+          "Parse %",
+          "pct"
+        ],
+        [
+          "thinking_truncated_rate",
+          "Trunc %",
+          "pct"
+        ]
+      ],
+      "optional": false
+    },
+    {
+      "id": "coco_det",
+      "label": "COCO-Det",
+      "short_label": "COCO-Det",
+      "tier": "tier1",
+      "tier_label": "Tier 1: Perception",
+      "primary_metric": "f1_50",
+      "primary_label": "F1@0.5",
+      "source": "detection-datasets/coco (val, 150 imgs / 300 queries)",
+      "has_images": true,
+      "has_boxes": true,
+      "description": "Multi-instance class detection (150 present + 150 absent distractor queries).",
+      "secondary_metrics": [
+        [
+          "cg_f1",
+          "cgF1",
+          "pct"
+        ],
+        [
+          "f1_75",
+          "F1@0.75",
+          "pct"
+        ],
+        [
+          "present_f1_50",
+          "pmF1@50",
+          "pct"
+        ],
+        [
+          "ap50",
+          "AP@50",
+          "pct"
+        ],
+        [
+          "absent_fp_rate",
+          "Absent FP",
+          "pct"
+        ]
+      ],
+      "optional": false
+    },
+    {
+      "id": "ocrbench",
+      "label": "OCRBench",
+      "short_label": "OCR",
+      "tier": "tier1",
+      "tier_label": "Tier 1: Perception",
+      "primary_metric": "accuracy",
+      "primary_label": "Accuracy",
+      "source": "echo840/OCRBench (test, 250 stratified)",
+      "has_images": true,
+      "has_boxes": false,
+      "description": "Scene text, handwriting, KIE, math expressions (HME100K), and document OCR.",
+      "secondary_metrics": [
+        [
+          "thinking_truncated_rate",
+          "Trunc %",
+          "pct"
+        ]
+      ],
+      "optional": false
+    },
+    {
+      "id": "cvbench",
+      "label": "CV-Bench",
+      "short_label": "CV-Bench",
+      "tier": "tier1",
+      "tier_label": "Tier 1: Perception",
+      "primary_metric": "accuracy",
+      "primary_label": "Accuracy",
+      "source": "nyu-visionx/CV-Bench (2D + 3D, 300)",
+      "has_images": true,
+      "has_boxes": false,
+      "description": "2D spatial relation/counting and 3D depth/distance multiple-choice reasoning.",
+      "secondary_metrics": [
+        [
+          "accuracy_2d",
+          "2D Acc",
+          "pct"
+        ],
+        [
+          "accuracy_3d",
+          "3D Acc",
+          "pct"
+        ],
+        [
+          "parse_rate",
+          "Parse %",
+          "pct"
+        ]
+      ],
+      "optional": false
+    },
+    {
+      "id": "behavior_ground",
+      "label": "BEHAVIOR-Ground",
+      "short_label": "BEH-Gnd",
+      "tier": "tier2",
+      "tier_label": "Tier 2: Fresh (Oct 2026)",
+      "primary_metric": "acc50",
+      "primary_label": "Acc@0.5",
+      "source": "BEHAVIOR-Spatial IR (Oct 2026, 150)",
+      "has_images": true,
+      "has_boxes": true,
+      "description": "Post-Feb-2026 robotics egocentric spatial referring grounding across 14 VLA tasks.",
+      "secondary_metrics": [
+        [
+          "acc75",
+          "Acc@0.75",
+          "pct"
+        ],
+        [
+          "mean_iou",
+          "Mean IoU",
+          "pct"
+        ],
+        [
+          "parse_rate",
+          "Parse %",
+          "pct"
+        ],
+        [
+          "thinking_truncated_rate",
+          "Trunc %",
+          "pct"
+        ]
+      ],
+      "optional": false
+    },
+    {
+      "id": "behavior_vqa",
+      "label": "BEHAVIOR-VQA",
+      "short_label": "BEH-VQA",
+      "tier": "tier2",
+      "tier_label": "Tier 2: Fresh (Oct 2026)",
+      "primary_metric": "accuracy",
+      "primary_label": "Accuracy",
+      "source": "BEHAVIOR-Spatial VQA (Oct 2026, 150)",
+      "has_images": true,
+      "has_boxes": false,
+      "description": "Post-Feb-2026 single-frame spatial relation & embodied reasoning MCQ.",
+      "secondary_metrics": [
+        [
+          "parse_rate",
+          "Parse %",
+          "pct"
+        ],
+        [
+          "thinking_truncated_rate",
+          "Trunc %",
+          "pct"
+        ]
+      ],
+      "optional": false
+    },
+    {
+      "id": "rf_odv2_local",
+      "label": "RF-ODv2 Local",
+      "short_label": "RF-ODv2",
+      "tier": "tier2",
+      "tier_label": "Tier 2: Fresh (2026)",
+      "primary_metric": "map50",
+      "primary_label": "mAP@50",
+      "source": "Curated 8-domain open 2026 OD (127 imgs, 8.5k boxes)",
+      "has_images": true,
+      "has_boxes": true,
+      "description": "Dense multi-class small-object detection across 8 domains with axis-aligned coordinate-collapse stress scenes.",
+      "secondary_metrics": [
+        [
+          "map50_95",
+          "mAP@50:95",
+          "pct"
+        ],
+        [
+          "f1_50",
+          "F1@0.5",
+          "pct"
+        ],
+        [
+          "recall_50_sz_lt1",
+          "Rec<1%",
+          "pct"
+        ],
+        [
+          "recall_50_axis_aligned",
+          "Aligned Rec",
+          "pct"
+        ],
+        [
+          "loop_collapse_rate",
+          "Loop %",
+          "pct"
+        ],
+        [
+          "dup_box_rate",
+          "Dup %",
+          "pct"
+        ]
+      ],
+      "optional": true
+    },
+    {
+      "id": "mmmu",
+      "label": "MMMU",
+      "short_label": "MMMU",
+      "tier": "retention",
+      "tier_label": "Retention: General",
+      "primary_metric": "accuracy",
+      "primary_label": "Accuracy",
+      "source": "MMMU/MMMU (val, 240 / 30 subjects)",
+      "has_images": true,
+      "has_boxes": false,
+      "description": "College-level multi-discipline multimodal reasoning across all 30 subjects.",
+      "secondary_metrics": [
+        [
+          "parse_rate",
+          "Parse %",
+          "pct"
+        ],
+        [
+          "thinking_truncated_rate",
+          "Trunc %",
+          "pct"
+        ]
+      ],
+      "optional": false
+    },
+    {
+      "id": "realworldqa",
+      "label": "RealWorldQA",
+      "short_label": "RWQA",
+      "tier": "retention",
+      "tier_label": "Retention: General",
+      "primary_metric": "accuracy",
+      "primary_label": "Accuracy",
+      "source": "xai-org/RealworldQA (test, 250)",
+      "has_images": true,
+      "has_boxes": false,
+      "description": "Real-world natural-scene spatial and factual VQA (MCQ + short answer).",
+      "secondary_metrics": [
+        [
+          "thinking_truncated_rate",
+          "Trunc %",
+          "pct"
+        ]
+      ],
+      "optional": false
+    },
+    {
+      "id": "mmlu_pro",
+      "label": "MMLU-Pro",
+      "short_label": "MMLU-Pro",
+      "tier": "retention",
+      "tier_label": "Retention: General",
+      "primary_metric": "accuracy",
+      "primary_label": "Accuracy",
+      "source": "TIGER-Lab/MMLU-Pro (test, 280 / 14 cats)",
+      "has_images": false,
+      "has_boxes": false,
+      "description": "Pure-text 10-way academic & professional knowledge retention benchmark.",
+      "secondary_metrics": [
+        [
+          "parse_rate",
+          "Parse %",
+          "pct"
+        ],
+        [
+          "thinking_truncated_rate",
+          "Trunc %",
+          "pct"
+        ]
+      ],
+      "optional": false
+    },
+    {
+      "id": "ifeval",
+      "label": "IFEval",
+      "short_label": "IFEval",
+      "tier": "retention",
+      "tier_label": "Retention: General",
+      "primary_metric": "prompt_strict",
+      "primary_label": "Prompt Strict",
+      "source": "google/IFEval (200 verifiable prompts)",
+      "has_images": false,
+      "has_boxes": false,
+      "description": "Pure-text strict instruction-following retention (detects JSON/format leakage).",
+      "secondary_metrics": [
+        [
+          "instruction_strict",
+          "Inst Strict",
+          "pct"
+        ],
+        [
+          "thinking_truncated_rate",
+          "Trunc %",
+          "pct"
+        ]
+      ],
+      "optional": false
+    },
+    {
+      "id": "rf_odv2_local_sahi",
+      "label": "RF-ODv2 SAHI (3x3@560)",
+      "short_label": "RF-SAHI",
+      "tier": "tier2",
+      "tier_label": "Tier 2: Fresh (2026) · Equalized SAHI",
+      "primary_metric": "map50",
+      "primary_label": "mAP@50",
+      "source": "Curated 8-domain open 2026 OD (127 imgs, 3x3 tiled SAHI @ 560 tokens)",
+      "has_images": true,
+      "has_boxes": true,
+      "description": "Inference-time 3x3 tiled SAHI + WBF fusion at equalized 560 soft-token resolution on RF-ODv2 Local.",
+      "secondary_metrics": [
+        [
+          "f1_50",
+          "F1@0.5",
+          "pct"
+        ],
+        [
+          "recall_50_sz_lt1",
+          "Rec<1%",
+          "pct"
+        ],
+        [
+          "loop_collapse_rate",
+          "Loop %",
+          "pct"
+        ]
+      ],
+      "optional": true
+    },
+    {
+      "id": "coco_det_sahi",
+      "label": "COCO-Det SAHI",
+      "short_label": "COCO-SAHI",
+      "tier": "tier1",
+      "tier_label": "Tier 1: Perception · SAHI",
+      "primary_metric": "f1_50",
+      "primary_label": "F1@0.5",
+      "source": "detection-datasets/coco (val, 150 imgs / 300 queries, SAHI tiled)",
+      "has_images": true,
+      "has_boxes": true,
+      "description": "Tiled SAHI multi-instance class detection on COCO-Det (present + absent queries).",
+      "secondary_metrics": [
+        [
+          "cg_f1",
+          "cgF1",
+          "pct"
+        ],
+        [
+          "ap50",
+          "AP@50",
+          "pct"
+        ],
+        [
+          "absent_fp_rate",
+          "Absent FP",
+          "pct"
+        ]
+      ],
+      "optional": true
+    }
+  ],
+  "tier_groups": [
+    {
+      "id": "tier1_perception",
+      "label": "Tier 1: Perception",
+      "short_label": "Tier 1",
+      "tasks": [
+        "refcoco_m",
+        "countbench",
+        "coco_det",
+        "ocrbench",
+        "cvbench"
+      ]
+    },
+    {
+      "id": "tier2_fresh_spatial",
+      "label": "Tier 2: Fresh Spatial (2026)",
+      "short_label": "Tier 2",
+      "tasks": [
+        "behavior_ground",
+        "behavior_vqa",
+        "rf_odv2_local"
+      ]
+    },
+    {
+      "id": "general_retention",
+      "label": "General Retention",
+      "short_label": "Retention",
+      "tasks": [
+        "mmmu",
+        "realworldqa",
+        "mmlu_pro",
+        "ifeval"
+      ]
+    }
+  ],
+  "model_order": [
+    "nemotron-bolt-e4b",
+    "ministral-3-8b",
+    "ministral-3-3b",
+    "qwen3.5-9b"
+  ],
+  "models": {
+    "nemotron-bolt-e4b": {
+      "model_key": "nemotron-bolt-e4b",
+      "display_name": "Nemotron-3.5-Bolt-VL-E4B",
+      "role": "flagship",
+      "track": "ft-nemotron",
+      "architecture": "Gemma4ForConditionalGeneration (E4B active, latent vision/audio intact)",
+      "hub_base": "nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16",
+      "best_experiment": "E066-R2 Ep1 (E068)",
+      "recipe_summary": "Stage-1 109.2k discrete {280,560,1120} LM-only LoRA + 2.5k self-thought anchor -> 2-round discrete VLM-SMPO (R1 anti-loop + R2 on-policy recall-deficit, Ep1 ckpt-40)",
+      "primary_pair": {
+        "base_run_key": "bolt_base_think",
+        "best_run_key": "bolt_e066_r2_think",
+        "seeds": 3,
+        "mode": "Think=medium",
+        "deltas": {
+          "composites_pp": {
+            "tier1_perception": 8.85,
+            "tier2_fresh_spatial": 16.66,
+            "general_retention": 2.06,
+            "vision_overall": 12.76,
+            "all12_avg": 8.54
+          },
+          "tasks_pp": {
+            "refcoco_m": 18.0,
+            "countbench": 2.0,
+            "coco_det": 24.12,
+            "ocrbench": 0.0,
+            "cvbench": 0.11,
+            "behavior_ground": 20.0,
+            "behavior_vqa": 3.78,
+            "rf_odv2_local": 26.21,
+            "mmmu": 2.36,
+            "realworldqa": 2.93,
+            "mmlu_pro": 1.43,
+            "ifeval": 1.5
+          },
+          "sahi_pp": {
+            "rf_odv2_local_sahi": 32.03,
+            "coco_det_sahi": 17.66
+          }
+        }
+      },
+      "nothink_pair": {
+        "base_run_key": "bolt_base_nothink",
+        "best_run_key": "bolt_e066_r2_nothink",
+        "seeds": 1,
+        "mode": "NoThink",
+        "deltas": {
+          "composites_pp": {
+            "tier1_perception": 22.81,
+            "tier2_fresh_spatial": 17.0,
+            "general_retention": -2.59,
+            "vision_overall": 19.91,
+            "all12_avg": 12.89
+          },
+          "tasks_pp": {
+            "refcoco_m": 65.2,
+            "countbench": 1.6,
+            "coco_det": 44.27,
+            "ocrbench": 0.0,
+            "cvbench": 3.0,
+            "behavior_ground": 20.0,
+            "behavior_vqa": 1.33,
+            "rf_odv2_local": 29.66,
+            "mmmu": 1.67,
+            "realworldqa": -1.2,
+            "mmlu_pro": -0.35,
+            "ifeval": -10.5
+          },
+          "sahi_pp": {
+            "rf_odv2_local_sahi": 37.53,
+            "coco_det_sahi": 35.59
+          }
+        }
+      },
+      "stage_progression_v3_think": [
+        {
+          "stage": "Base",
+          "experiment": "E047",
+          "run_key": "bolt_base_think",
+          "seeds": 3,
+          "tier1": 0.69,
+          "tier2": 0.2075,
+          "retention": 0.6577,
+          "all12": 0.5586,
+          "rf_odv2": 0.0336,
+          "rf_odv2_sahi": 0.0584,
+          "coco_det": 0.3709,
+          "countbench": 0.7347
+        },
+        {
+          "stage": "Stage-1 SFT (109k)",
+          "experiment": "E065",
+          "run_key": "bolt_e065_sft_think",
+          "seeds": 1,
+          "tier1": 0.7657,
+          "tier2": 0.3371,
+          "retention": 0.6649,
+          "all12": 0.625,
+          "rf_odv2": 0.2712,
+          "rf_odv2_sahi": 0.3583,
+          "coco_det": 0.5839,
+          "countbench": 0.712
+        },
+        {
+          "stage": "Stage-2 SMPO R1",
+          "experiment": "E066",
+          "run_key": "bolt_e066_r1_think",
+          "seeds": 1,
+          "tier1": 0.7631,
+          "tier2": 0.3453,
+          "retention": 0.6921,
+          "all12": 0.635,
+          "rf_odv2": 0.296,
+          "rf_odv2_sahi": 0.3692,
+          "coco_det": 0.5909,
+          "countbench": 0.756
+        },
+        {
+          "stage": "Stage-2 SMPO R2 Ep1",
+          "experiment": "E068",
+          "run_key": "bolt_e066_r2_think",
+          "seeds": 3,
+          "tier1": 0.7785,
+          "tier2": 0.3741,
+          "retention": 0.6783,
+          "all12": 0.644,
+          "rf_odv2": 0.2957,
+          "rf_odv2_sahi": 0.3787,
+          "coco_det": 0.6121,
+          "countbench": 0.7547
+        }
+      ]
+    },
+    "ministral-3-8b": {
+      "model_key": "ministral-3-8b",
+      "display_name": "Ministral-3-8B-Instruct",
+      "role": "companion",
+      "track": "ft-mistral",
+      "architecture": "Mistral3ForConditionalGeneration (8.4B LM + 403M Pixtral ViT)",
+      "hub_base": "mistralai/Ministral-3-8B-Instruct-2512-BF16",
+      "best_experiment": "E058",
+      "recipe_summary": "Stage-1 108.8k LM-only LoRA (r=64) -> 2-round VLM-SMPO -> R1-heavy LoRA Pareto blend (S1 + 0.80*R1 + 0.35*R2)",
+      "primary_pair": {
+        "base_run_key": "ministral8b_base",
+        "best_run_key": "ministral8b_e058",
+        "seeds": 3,
+        "mode": "Instruct",
+        "deltas": {
+          "composites_pp": {
+            "tier1_perception": 18.27,
+            "tier2_fresh_spatial": 7.11,
+            "general_retention": -1.32,
+            "vision_overall": 12.69,
+            "all12_avg": 8.95
+          },
+          "tasks_pp": {
+            "refcoco_m": 75.33,
+            "countbench": -20.53,
+            "coco_det": 41.39,
+            "ocrbench": -1.86,
+            "cvbench": -3.0,
+            "behavior_ground": 18.67,
+            "behavior_vqa": -3.56,
+            "rf_odv2_local": 6.22,
+            "mmmu": 1.81,
+            "realworldqa": -4.93,
+            "mmlu_pro": 2.39,
+            "ifeval": -4.5
+          },
+          "sahi_pp": {}
+        }
+      }
+    },
+    "ministral-3-3b": {
+      "model_key": "ministral-3-3b",
+      "display_name": "Ministral-3-3B-Instruct",
+      "role": "companion",
+      "track": "ft-mistral",
+      "architecture": "Mistral3ForConditionalGeneration (3.4B LM + 403M Pixtral ViT)",
+      "hub_base": "mistralai/Ministral-3-3B-Instruct-2512-BF16",
+      "best_experiment": "E056",
+      "recipe_summary": "Stage-1 108.8k LM-only LoRA (r=64) -> 2-round VLM-SMPO -> R1-heavy LoRA Pareto blend (S1 + 0.80*R1 + 0.35*R2)",
+      "primary_pair": {
+        "base_run_key": "ministral3b_base",
+        "best_run_key": "ministral3b_e056",
+        "seeds": 1,
+        "mode": "Instruct",
+        "deltas": {
+          "composites_pp": {
+            "tier1_perception": 16.16,
+            "tier2_fresh_spatial": 6.95,
+            "general_retention": 0.7,
+            "vision_overall": 11.56,
+            "all12_avg": 8.71
+          },
+          "tasks_pp": {
+            "refcoco_m": 83.6,
+            "countbench": -41.6,
+            "coco_det": 48.93,
+            "ocrbench": -4.8,
+            "cvbench": -5.33,
+            "behavior_ground": 13.33,
+            "behavior_vqa": -0.66,
+            "rf_odv2_local": 8.21,
+            "mmmu": 0.0,
+            "realworldqa": 1.6,
+            "mmlu_pro": 0.71,
+            "ifeval": 0.5
+          },
+          "sahi_pp": {}
+        }
+      }
+    },
+    "qwen3.5-9b": {
+      "model_key": "qwen3.5-9b",
+      "display_name": "Qwen3.5-9B",
+      "role": "companion",
+      "track": "ft-hf (cross-family direct SMPO transfer)",
+      "architecture": "Qwen3_5ForConditionalGeneration (hybrid Gated-DeltaNet + Attention)",
+      "hub_base": "Qwen/Qwen3.5-9B",
+      "best_experiment": "E069-R1",
+      "recipe_summary": "Zero Stage-1 SFT; direct 2-round VLM-SMPO LoRA (r=32) over self_attn + linear_attn + mlp with frozen ViT",
+      "primary_pair": {
+        "base_run_key": "qwen35_9b_base_nothink",
+        "best_run_key": "qwen35_9b_e069_r1",
+        "best_status": "pending_hf_jobs",
+        "seeds": 1,
+        "mode": "NoThink",
+        "deltas": null
+      },
+      "think_base_run_key": "qwen35_9b_base_think",
+      "direct_smpo_mining_lift": {
+        "source_dataset": "grounding_100k_v2 (strictly zero Stage-1 SFT; direct VLM-SMPO on Qwen/Qwen3.5-9B)",
+        "heldout_test_140": {
+          "n_prompts": 140,
+          "r1_base_greedy_r_strict": 0.5137,
+          "r2_after_r1_smpo_greedy_r_strict": 0.6402,
+          "delta_r_strict_pp": 12.65,
+          "r1_base_loop_or_trunc_rate": 0.1643,
+          "r2_after_r1_smpo_loop_or_trunc_rate": 0.0357,
+          "delta_loop_or_trunc_pp": -12.86,
+          "relative_loop_reduction_pct": 78.3,
+          "r1_loop_or_dup_rejected_pairs": 32,
+          "r2_loop_or_dup_rejected_pairs": 0
+        },
+        "train_prompts": {
+          "r1_n_prompts": 2200,
+          "r2_n_prompts": 1500,
+          "r1_kept_pairs": 1964,
+          "r2_kept_pairs": 633,
+          "r1_base_greedy_r_strict": 0.4614,
+          "r2_after_r1_smpo_greedy_r_strict": 0.5604,
+          "delta_r_strict_pp": 9.9,
+          "r1_base_loop_or_trunc_rate": 0.2032,
+          "r2_after_r1_smpo_loop_or_trunc_rate": 0.0507,
+          "r1_loop_or_dup_rejected_pairs": 534,
+          "r2_loop_or_dup_rejected_pairs": 6
+        }
+      }
+    }
+  },
+  "runs": {
+    "bolt_base_think": {
+      "run_key": "bolt_base_think",
+      "run_id": "eval_v3_3seed_bolt_base_think",
+      "model_key": "nemotron-bolt-e4b",
+      "model_id": "nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16",
+      "role": "base",
+      "label": "Bolt-E4B Base (Think=med, 3-seed)",
+      "mode": "think_med",
+      "color": "#d97706",
+      "eval_version": "v3",
+      "thinking_enabled": true,
+      "reasoning_effort": "medium",
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "num_seeds": 3,
+      "adapter_dir": null,
+      "usage_totals": {
+        "prompt_tokens": 3695650,
+        "completion_tokens": 3311420,
+        "items": 8241,
+        "thinking_truncated": 266
+      },
+      "composites": {
+        "tier1_perception": {
+          "mean": 0.69,
+          "std": 0.0073
+        },
+        "tier2_fresh_spatial": {
+          "mean": 0.2075,
+          "std": 0.0046
+        },
+        "tier2_fresh": {
+          "mean": 0.2075,
+          "std": 0.0046
+        },
+        "general_retention": {
+          "mean": 0.6577,
+          "std": 0.002
+        },
+        "vision_overall": {
+          "mean": 0.4487,
+          "std": 0.0013
+        },
+        "all12_avg": {
+          "mean": 0.5586,
+          "std": 0.0019
+        },
+        "all_tasks_avg": {
+          "mean": 0.5586,
+          "std": 0.0019
+        }
+      },
+      "tasks": {
+        "refcoco_m": {
+          "primary_metric": "acc50",
+          "mean": 0.7507,
+          "std": 0.0068,
+          "acc75": 0.536,
+          "acc75_std": 0.0086,
+          "mean_iou": 0.6716,
+          "mean_iou_std": 0.0042,
+          "parse_rate": 0.9787,
+          "parse_rate_std": 0.0068,
+          "thinking_truncated_rate": 0.0,
+          "thinking_truncated_rate_std": 0.0,
+          "avg_completion_tokens": 241.0907,
+          "avg_completion_tokens_std": 13.9301
+        },
+        "countbench": {
+          "primary_metric": "exact_match",
+          "mean": 0.7347,
+          "std": 0.0019,
+          "mae": 0.504,
+          "mae_std": 0.015,
+          "parse_rate": 1.0,
+          "parse_rate_std": 0.0,
+          "thinking_truncated_rate": 0.0,
+          "thinking_truncated_rate_std": 0.0,
+          "avg_completion_tokens": 204.6987,
+          "avg_completion_tokens_std": 1.4864
+        },
+        "coco_det": {
+          "primary_metric": "f1_50",
+          "mean": 0.3709,
+          "std": 0.0216,
+          "cg_f1": 0.3178,
+          "cg_f1_std": 0.0266,
+          "f1_50": 0.3709,
+          "f1_50_std": 0.0216,
+          "f1_75": 0.2254,
+          "f1_75_std": 0.0114,
+          "ap50": 0.2246,
+          "ap50_std": 0.0227,
+          "absent_fp_rate": 0.0289,
+          "absent_fp_rate_std": 0.0166,
+          "duplicate_fp_rate": 0.0058,
+          "duplicate_fp_rate_std": 0.0021,
+          "thinking_truncated_rate": 0.0,
+          "thinking_truncated_rate_std": 0.0,
+          "avg_completion_tokens": 112.37,
+          "avg_completion_tokens_std": 4.9059
+        },
+        "ocrbench": {
+          "primary_metric": "accuracy",
+          "mean": 0.776,
+          "std": 0.0,
+          "thinking_truncated_rate": 0.0013,
+          "thinking_truncated_rate_std": 0.0019,
+          "avg_completion_tokens": 83.564,
+          "avg_completion_tokens_std": 7.6031
+        },
+        "cvbench": {
+          "primary_metric": "accuracy",
+          "mean": 0.8178,
+          "std": 0.0177,
+          "accuracy_2d": 0.7778,
+          "accuracy_2d_std": 0.0269,
+          "accuracy_3d": 0.8578,
+          "accuracy_3d_std": 0.022,
+          "parse_rate": 0.99,
+          "parse_rate_std": 0.0027,
+          "thinking_truncated_rate": 0.0011,
+          "thinking_truncated_rate_std": 0.0016,
+          "avg_completion_tokens": 346.5511,
+          "avg_completion_tokens_std": 9.8891
+        },
+        "behavior_ground": {
+          "primary_metric": "acc50",
+          "mean": 0.1578,
+          "std": 0.0157,
+          "acc75": 0.0689,
+          "acc75_std": 0.0227,
+          "mean_iou": 0.1704,
+          "mean_iou_std": 0.009,
+          "parse_rate": 0.9178,
+          "parse_rate_std": 0.0063,
+          "thinking_truncated_rate": 0.0,
+          "thinking_truncated_rate_std": 0.0,
+          "avg_completion_tokens": 538.6844,
+          "avg_completion_tokens_std": 13.9769
+        },
+        "behavior_vqa": {
+          "primary_metric": "accuracy",
+          "mean": 0.4311,
+          "std": 0.0063,
+          "parse_rate": 0.9244,
+          "parse_rate_std": 0.0063,
+          "thinking_truncated_rate": 0.0356,
+          "thinking_truncated_rate_std": 0.0083,
+          "avg_completion_tokens": 563.94,
+          "avg_completion_tokens_std": 23.4811
+        },
+        "rf_odv2_local": {
+          "primary_metric": "map50",
+          "mean": 0.0336,
+          "std": 0.0,
+          "cg_f1": 0.0058,
+          "cg_f1_std": 0.0,
+          "f1_50": 0.01,
+          "f1_50_std": 0.0,
+          "f1_75": 0.0017,
+          "f1_75_std": 0.0,
+          "map50_95": 0.0133,
+          "map50_95_std": 0.0,
+          "macro_f1_50": 0.0491,
+          "macro_f1_50_std": 0.0,
+          "loop_collapse_rate": 0.0,
+          "loop_collapse_rate_std": 0.0,
+          "dup_box_rate": 0.0026,
+          "dup_box_rate_std": 0.0,
+          "recall_50_sz_lt1": 0.0022,
+          "recall_50_sz_lt1_std": 0.0,
+          "recall_50_axis_aligned": 0.0009,
+          "recall_50_axis_aligned_std": 0.0,
+          "parse_rate": 1.0,
+          "parse_rate_std": 0.0,
+          "thinking_truncated_rate": 0.0,
+          "thinking_truncated_rate_std": 0.0,
+          "avg_completion_tokens": 755.5827,
+          "avg_completion_tokens_std": 0.0
+        },
+        "mmmu": {
+          "primary_metric": "accuracy",
+          "mean": 0.5139,
+          "std": 0.0052,
+          "parse_rate": 0.7597,
+          "parse_rate_std": 0.0109,
+          "thinking_truncated_rate": 0.2292,
+          "thinking_truncated_rate_std": 0.0102,
+          "avg_completion_tokens": 810.5486,
+          "avg_completion_tokens_std": 9.5629
+        },
+        "realworldqa": {
+          "primary_metric": "accuracy",
+          "mean": 0.6,
+          "std": 0.0229,
+          "thinking_truncated_rate": 0.004,
+          "thinking_truncated_rate_std": 0.0033,
+          "avg_completion_tokens": 356.072,
+          "avg_completion_tokens_std": 2.0264
+        },
+        "mmlu_pro": {
+          "primary_metric": "accuracy",
+          "mean": 0.6036,
+          "std": 0.0134,
+          "parse_rate": 0.8869,
+          "parse_rate_std": 0.0624,
+          "thinking_truncated_rate": 0.094,
+          "thinking_truncated_rate_std": 0.0666,
+          "avg_completion_tokens": 689.1381,
+          "avg_completion_tokens_std": 155.221
+        },
+        "ifeval": {
+          "primary_metric": "prompt_strict",
+          "mean": 0.9133,
+          "std": 0.0165,
+          "instruction_strict": 0.9475,
+          "instruction_strict_std": 0.0112,
+          "thinking_truncated_rate": 0.0017,
+          "thinking_truncated_rate_std": 0.0024,
+          "avg_completion_tokens": 479.655,
+          "avg_completion_tokens_std": 25.1203
+        }
+      },
+      "sahi": {
+        "rf_odv2_local_sahi": {
+          "primary_metric": "map50",
+          "mean": 0.0584,
+          "seeds": 1,
+          "f1_50": 0.0402,
+          "map50_95": 0.0249,
+          "macro_f1_50": 0.0896,
+          "cg_f1": 0.0226,
+          "loop_collapse_rate": 0.0,
+          "dup_box_rate": 0.0,
+          "recall_50_sz_lt1": 0.0238,
+          "recall_50_axis_aligned": 0.0096,
+          "avg_completion_tokens": 3668.4173
+        },
+        "coco_det_sahi": {
+          "primary_metric": "f1_50",
+          "mean": 0.3572,
+          "seeds": 1,
+          "f1_50": 0.3572,
+          "cg_f1": 0.3348,
+          "ap50": 0.2138,
+          "absent_fp_rate": 0.0933,
+          "avg_completion_tokens": 1032.9533
+        }
+      }
+    },
+    "bolt_e066_r2_think": {
+      "run_key": "bolt_e066_r2_think",
+      "run_id": "eval_v3_3seed_e066_bolt_r2_ep1_think",
+      "model_key": "nemotron-bolt-e4b",
+      "model_id": "nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16",
+      "role": "best",
+      "label": "Bolt-E4B E066-R2 Ep1 (Think=med, 3-seed)",
+      "mode": "think_med",
+      "color": "#10b981",
+      "eval_version": "v3",
+      "thinking_enabled": true,
+      "reasoning_effort": "medium",
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "num_seeds": 3,
+      "adapter_dir": "e066_r2_ep1_combined_r128_adapter",
+      "usage_totals": {
+        "prompt_tokens": 3695650,
+        "completion_tokens": 3504374,
+        "items": 8241,
+        "thinking_truncated": 292
+      },
+      "composites": {
+        "tier1_perception": {
+          "mean": 0.7785,
+          "std": 0.0031
+        },
+        "tier2_fresh_spatial": {
+          "mean": 0.3741,
+          "std": 0.022
+        },
+        "tier2_fresh": {
+          "mean": 0.3741,
+          "std": 0.022
+        },
+        "general_retention": {
+          "mean": 0.6783,
+          "std": 0.0113
+        },
+        "vision_overall": {
+          "mean": 0.5763,
+          "std": 0.0125
+        },
+        "all12_avg": {
+          "mean": 0.644,
+          "std": 0.0031
+        },
+        "all_tasks_avg": {
+          "mean": 0.644,
+          "std": 0.0031
+        }
+      },
+      "tasks": {
+        "refcoco_m": {
+          "primary_metric": "acc50",
+          "mean": 0.9307,
+          "std": 0.0068,
+          "acc75": 0.8147,
+          "acc75_std": 0.0019,
+          "mean_iou": 0.8344,
+          "mean_iou_std": 0.0017,
+          "parse_rate": 0.9973,
+          "parse_rate_std": 0.0019,
+          "thinking_truncated_rate": 0.0,
+          "thinking_truncated_rate_std": 0.0,
+          "avg_completion_tokens": 289.664,
+          "avg_completion_tokens_std": 4.0397
+        },
+        "countbench": {
+          "primary_metric": "exact_match",
+          "mean": 0.7547,
+          "std": 0.0105,
+          "mae": 0.412,
+          "mae_std": 0.0173,
+          "parse_rate": 1.0,
+          "parse_rate_std": 0.0,
+          "thinking_truncated_rate": 0.0,
+          "thinking_truncated_rate_std": 0.0,
+          "avg_completion_tokens": 203.86,
+          "avg_completion_tokens_std": 2.4413
+        },
+        "coco_det": {
+          "primary_metric": "f1_50",
+          "mean": 0.6121,
+          "std": 0.0367,
+          "cg_f1": 0.5623,
+          "cg_f1_std": 0.0383,
+          "f1_50": 0.6121,
+          "f1_50_std": 0.0367,
+          "f1_75": 0.4272,
+          "f1_75_std": 0.0342,
+          "ap50": 0.4336,
+          "ap50_std": 0.0368,
+          "absent_fp_rate": 0.0467,
+          "absent_fp_rate_std": 0.0109,
+          "duplicate_fp_rate": 0.0058,
+          "duplicate_fp_rate_std": 0.0032,
+          "thinking_truncated_rate": 0.0,
+          "thinking_truncated_rate_std": 0.0,
+          "avg_completion_tokens": 103.1522,
+          "avg_completion_tokens_std": 1.3157
+        },
+        "ocrbench": {
+          "primary_metric": "accuracy",
+          "mean": 0.776,
+          "std": 0.0033,
+          "thinking_truncated_rate": 0.0,
+          "thinking_truncated_rate_std": 0.0,
+          "avg_completion_tokens": 164.824,
+          "avg_completion_tokens_std": 3.3157
+        },
+        "cvbench": {
+          "primary_metric": "accuracy",
+          "mean": 0.8189,
+          "std": 0.0227,
+          "accuracy_2d": 0.7867,
+          "accuracy_2d_std": 0.0109,
+          "accuracy_3d": 0.8511,
+          "accuracy_3d_std": 0.0382,
+          "parse_rate": 0.9933,
+          "parse_rate_std": 0.0027,
+          "thinking_truncated_rate": 0.0056,
+          "thinking_truncated_rate_std": 0.0016,
+          "avg_completion_tokens": 329.2278,
+          "avg_completion_tokens_std": 3.1943
+        },
+        "behavior_ground": {
+          "primary_metric": "acc50",
+          "mean": 0.3578,
+          "std": 0.0488,
+          "acc75": 0.2156,
+          "acc75_std": 0.0409,
+          "mean_iou": 0.3151,
+          "mean_iou_std": 0.03,
+          "parse_rate": 0.9667,
+          "parse_rate_std": 0.0054,
+          "thinking_truncated_rate": 0.0,
+          "thinking_truncated_rate_std": 0.0,
+          "avg_completion_tokens": 534.0956,
+          "avg_completion_tokens_std": 2.2605
+        },
+        "behavior_vqa": {
+          "primary_metric": "accuracy",
+          "mean": 0.4689,
+          "std": 0.0175,
+          "parse_rate": 0.9822,
+          "parse_rate_std": 0.0063,
+          "thinking_truncated_rate": 0.0133,
+          "thinking_truncated_rate_std": 0.0,
+          "avg_completion_tokens": 503.8467,
+          "avg_completion_tokens_std": 0.8489
+        },
+        "rf_odv2_local": {
+          "primary_metric": "map50",
+          "mean": 0.2957,
+          "std": 0.0,
+          "cg_f1": 0.0684,
+          "cg_f1_std": 0.0,
+          "f1_50": 0.1222,
+          "f1_50_std": 0.0,
+          "f1_75": 0.0558,
+          "f1_75_std": 0.0,
+          "map50_95": 0.2154,
+          "map50_95_std": 0.0,
+          "macro_f1_50": 0.3433,
+          "macro_f1_50_std": 0.0,
+          "loop_collapse_rate": 0.0,
+          "loop_collapse_rate_std": 0.0,
+          "dup_box_rate": 0.0,
+          "dup_box_rate_std": 0.0,
+          "recall_50_sz_lt1": 0.0477,
+          "recall_50_sz_lt1_std": 0.0,
+          "recall_50_axis_aligned": 0.0115,
+          "recall_50_axis_aligned_std": 0.0,
+          "parse_rate": 0.9921,
+          "parse_rate_std": 0.0,
+          "thinking_truncated_rate": 0.0079,
+          "thinking_truncated_rate_std": 0.0,
+          "avg_completion_tokens": 808.9134,
+          "avg_completion_tokens_std": 0.0
+        },
+        "mmmu": {
+          "primary_metric": "accuracy",
+          "mean": 0.5375,
+          "std": 0.0148,
+          "parse_rate": 0.7833,
+          "parse_rate_std": 0.0328,
+          "thinking_truncated_rate": 0.2167,
+          "thinking_truncated_rate_std": 0.0328,
+          "avg_completion_tokens": 802.0389,
+          "avg_completion_tokens_std": 22.135
+        },
+        "realworldqa": {
+          "primary_metric": "accuracy",
+          "mean": 0.6293,
+          "std": 0.0322,
+          "thinking_truncated_rate": 0.0027,
+          "thinking_truncated_rate_std": 0.0019,
+          "avg_completion_tokens": 350.684,
+          "avg_completion_tokens_std": 12.3308
+        },
+        "mmlu_pro": {
+          "primary_metric": "accuracy",
+          "mean": 0.6179,
+          "std": 0.043,
+          "parse_rate": 0.8536,
+          "parse_rate_std": 0.0105,
+          "thinking_truncated_rate": 0.1417,
+          "thinking_truncated_rate_std": 0.0094,
+          "avg_completion_tokens": 804.1857,
+          "avg_completion_tokens_std": 31.2322
+        },
+        "ifeval": {
+          "primary_metric": "prompt_strict",
+          "mean": 0.9283,
+          "std": 0.0155,
+          "instruction_strict": 0.9614,
+          "instruction_strict_std": 0.0099,
+          "thinking_truncated_rate": 0.0017,
+          "thinking_truncated_rate_std": 0.0024,
+          "avg_completion_tokens": 550.34,
+          "avg_completion_tokens_std": 28.4645
+        }
+      },
+      "sahi": {
+        "rf_odv2_local_sahi": {
+          "primary_metric": "map50",
+          "mean": 0.3787,
+          "seeds": 1,
+          "f1_50": 0.3081,
+          "map50_95": 0.2691,
+          "macro_f1_50": 0.4353,
+          "cg_f1": 0.1661,
+          "loop_collapse_rate": 0.0,
+          "dup_box_rate": 0.0,
+          "recall_50_sz_lt1": 0.2221,
+          "recall_50_axis_aligned": 0.1078,
+          "avg_completion_tokens": 3860.6693
+        },
+        "coco_det_sahi": {
+          "primary_metric": "f1_50",
+          "mean": 0.5338,
+          "seeds": 1,
+          "f1_50": 0.5338,
+          "cg_f1": 0.507,
+          "ap50": 0.4171,
+          "absent_fp_rate": 0.0933,
+          "avg_completion_tokens": 572.81
+        }
+      }
+    },
+    "bolt_base_nothink": {
+      "run_key": "bolt_base_nothink",
+      "run_id": "eval_v3_bolt_base_nothink",
+      "model_key": "nemotron-bolt-e4b",
+      "model_id": "nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16",
+      "role": "base",
+      "label": "Bolt-E4B Base (NoThink, s42)",
+      "mode": "nothink",
+      "color": "#b45309",
+      "eval_version": "v3",
+      "thinking_enabled": false,
+      "reasoning_effort": "none",
+      "seeds": [
+        42
+      ],
+      "num_seeds": 1,
+      "adapter_dir": null,
+      "usage_totals": {
+        "prompt_tokens": 3864706,
+        "completion_tokens": 291457,
+        "items": 3174,
+        "thinking_truncated": 0
+      },
+      "composites": {
+        "tier1_perception": {
+          "mean": 0.5123,
+          "std": null
+        },
+        "tier2_fresh_spatial": {
+          "mean": 0.1586,
+          "std": null
+        },
+        "tier2_fresh": {
+          "mean": 0.1586,
+          "std": null
+        },
+        "general_retention": {
+          "mean": 0.6194,
+          "std": null
+        },
+        "vision_overall": {
+          "mean": 0.3354,
+          "std": null
+        },
+        "all12_avg": {
+          "mean": 0.4596,
+          "std": null
+        },
+        "all_tasks_avg": {
+          "mean": 0.4596,
+          "std": null
+        }
+      },
+      "tasks": {
+        "refcoco_m": {
+          "primary_metric": "acc50",
+          "mean": 0.292,
+          "std": null,
+          "acc75": 0.172,
+          "mean_iou": 0.2728,
+          "parse_rate": 0.46,
+          "thinking_truncated_rate": 0.0,
+          "avg_completion_tokens": 19.424
+        },
+        "countbench": {
+          "primary_metric": "exact_match",
+          "mean": 0.548,
+          "std": null,
+          "mae": 0.872,
+          "parse_rate": 1.0,
+          "thinking_truncated_rate": 0.0,
+          "avg_completion_tokens": 2.152
+        },
+        "coco_det": {
+          "primary_metric": "f1_50",
+          "mean": 0.2393,
+          "std": null,
+          "cg_f1": 0.2053,
+          "f1_50": 0.2393,
+          "f1_75": 0.0972,
+          "ap50": 0.1093,
+          "absent_fp_rate": 0.0467,
+          "duplicate_fp_rate": 0.0,
+          "thinking_truncated_rate": 0.0,
+          "avg_completion_tokens": 16.9667
+        },
+        "ocrbench": {
+          "primary_metric": "accuracy",
+          "mean": 0.752,
+          "std": null,
+          "thinking_truncated_rate": 0.0,
+          "avg_completion_tokens": 6.304
+        },
+        "cvbench": {
+          "primary_metric": "accuracy",
+          "mean": 0.73,
+          "std": null,
+          "accuracy_2d": 0.7133,
+          "accuracy_3d": 0.7467,
+          "parse_rate": 1.0,
+          "thinking_truncated_rate": 0.0,
+          "avg_completion_tokens": 2.0067
+        },
+        "behavior_ground": {
+          "primary_metric": "acc50",
+          "mean": 0.06,
+          "std": null,
+          "acc75": 0.0067,
+          "mean_iou": 0.0993,
+          "parse_rate": 0.7733,
+          "thinking_truncated_rate": 0.0,
+          "avg_completion_tokens": 20.3933
+        },
+        "behavior_vqa": {
+          "primary_metric": "accuracy",
+          "mean": 0.4067,
+          "std": null,
+          "parse_rate": 1.0,
+          "thinking_truncated_rate": 0.0,
+          "avg_completion_tokens": 2.68
+        },
+        "rf_odv2_local": {
+          "primary_metric": "map50",
+          "mean": 0.0092,
+          "std": null,
+          "cg_f1": 0.004,
+          "f1_50": 0.0062,
+          "f1_75": 0.0006,
+          "map50_95": 0.0022,
+          "macro_f1_50": 0.0169,
+          "loop_collapse_rate": 0.0,
+          "dup_box_rate": 0.0,
+          "recall_50_sz_lt1": 0.0017,
+          "recall_50_axis_aligned": 0.0012,
+          "parse_rate": 1.0,
+          "thinking_truncated_rate": 0.0,
+          "avg_completion_tokens": 348.1496
+        },
+        "mmmu": {
+          "primary_metric": "accuracy",
+          "mean": 0.5083,
+          "std": null,
+          "parse_rate": 1.0,
+          "thinking_truncated_rate": 0.0,
+          "avg_completion_tokens": 2.2833
+        },
+        "realworldqa": {
+          "primary_metric": "accuracy",
+          "mean": 0.628,
+          "std": null,
+          "thinking_truncated_rate": 0.0,
+          "avg_completion_tokens": 2.004
+        },
+        "mmlu_pro": {
+          "primary_metric": "accuracy",
+          "mean": 0.4714,
+          "std": null,
+          "parse_rate": 1.0,
+          "thinking_truncated_rate": 0.0,
+          "avg_completion_tokens": 2.1286
+        },
+        "ifeval": {
+          "primary_metric": "prompt_strict",
+          "mean": 0.87,
+          "std": null,
+          "instruction_strict": 0.915,
+          "thinking_truncated_rate": 0.0,
+          "avg_completion_tokens": 177.735
+        }
+      },
+      "sahi": {
+        "rf_odv2_local_sahi": {
+          "primary_metric": "map50",
+          "mean": 0.0092,
+          "seeds": 1,
+          "f1_50": 0.0169,
+          "map50_95": 0.0032,
+          "macro_f1_50": 0.0215,
+          "cg_f1": 0.0109,
+          "loop_collapse_rate": 0.0,
+          "dup_box_rate": 0.0,
+          "recall_50_sz_lt1": 0.0092,
+          "recall_50_axis_aligned": 0.0065,
+          "avg_completion_tokens": 1347.5906
+        },
+        "coco_det_sahi": {
+          "primary_metric": "f1_50",
+          "mean": 0.2449,
+          "seeds": 1,
+          "f1_50": 0.2449,
+          "cg_f1": 0.2217,
+          "ap50": 0.1193,
+          "absent_fp_rate": 0.0867,
+          "avg_completion_tokens": 75.9433
+        }
+      }
+    },
+    "bolt_e066_r2_nothink": {
+      "run_key": "bolt_e066_r2_nothink",
+      "run_id": "eval_v3_e066_bolt_r2_ep1_nothink",
+      "model_key": "nemotron-bolt-e4b",
+      "model_id": "nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16",
+      "role": "best",
+      "label": "Bolt-E4B E066-R2 Ep1 (NoThink, s42)",
+      "mode": "nothink",
+      "color": "#059669",
+      "eval_version": "v3",
+      "thinking_enabled": false,
+      "reasoning_effort": "none",
+      "seeds": [
+        42
+      ],
+      "num_seeds": 1,
+      "adapter_dir": "e066_r2_ep1_combined_r128_adapter",
+      "usage_totals": {
+        "prompt_tokens": 3864706,
+        "completion_tokens": 316527,
+        "items": 3174,
+        "thinking_truncated": 0
+      },
+      "composites": {
+        "tier1_perception": {
+          "mean": 0.7404,
+          "std": null
+        },
+        "tier2_fresh_spatial": {
+          "mean": 0.3286,
+          "std": null
+        },
+        "tier2_fresh": {
+          "mean": 0.3286,
+          "std": null
+        },
+        "general_retention": {
+          "mean": 0.5935,
+          "std": null
+        },
+        "vision_overall": {
+          "mean": 0.5345,
+          "std": null
+        },
+        "all12_avg": {
+          "mean": 0.5885,
+          "std": null
+        },
+        "all_tasks_avg": {
+          "mean": 0.5885,
+          "std": null
+        }
+      },
+      "tasks": {
+        "refcoco_m": {
+          "primary_metric": "acc50",
+          "mean": 0.944,
+          "std": null,
+          "acc75": 0.892,
+          "mean_iou": 0.8748,
+          "parse_rate": 1.0,
+          "thinking_truncated_rate": 0.0,
+          "avg_completion_tokens": 17.316
+        },
+        "countbench": {
+          "primary_metric": "exact_match",
+          "mean": 0.564,
+          "std": null,
+          "mae": 0.944,
+          "parse_rate": 1.0,
+          "thinking_truncated_rate": 0.0,
+          "avg_completion_tokens": 2.26
+        },
+        "coco_det": {
+          "primary_metric": "f1_50",
+          "mean": 0.682,
+          "std": null,
+          "cg_f1": 0.6299,
+          "f1_50": 0.682,
+          "f1_75": 0.523,
+          "ap50": 0.4861,
+          "absent_fp_rate": 0.0867,
+          "duplicate_fp_rate": 0.004,
+          "thinking_truncated_rate": 0.0,
+          "avg_completion_tokens": 15.5533
+        },
+        "ocrbench": {
+          "primary_metric": "accuracy",
+          "mean": 0.752,
+          "std": null,
+          "thinking_truncated_rate": 0.0,
+          "avg_completion_tokens": 6.244
+        },
+        "cvbench": {
+          "primary_metric": "accuracy",
+          "mean": 0.76,
+          "std": null,
+          "accuracy_2d": 0.74,
+          "accuracy_3d": 0.78,
+          "parse_rate": 1.0,
+          "thinking_truncated_rate": 0.0,
+          "avg_completion_tokens": 2.0
+        },
+        "behavior_ground": {
+          "primary_metric": "acc50",
+          "mean": 0.26,
+          "std": null,
+          "acc75": 0.18,
+          "mean_iou": 0.2328,
+          "parse_rate": 1.0,
+          "thinking_truncated_rate": 0.0,
+          "avg_completion_tokens": 17.9067
+        },
+        "behavior_vqa": {
+          "primary_metric": "accuracy",
+          "mean": 0.42,
+          "std": null,
+          "parse_rate": 1.0,
+          "thinking_truncated_rate": 0.0,
+          "avg_completion_tokens": 2.0
+        },
+        "rf_odv2_local": {
+          "primary_metric": "map50",
+          "mean": 0.3058,
+          "std": null,
+          "cg_f1": 0.0735,
+          "f1_50": 0.1618,
+          "f1_75": 0.0856,
+          "map50_95": 0.2281,
+          "macro_f1_50": 0.3705,
+          "loop_collapse_rate": 0.0,
+          "dup_box_rate": 0.0011,
+          "recall_50_sz_lt1": 0.0731,
+          "recall_50_axis_aligned": 0.0236,
+          "parse_rate": 0.9921,
+          "thinking_truncated_rate": 0.0,
+          "avg_completion_tokens": 353.0866
+        },
+        "mmmu": {
+          "primary_metric": "accuracy",
+          "mean": 0.525,
+          "std": null,
+          "parse_rate": 1.0,
+          "thinking_truncated_rate": 0.0,
+          "avg_completion_tokens": 2.0167
+        },
+        "realworldqa": {
+          "primary_metric": "accuracy",
+          "mean": 0.616,
+          "std": null,
+          "thinking_truncated_rate": 0.0,
+          "avg_completion_tokens": 2.02
+        },
+        "mmlu_pro": {
+          "primary_metric": "accuracy",
+          "mean": 0.4679,
+          "std": null,
+          "parse_rate": 1.0,
+          "thinking_truncated_rate": 0.0,
+          "avg_completion_tokens": 2.0
+        },
+        "ifeval": {
+          "primary_metric": "prompt_strict",
+          "mean": 0.765,
+          "std": null,
+          "instruction_strict": 0.8567,
+          "thinking_truncated_rate": 0.0,
+          "avg_completion_tokens": 176.26
+        }
+      },
+      "sahi": {
+        "rf_odv2_local_sahi": {
+          "primary_metric": "map50",
+          "mean": 0.3845,
+          "seeds": 1,
+          "f1_50": 0.373,
+          "map50_95": 0.2764,
+          "macro_f1_50": 0.4421,
+          "cg_f1": 0.1547,
+          "loop_collapse_rate": 0.0,
+          "dup_box_rate": 0.0,
+          "recall_50_sz_lt1": 0.2793,
+          "recall_50_axis_aligned": 0.1486,
+          "avg_completion_tokens": 1539.622
+        },
+        "coco_det_sahi": {
+          "primary_metric": "f1_50",
+          "mean": 0.6008,
+          "seeds": 1,
+          "f1_50": 0.6008,
+          "cg_f1": 0.5485,
+          "ap50": 0.4073,
+          "absent_fp_rate": 0.1333,
+          "avg_completion_tokens": 82.15
+        }
+      }
+    },
+    "ministral8b_base": {
+      "run_key": "ministral8b_base",
+      "run_id": "eval_v3_3seed_ministral3_8b_base",
+      "model_key": "ministral-3-8b",
+      "model_id": "mistralai/Ministral-3-8B-Instruct-2512-BF16",
+      "role": "base",
+      "label": "Ministral-3-8B Base (3-seed)",
+      "mode": "instruct",
+      "color": "#64748b",
+      "eval_version": "v3",
+      "thinking_enabled": false,
+      "reasoning_effort": null,
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "num_seeds": 3,
+      "adapter_dir": null,
+      "usage_totals": {
+        "prompt_tokens": 4943979,
+        "completion_tokens": 610821,
+        "items": 8241,
+        "thinking_truncated": 0
+      },
+      "composites": {
+        "tier1_perception": {
+          "mean": 0.457,
+          "std": 0.0089
+        },
+        "tier2_fresh_spatial": {
+          "mean": 0.1372,
+          "std": 0.0038
+        },
+        "tier2_fresh": {
+          "mean": 0.1372,
+          "std": 0.0038
+        },
+        "general_retention": {
+          "mean": 0.5028,
+          "std": 0.0052
+        },
+        "vision_overall": {
+          "mean": 0.2971,
+          "std": 0.0032
+        },
+        "all12_avg": {
+          "mean": 0.3923,
+          "std": 0.0015
+        },
+        "all_tasks_avg": {
+          "mean": 0.3923,
+          "std": 0.0015
+        }
+      },
+      "tasks": {
+        "refcoco_m": {
+          "primary_metric": "acc50",
+          "mean": 0.12,
+          "std": 0.0118,
+          "acc75": 0.0107,
+          "acc75_std": 0.005,
+          "mean_iou": 0.2591,
+          "mean_iou_std": 0.0026,
+          "parse_rate": 0.996,
+          "parse_rate_std": 0.0,
+          "thinking_truncated_rate": 0.0,
+          "thinking_truncated_rate_std": 0.0,
+          "avg_completion_tokens": 14.3173,
+          "avg_completion_tokens_std": 10.1267
+        },
+        "countbench": {
+          "primary_metric": "exact_match",
+          "mean": 0.656,
+          "std": 0.015,
+          "mae": 0.6827,
+          "mae_std": 0.056,
+          "parse_rate": 1.0,
+          "parse_rate_std": 0.0,
+          "thinking_truncated_rate": 0.0,
+          "thinking_truncated_rate_std": 0.0,
+          "avg_completion_tokens": 2.2,
+          "avg_completion_tokens_std": 0.0033
+        },
+        "coco_det": {
+          "primary_metric": "f1_50",
+          "mean": 0.0713,
+          "std": 0.0055,
+          "cg_f1": 0.0541,
+          "cg_f1_std": 0.0032,
+          "f1_50": 0.0713,
+          "f1_50_std": 0.0055,
+          "f1_75": 0.0073,
+          "f1_75_std": 0.0032,
+          "ap50": 0.0147,
+          "ap50_std": 0.0027,
+          "absent_fp_rate": 0.0178,
+          "absent_fp_rate_std": 0.0063,
+          "duplicate_fp_rate": 0.0,
+          "duplicate_fp_rate_std": 0.0,
+          "thinking_truncated_rate": 0.0,
+          "thinking_truncated_rate_std": 0.0,
+          "avg_completion_tokens": 16.1911,
+          "avg_completion_tokens_std": 11.5005
+        },
+        "ocrbench": {
+          "primary_metric": "accuracy",
+          "mean": 0.7533,
+          "std": 0.01,
+          "thinking_truncated_rate": 0.0,
+          "thinking_truncated_rate_std": 0.0,
+          "avg_completion_tokens": 7.8893,
+          "avg_completion_tokens_std": 0.5922
+        },
+        "cvbench": {
+          "primary_metric": "accuracy",
+          "mean": 0.6844,
+          "std": 0.0208,
+          "accuracy_2d": 0.6911,
+          "accuracy_2d_std": 0.031,
+          "accuracy_3d": 0.6778,
+          "accuracy_3d_std": 0.0191,
+          "parse_rate": 0.9989,
+          "parse_rate_std": 0.0016,
+          "thinking_truncated_rate": 0.0,
+          "thinking_truncated_rate_std": 0.0,
+          "avg_completion_tokens": 2.02,
+          "avg_completion_tokens_std": 0.0283
+        },
+        "behavior_ground": {
+          "primary_metric": "acc50",
+          "mean": 0.0022,
+          "std": 0.0031,
+          "acc75": 0.0,
+          "acc75_std": 0.0,
+          "mean_iou": 0.0117,
+          "mean_iou_std": 0.0024,
+          "parse_rate": 0.8889,
+          "parse_rate_std": 0.0031,
+          "thinking_truncated_rate": 0.0,
+          "thinking_truncated_rate_std": 0.0,
+          "avg_completion_tokens": 19.3911,
+          "avg_completion_tokens_std": 13.7147
+        },
+        "behavior_vqa": {
+          "primary_metric": "accuracy",
+          "mean": 0.4067,
+          "std": 0.0109,
+          "parse_rate": 1.0,
+          "parse_rate_std": 0.0,
+          "thinking_truncated_rate": 0.0,
+          "thinking_truncated_rate_std": 0.0,
+          "avg_completion_tokens": 1.3333,
+          "avg_completion_tokens_std": 0.9428
+        },
+        "rf_odv2_local": {
+          "primary_metric": "map50",
+          "mean": 0.0028,
+          "std": 0.0,
+          "cg_f1": 0.0053,
+          "cg_f1_std": 0.0,
+          "f1_50": 0.011,
+          "f1_50_std": 0.0,
+          "f1_75": 0.0006,
+          "f1_75_std": 0.0,
+          "map50_95": 0.0005,
+          "map50_95_std": 0.0,
+          "macro_f1_50": 0.009,
+          "macro_f1_50_std": 0.0,
+          "loop_collapse_rate": 0.0,
+          "loop_collapse_rate_std": 0.0,
+          "dup_box_rate": 0.0,
+          "dup_box_rate_std": 0.0,
+          "recall_50_sz_lt1": 0.0083,
+          "recall_50_sz_lt1_std": 0.0,
+          "recall_50_axis_aligned": 0.01,
+          "recall_50_axis_aligned_std": 0.0,
+          "parse_rate": 0.9685,
+          "parse_rate_std": 0.0,
+          "thinking_truncated_rate": 0.0,
+          "thinking_truncated_rate_std": 0.0,
+          "avg_completion_tokens": 1026.0551,
+          "avg_completion_tokens_std": 0.0
+        },
+        "mmmu": {
+          "primary_metric": "accuracy",
+          "mean": 0.4833,
+          "std": 0.0355,
+          "parse_rate": 0.9889,
+          "parse_rate_std": 0.0039,
+          "thinking_truncated_rate": 0.0,
+          "thinking_truncated_rate_std": 0.0,
+          "avg_completion_tokens": 2.4681,
+          "avg_completion_tokens_std": 0.0586
+        },
+        "realworldqa": {
+          "primary_metric": "accuracy",
+          "mean": 0.532,
+          "std": 0.0226,
+          "thinking_truncated_rate": 0.0,
+          "thinking_truncated_rate_std": 0.0,
+          "avg_completion_tokens": 4.024,
+          "avg_completion_tokens_std": 0.2139
+        },
+        "mmlu_pro": {
+          "primary_metric": "accuracy",
+          "mean": 0.419,
+          "std": 0.0221,
+          "parse_rate": 0.9595,
+          "parse_rate_std": 0.0094,
+          "thinking_truncated_rate": 0.0,
+          "thinking_truncated_rate_std": 0.0,
+          "avg_completion_tokens": 2.5643,
+          "avg_completion_tokens_std": 1.8133
+        },
+        "ifeval": {
+          "primary_metric": "prompt_strict",
+          "mean": 0.5767,
+          "std": 0.0392,
+          "instruction_strict": 0.6764,
+          "instruction_strict_std": 0.0323,
+          "thinking_truncated_rate": 0.0,
+          "thinking_truncated_rate_std": 0.0,
+          "avg_completion_tokens": 281.54,
+          "avg_completion_tokens_std": 199.2585
+        }
+      },
+      "sahi": {}
+    },
+    "ministral8b_e058": {
+      "run_key": "ministral8b_e058",
+      "run_id": "eval_v3_3seed_e058_ministral3_8b_ft",
+      "model_key": "ministral-3-8b",
+      "model_id": "mistralai/Ministral-3-8B-Instruct-2512-BF16",
+      "role": "best",
+      "label": "Ministral-3-8B E058 (3-seed)",
+      "mode": "instruct",
+      "color": "#2563eb",
+      "eval_version": "v3",
+      "thinking_enabled": false,
+      "reasoning_effort": null,
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "num_seeds": 3,
+      "adapter_dir": "e058_blend_r128_adapter",
+      "usage_totals": {
+        "prompt_tokens": 5510275,
+        "completion_tokens": 367812,
+        "items": 8241,
+        "thinking_truncated": 0
+      },
+      "composites": {
+        "tier1_perception": {
+          "mean": 0.6397,
+          "std": 0.0037
+        },
+        "tier2_fresh_spatial": {
+          "mean": 0.2083,
+          "std": 0.0137
+        },
+        "tier2_fresh": {
+          "mean": 0.2083,
+          "std": 0.0137
+        },
+        "general_retention": {
+          "mean": 0.4896,
+          "std": 0.0169
+        },
+        "vision_overall": {
+          "mean": 0.424,
+          "std": 0.0069
+        },
+        "all12_avg": {
+          "mean": 0.4818,
+          "std": 0.0052
+        },
+        "all_tasks_avg": {
+          "mean": 0.4818,
+          "std": 0.0052
+        }
+      },
+      "tasks": {
+        "refcoco_m": {
+          "primary_metric": "acc50",
+          "mean": 0.8733,
+          "std": 0.0186,
+          "acc75": 0.656,
+          "acc75_std": 0.0118,
+          "mean_iou": 0.7399,
+          "mean_iou_std": 0.014,
+          "parse_rate": 1.0,
+          "parse_rate_std": 0.0,
+          "thinking_truncated_rate": 0.0,
+          "thinking_truncated_rate_std": 0.0,
+          "avg_completion_tokens": 17.308,
+          "avg_completion_tokens_std": 0.0513
+        },
+        "countbench": {
+          "primary_metric": "exact_match",
+          "mean": 0.4507,
+          "std": 0.0068,
+          "mae": 1.232,
+          "mae_std": 0.0214,
+          "parse_rate": 1.0,
+          "parse_rate_std": 0.0,
+          "thinking_truncated_rate": 0.0,
+          "thinking_truncated_rate_std": 0.0,
+          "avg_completion_tokens": 2.2773,
+          "avg_completion_tokens_std": 0.0124
+        },
+        "coco_det": {
+          "primary_metric": "f1_50",
+          "mean": 0.4852,
+          "std": 0.0433,
+          "cg_f1": 0.4394,
+          "cg_f1_std": 0.0435,
+          "f1_50": 0.4852,
+          "f1_50_std": 0.0433,
+          "f1_75": 0.2978,
+          "f1_75_std": 0.0156,
+          "ap50": 0.313,
+          "ap50_std": 0.0334,
+          "absent_fp_rate": 0.1178,
+          "absent_fp_rate_std": 0.0083,
+          "duplicate_fp_rate": 0.001,
+          "duplicate_fp_rate_std": 0.0015,
+          "thinking_truncated_rate": 0.0,
+          "thinking_truncated_rate_std": 0.0,
+          "avg_completion_tokens": 20.0056,
+          "avg_completion_tokens_std": 2.5073
+        },
+        "ocrbench": {
+          "primary_metric": "accuracy",
+          "mean": 0.7347,
+          "std": 0.0105,
+          "thinking_truncated_rate": 0.0,
+          "thinking_truncated_rate_std": 0.0,
+          "avg_completion_tokens": 6.9187,
+          "avg_completion_tokens_std": 0.2427
+        },
+        "cvbench": {
+          "primary_metric": "accuracy",
+          "mean": 0.6544,
+          "std": 0.0087,
+          "accuracy_2d": 0.6289,
+          "accuracy_2d_std": 0.0137,
+          "accuracy_3d": 0.68,
+          "accuracy_3d_std": 0.0054,
+          "parse_rate": 1.0,
+          "parse_rate_std": 0.0,
+          "thinking_truncated_rate": 0.0,
+          "thinking_truncated_rate_std": 0.0,
+          "avg_completion_tokens": 2.0,
+          "avg_completion_tokens_std": 0.0
+        },
+        "behavior_ground": {
+          "primary_metric": "acc50",
+          "mean": 0.1889,
+          "std": 0.031,
+          "acc75": 0.04,
+          "acc75_std": 0.0094,
+          "mean_iou": 0.2053,
+          "mean_iou_std": 0.0183,
+          "parse_rate": 1.0,
+          "parse_rate_std": 0.0,
+          "thinking_truncated_rate": 0.0,
+          "thinking_truncated_rate_std": 0.0,
+          "avg_completion_tokens": 17.8978,
+          "avg_completion_tokens_std": 0.022
+        },
+        "behavior_vqa": {
+          "primary_metric": "accuracy",
+          "mean": 0.3711,
+          "std": 0.0113,
+          "parse_rate": 1.0,
+          "parse_rate_std": 0.0,
+          "thinking_truncated_rate": 0.0,
+          "thinking_truncated_rate_std": 0.0,
+          "avg_completion_tokens": 2.0,
+          "avg_completion_tokens_std": 0.0
+        },
+        "rf_odv2_local": {
+          "primary_metric": "map50",
+          "mean": 0.065,
+          "std": 0.0,
+          "cg_f1": 0.0168,
+          "cg_f1_std": 0.0,
+          "f1_50": 0.0408,
+          "f1_50_std": 0.0,
+          "f1_75": 0.0054,
+          "f1_75_std": 0.0,
+          "map50_95": 0.0269,
+          "map50_95_std": 0.0,
+          "macro_f1_50": 0.1007,
+          "macro_f1_50_std": 0.0,
+          "loop_collapse_rate": 0.0,
+          "loop_collapse_rate_std": 0.0,
+          "dup_box_rate": 0.0016,
+          "dup_box_rate_std": 0.0,
+          "recall_50_sz_lt1": 0.0143,
+          "recall_50_sz_lt1_std": 0.0,
+          "recall_50_axis_aligned": 0.0024,
+          "recall_50_axis_aligned_std": 0.0,
+          "parse_rate": 1.0,
+          "parse_rate_std": 0.0,
+          "thinking_truncated_rate": 0.0,
+          "thinking_truncated_rate_std": 0.0,
+          "avg_completion_tokens": 475.7165,
+          "avg_completion_tokens_std": 0.0
+        },
+        "mmmu": {
+          "primary_metric": "accuracy",
+          "mean": 0.5014,
+          "std": 0.0285,
+          "parse_rate": 1.0,
+          "parse_rate_std": 0.0,
+          "thinking_truncated_rate": 0.0,
+          "thinking_truncated_rate_std": 0.0,
+          "avg_completion_tokens": 2.0,
+          "avg_completion_tokens_std": 0.0
+        },
+        "realworldqa": {
+          "primary_metric": "accuracy",
+          "mean": 0.4827,
+          "std": 0.0168,
+          "thinking_truncated_rate": 0.0,
+          "thinking_truncated_rate_std": 0.0,
+          "avg_completion_tokens": 3.5867,
+          "avg_completion_tokens_std": 0.1849
+        },
+        "mmlu_pro": {
+          "primary_metric": "accuracy",
+          "mean": 0.4429,
+          "std": 0.0278,
+          "parse_rate": 0.9964,
+          "parse_rate_std": 0.0,
+          "thinking_truncated_rate": 0.0,
+          "thinking_truncated_rate_std": 0.0,
+          "avg_completion_tokens": 2.0143,
+          "avg_completion_tokens_std": 0.0058
+        },
+        "ifeval": {
+          "primary_metric": "prompt_strict",
+          "mean": 0.5317,
+          "std": 0.0062,
+          "instruction_strict": 0.6406,
+          "instruction_strict_std": 0.0112,
+          "thinking_truncated_rate": 0.0,
+          "thinking_truncated_rate_std": 0.0,
+          "avg_completion_tokens": 220.175,
+          "avg_completion_tokens_std": 11.4728
+        }
+      },
+      "sahi": {}
+    },
+    "ministral3b_base": {
+      "run_key": "ministral3b_base",
+      "run_id": "eval_v3_ministral3_3b_base",
+      "model_key": "ministral-3-3b",
+      "model_id": "mistralai/Ministral-3-3B-Instruct-2512-BF16",
+      "role": "base",
+      "label": "Ministral-3-3B Base (s42)",
+      "mode": "instruct",
+      "color": "#94a3b8",
+      "eval_version": "v3",
+      "thinking_enabled": false,
+      "reasoning_effort": null,
+      "seeds": [
+        42
+      ],
+      "num_seeds": 1,
+      "adapter_dir": null,
+      "usage_totals": {
+        "prompt_tokens": 1843139,
+        "completion_tokens": 195304,
+        "items": 2747,
+        "thinking_truncated": 0
+      },
+      "composites": {
+        "tier1_perception": {
+          "mean": 0.4497,
+          "std": null
+        },
+        "tier2_fresh_spatial": {
+          "mean": 0.1053,
+          "std": null
+        },
+        "tier2_fresh": {
+          "mean": 0.1053,
+          "std": null
+        },
+        "general_retention": {
+          "mean": 0.4359,
+          "std": null
+        },
+        "vision_overall": {
+          "mean": 0.2775,
+          "std": null
+        },
+        "all12_avg": {
+          "mean": 0.359,
+          "std": null
+        },
+        "all_tasks_avg": {
+          "mean": 0.359,
+          "std": null
+        }
+      },
+      "tasks": {
+        "refcoco_m": {
+          "primary_metric": "acc50",
+          "mean": 0.032,
+          "std": null,
+          "acc75": 0.0,
+          "mean_iou": 0.1494,
+          "parse_rate": 1.0,
+          "thinking_truncated_rate": 0.0,
+          "avg_completion_tokens": 20.908
+        },
+        "countbench": {
+          "primary_metric": "exact_match",
+          "mean": 0.764,
+          "std": null,
+          "mae": 0.428,
+          "parse_rate": 1.0,
+          "thinking_truncated_rate": 0.0,
+          "avg_completion_tokens": 2.156
+        },
+        "coco_det": {
+          "primary_metric": "f1_50",
+          "mean": 0.0194,
+          "std": null,
+          "cg_f1": 0.0159,
+          "f1_50": 0.0194,
+          "f1_75": 0.0039,
+          "ap50": 0.0007,
+          "absent_fp_rate": 0.0067,
+          "duplicate_fp_rate": 0.0,
+          "thinking_truncated_rate": 0.0,
+          "avg_completion_tokens": 22.3067
+        },
+        "ocrbench": {
+          "primary_metric": "accuracy",
+          "mean": 0.74,
+          "std": null,
+          "thinking_truncated_rate": 0.0,
+          "avg_completion_tokens": 7.46
+        },
+        "cvbench": {
+          "primary_metric": "accuracy",
+          "mean": 0.6933,
+          "std": null,
+          "accuracy_2d": 0.6667,
+          "accuracy_3d": 0.72,
+          "parse_rate": 0.9967,
+          "thinking_truncated_rate": 0.0,
+          "avg_completion_tokens": 2.0767
+        },
+        "behavior_ground": {
+          "primary_metric": "acc50",
+          "mean": 0.0,
+          "std": null,
+          "acc75": 0.0,
+          "mean_iou": 0.0026,
+          "parse_rate": 0.9667,
+          "thinking_truncated_rate": 0.0,
+          "avg_completion_tokens": 28.4333
+        },
+        "behavior_vqa": {
+          "primary_metric": "accuracy",
+          "mean": 0.3133,
+          "std": null,
+          "parse_rate": 1.0,
+          "thinking_truncated_rate": 0.0,
+          "avg_completion_tokens": 2.0667
+        },
+        "rf_odv2_local": {
+          "primary_metric": "map50",
+          "mean": 0.0024,
+          "std": null,
+          "cg_f1": 0.0027,
+          "f1_50": 0.0044,
+          "f1_75": 0.0,
+          "map50_95": 0.0007,
+          "macro_f1_50": 0.0071,
+          "loop_collapse_rate": 0.0157,
+          "dup_box_rate": 0.0245,
+          "recall_50_sz_lt1": 0.0019,
+          "recall_50_axis_aligned": 0.0019,
+          "parse_rate": 0.685,
+          "thinking_truncated_rate": 0.0,
+          "avg_completion_tokens": 701.6378
+        },
+        "mmmu": {
+          "primary_metric": "accuracy",
+          "mean": 0.5,
+          "std": null,
+          "parse_rate": 1.0,
+          "thinking_truncated_rate": 0.0,
+          "avg_completion_tokens": 2.7667
+        },
+        "realworldqa": {
+          "primary_metric": "accuracy",
+          "mean": 0.4,
+          "std": null,
+          "thinking_truncated_rate": 0.0,
+          "avg_completion_tokens": 8.492
+        },
+        "mmlu_pro": {
+          "primary_metric": "accuracy",
+          "mean": 0.3786,
+          "std": null,
+          "parse_rate": 0.9607,
+          "thinking_truncated_rate": 0.0,
+          "avg_completion_tokens": 4.6536
+        },
+        "ifeval": {
+          "primary_metric": "prompt_strict",
+          "mean": 0.465,
+          "std": null,
+          "instruction_strict": 0.5942,
+          "thinking_truncated_rate": 0.0,
+          "avg_completion_tokens": 412.925
+        }
+      },
+      "sahi": {}
+    },
+    "ministral3b_e056": {
+      "run_key": "ministral3b_e056",
+      "run_id": "eval_v3_e056_ministral3_3b_ft",
+      "model_key": "ministral-3-3b",
+      "model_id": "mistralai/Ministral-3-3B-Instruct-2512-BF16",
+      "role": "best",
+      "label": "Ministral-3-3B E056 (s42)",
+      "mode": "instruct",
+      "color": "#7c3aed",
+      "eval_version": "v3",
+      "thinking_enabled": false,
+      "reasoning_effort": null,
+      "seeds": [
+        42
+      ],
+      "num_seeds": 1,
+      "adapter_dir": "e056_blend_r128_adapter",
+      "usage_totals": {
+        "prompt_tokens": 1843139,
+        "completion_tokens": 126327,
+        "items": 2747,
+        "thinking_truncated": 0
+      },
+      "composites": {
+        "tier1_perception": {
+          "mean": 0.6113,
+          "std": null
+        },
+        "tier2_fresh_spatial": {
+          "mean": 0.1748,
+          "std": null
+        },
+        "tier2_fresh": {
+          "mean": 0.1748,
+          "std": null
+        },
+        "general_retention": {
+          "mean": 0.4429,
+          "std": null
+        },
+        "vision_overall": {
+          "mean": 0.3931,
+          "std": null
+        },
+        "all12_avg": {
+          "mean": 0.4461,
+          "std": null
+        },
+        "all_tasks_avg": {
+          "mean": 0.4461,
+          "std": null
+        }
+      },
+      "tasks": {
+        "refcoco_m": {
+          "primary_metric": "acc50",
+          "mean": 0.868,
+          "std": null,
+          "acc75": 0.612,
+          "mean_iou": 0.7127,
+          "parse_rate": 1.0,
+          "thinking_truncated_rate": 0.0,
+          "avg_completion_tokens": 17.24
+        },
+        "countbench": {
+          "primary_metric": "exact_match",
+          "mean": 0.348,
+          "std": null,
+          "mae": 1.816,
+          "parse_rate": 1.0,
+          "thinking_truncated_rate": 0.0,
+          "avg_completion_tokens": 2.468
+        },
+        "coco_det": {
+          "primary_metric": "f1_50",
+          "mean": 0.5087,
+          "std": null,
+          "cg_f1": 0.4616,
+          "f1_50": 0.5087,
+          "f1_75": 0.3045,
+          "ap50": 0.3001,
+          "absent_fp_rate": 0.1133,
+          "duplicate_fp_rate": 0.0,
+          "thinking_truncated_rate": 0.0,
+          "avg_completion_tokens": 16.2167
+        },
+        "ocrbench": {
+          "primary_metric": "accuracy",
+          "mean": 0.692,
+          "std": null,
+          "thinking_truncated_rate": 0.0,
+          "avg_completion_tokens": 6.756
+        },
+        "cvbench": {
+          "primary_metric": "accuracy",
+          "mean": 0.64,
+          "std": null,
+          "accuracy_2d": 0.6067,
+          "accuracy_3d": 0.6733,
+          "parse_rate": 1.0,
+          "thinking_truncated_rate": 0.0,
+          "avg_completion_tokens": 2.0
+        },
+        "behavior_ground": {
+          "primary_metric": "acc50",
+          "mean": 0.1333,
+          "std": null,
+          "acc75": 0.0333,
+          "mean_iou": 0.1488,
+          "parse_rate": 1.0,
+          "thinking_truncated_rate": 0.0,
+          "avg_completion_tokens": 17.92
+        },
+        "behavior_vqa": {
+          "primary_metric": "accuracy",
+          "mean": 0.3067,
+          "std": null,
+          "parse_rate": 0.9267,
+          "thinking_truncated_rate": 0.0,
+          "avg_completion_tokens": 2.0
+        },
+        "rf_odv2_local": {
+          "primary_metric": "map50",
+          "mean": 0.0845,
+          "std": null,
+          "cg_f1": 0.0168,
+          "f1_50": 0.0472,
+          "f1_75": 0.005,
+          "map50_95": 0.0363,
+          "macro_f1_50": 0.1268,
+          "loop_collapse_rate": 0.0,
+          "dup_box_rate": 0.0,
+          "recall_50_sz_lt1": 0.0147,
+          "recall_50_axis_aligned": 0.006,
+          "parse_rate": 1.0,
+          "thinking_truncated_rate": 0.0,
+          "avg_completion_tokens": 525.5039
+        },
+        "mmmu": {
+          "primary_metric": "accuracy",
+          "mean": 0.5,
+          "std": null,
+          "parse_rate": 1.0,
+          "thinking_truncated_rate": 0.0,
+          "avg_completion_tokens": 2.025
+        },
+        "realworldqa": {
+          "primary_metric": "accuracy",
+          "mean": 0.416,
+          "std": null,
+          "thinking_truncated_rate": 0.0,
+          "avg_completion_tokens": 6.356
+        },
+        "mmlu_pro": {
+          "primary_metric": "accuracy",
+          "mean": 0.3857,
+          "std": null,
+          "parse_rate": 1.0,
+          "thinking_truncated_rate": 0.0,
+          "avg_completion_tokens": 2.0536
+        },
+        "ifeval": {
+          "primary_metric": "prompt_strict",
+          "mean": 0.47,
+          "std": null,
+          "instruction_strict": 0.6,
+          "thinking_truncated_rate": 0.0,
+          "avg_completion_tokens": 209.345
+        }
+      },
+      "sahi": {}
+    },
+    "qwen35_9b_base_nothink": {
+      "run_key": "qwen35_9b_base_nothink",
+      "run_id": "eval_v3_qwen35_9b_nothink",
+      "model_key": "qwen3.5-9b",
+      "model_id": "Qwen/Qwen3.5-9B",
+      "role": "base",
+      "label": "Qwen3.5-9B Base (NoThink, s42)",
+      "mode": "nothink",
+      "color": "#0e7490",
+      "eval_version": "v3",
+      "thinking_enabled": false,
+      "reasoning_effort": "none",
+      "seeds": [
+        42
+      ],
+      "num_seeds": 1,
+      "adapter_dir": null,
+      "usage_totals": {
+        "prompt_tokens": 1475638,
+        "completion_tokens": 246351,
+        "items": 2747,
+        "thinking_truncated": 0
+      },
+      "composites": {
+        "tier1_perception": {
+          "mean": 0.8389,
+          "std": null
+        },
+        "tier2_fresh_spatial": {
+          "mean": 0.4611,
+          "std": null
+        },
+        "tier2_fresh": {
+          "mean": 0.4611,
+          "std": null
+        },
+        "general_retention": {
+          "mean": 0.6913,
+          "std": null
+        },
+        "vision_overall": {
+          "mean": 0.65,
+          "std": null
+        },
+        "all12_avg": {
+          "mean": 0.6953,
+          "std": null
+        },
+        "all_tasks_avg": {
+          "mean": 0.6953,
+          "std": null
+        }
+      },
+      "tasks": {
+        "refcoco_m": {
+          "primary_metric": "acc50",
+          "mean": 0.952,
+          "std": null,
+          "acc75": 0.908,
+          "mean_iou": 0.892,
+          "parse_rate": 1.0,
+          "thinking_truncated_rate": 0.0,
+          "avg_completion_tokens": 21.18
+        },
+        "countbench": {
+          "primary_metric": "exact_match",
+          "mean": 0.872,
+          "std": null,
+          "mae": 0.176,
+          "parse_rate": 1.0,
+          "thinking_truncated_rate": 0.0,
+          "avg_completion_tokens": 3.104
+        },
+        "coco_det": {
+          "primary_metric": "f1_50",
+          "mean": 0.5865,
+          "std": null,
+          "cg_f1": 0.1541,
+          "f1_50": 0.5865,
+          "f1_75": 0.4649,
+          "ap50": 0.3723,
+          "absent_fp_rate": 0.92,
+          "duplicate_fp_rate": 0.0111,
+          "thinking_truncated_rate": 0.0,
+          "avg_completion_tokens": 59.73
+        },
+        "ocrbench": {
+          "primary_metric": "accuracy",
+          "mean": 0.904,
+          "std": null,
+          "thinking_truncated_rate": 0.0,
+          "avg_completion_tokens": 8.604
+        },
+        "cvbench": {
+          "primary_metric": "accuracy",
+          "mean": 0.88,
+          "std": null,
+          "accuracy_2d": 0.8533,
+          "accuracy_3d": 0.9067,
+          "parse_rate": 1.0,
+          "thinking_truncated_rate": 0.0,
+          "avg_completion_tokens": 3.0333
+        },
+        "behavior_ground": {
+          "primary_metric": "acc50",
+          "mean": 0.36,
+          "std": null,
+          "acc75": 0.1733,
+          "mean_iou": 0.3021,
+          "parse_rate": 0.9733,
+          "thinking_truncated_rate": 0.0,
+          "avg_completion_tokens": 21.66
+        },
+        "behavior_vqa": {
+          "primary_metric": "accuracy",
+          "mean": 0.58,
+          "std": null,
+          "parse_rate": 1.0,
+          "thinking_truncated_rate": 0.0,
+          "avg_completion_tokens": 4.0
+        },
+        "rf_odv2_local": {
+          "primary_metric": "map50",
+          "mean": 0.4434,
+          "std": null,
+          "cg_f1": 0.2468,
+          "f1_50": 0.2995,
+          "f1_75": 0.181,
+          "map50_95": 0.3409,
+          "macro_f1_50": 0.4843,
+          "loop_collapse_rate": 0.0315,
+          "dup_box_rate": 0.1025,
+          "recall_50_sz_lt1": 0.2025,
+          "recall_50_axis_aligned": 0.061,
+          "parse_rate": 0.9213,
+          "thinking_truncated_rate": 0.0,
+          "avg_completion_tokens": 1256.5748
+        },
+        "mmmu": {
+          "primary_metric": "accuracy",
+          "mean": 0.6042,
+          "std": null,
+          "parse_rate": 1.0,
+          "thinking_truncated_rate": 0.0,
+          "avg_completion_tokens": 3.5042
+        },
+        "realworldqa": {
+          "primary_metric": "accuracy",
+          "mean": 0.796,
+          "std": null,
+          "thinking_truncated_rate": 0.0,
+          "avg_completion_tokens": 3.016
+        },
+        "mmlu_pro": {
+          "primary_metric": "accuracy",
+          "mean": 0.575,
+          "std": null,
+          "parse_rate": 1.0,
+          "thinking_truncated_rate": 0.0,
+          "avg_completion_tokens": 3.0036
+        },
+        "ifeval": {
+          "primary_metric": "prompt_strict",
+          "mean": 0.79,
+          "std": null,
+          "instruction_strict": 0.8583,
+          "thinking_truncated_rate": 0.0,
+          "avg_completion_tokens": 267.15
+        }
+      },
+      "sahi": {}
+    },
+    "qwen35_9b_base_think": {
+      "run_key": "qwen35_9b_base_think",
+      "run_id": "eval_v3_qwen35_9b_think",
+      "model_key": "qwen3.5-9b",
+      "model_id": "Qwen/Qwen3.5-9B",
+      "role": "base_ref",
+      "label": "Qwen3.5-9B Base (Think=med, s42)",
+      "mode": "think_med",
+      "color": "#0891b2",
+      "eval_version": "v3",
+      "thinking_enabled": true,
+      "reasoning_effort": "medium",
+      "seeds": [
+        42
+      ],
+      "num_seeds": 1,
+      "adapter_dir": null,
+      "usage_totals": {
+        "prompt_tokens": 1470144,
+        "completion_tokens": 2456459,
+        "items": 2747,
+        "thinking_truncated": 788
+      },
+      "composites": {
+        "tier1_perception": {
+          "mean": 0.8561,
+          "std": null
+        },
+        "tier2_fresh_spatial": {
+          "mean": 0.302,
+          "std": null
+        },
+        "tier2_fresh": {
+          "mean": 0.302,
+          "std": null
+        },
+        "general_retention": {
+          "mean": 0.4348,
+          "std": null
+        },
+        "vision_overall": {
+          "mean": 0.5791,
+          "std": null
+        },
+        "all12_avg": {
+          "mean": 0.5771,
+          "std": null
+        },
+        "all_tasks_avg": {
+          "mean": 0.5771,
+          "std": null
+        }
+      },
+      "tasks": {
+        "refcoco_m": {
+          "primary_metric": "acc50",
+          "mean": 0.948,
+          "std": null,
+          "acc75": 0.896,
+          "mean_iou": 0.8766,
+          "parse_rate": 0.996,
+          "thinking_truncated_rate": 0.004,
+          "avg_completion_tokens": 128.928
+        },
+        "countbench": {
+          "primary_metric": "exact_match",
+          "mean": 0.912,
+          "std": null,
+          "mae": 0.344,
+          "parse_rate": 0.956,
+          "thinking_truncated_rate": 0.044,
+          "avg_completion_tokens": 407.988
+        },
+        "coco_det": {
+          "primary_metric": "f1_50",
+          "mean": 0.7559,
+          "std": null,
+          "cg_f1": 0.7196,
+          "f1_50": 0.7559,
+          "f1_75": 0.5931,
+          "ap50": 0.5887,
+          "absent_fp_rate": 0.0333,
+          "duplicate_fp_rate": 0.0041,
+          "thinking_truncated_rate": 0.0,
+          "avg_completion_tokens": 151.0667
+        },
+        "ocrbench": {
+          "primary_metric": "accuracy",
+          "mean": 0.868,
+          "std": null,
+          "thinking_truncated_rate": 0.048,
+          "avg_completion_tokens": 298.424
+        },
+        "cvbench": {
+          "primary_metric": "accuracy",
+          "mean": 0.7967,
+          "std": null,
+          "accuracy_2d": 0.7667,
+          "accuracy_3d": 0.8267,
+          "parse_rate": 0.84,
+          "thinking_truncated_rate": 0.16,
+          "avg_completion_tokens": 603.29
+        },
+        "behavior_ground": {
+          "primary_metric": "acc50",
+          "mean": 0.2067,
+          "std": null,
+          "acc75": 0.1,
+          "mean_iou": 0.1814,
+          "parse_rate": 0.4467,
+          "thinking_truncated_rate": 0.5467,
+          "avg_completion_tokens": 1338.1067
+        },
+        "behavior_vqa": {
+          "primary_metric": "accuracy",
+          "mean": 0.3133,
+          "std": null,
+          "parse_rate": 0.4467,
+          "thinking_truncated_rate": 0.5533,
+          "avg_completion_tokens": 1193.8
+        },
+        "rf_odv2_local": {
+          "primary_metric": "map50",
+          "mean": 0.3861,
+          "std": null,
+          "cg_f1": 0.1248,
+          "f1_50": 0.2151,
+          "f1_75": 0.133,
+          "map50_95": 0.3068,
+          "macro_f1_50": 0.4419,
+          "loop_collapse_rate": 0.0,
+          "dup_box_rate": 0.0029,
+          "recall_50_sz_lt1": 0.0975,
+          "recall_50_axis_aligned": 0.0199,
+          "parse_rate": 0.7559,
+          "thinking_truncated_rate": 0.2047,
+          "avg_completion_tokens": 2907.8819
+        },
+        "mmmu": {
+          "primary_metric": "accuracy",
+          "mean": 0.3875,
+          "std": null,
+          "parse_rate": 0.4333,
+          "thinking_truncated_rate": 0.5667,
+          "avg_completion_tokens": 1213.2875
+        },
+        "realworldqa": {
+          "primary_metric": "accuracy",
+          "mean": 0.648,
+          "std": null,
+          "thinking_truncated_rate": 0.276,
+          "avg_completion_tokens": 775.968
+        },
+        "mmlu_pro": {
+          "primary_metric": "accuracy",
+          "mean": 0.3536,
+          "std": null,
+          "parse_rate": 0.3821,
+          "thinking_truncated_rate": 0.6179,
+          "avg_completion_tokens": 1293.2071
+        },
+        "ifeval": {
+          "primary_metric": "prompt_strict",
+          "mean": 0.35,
+          "std": null,
+          "instruction_strict": 0.4525,
+          "thinking_truncated_rate": 0.735,
+          "avg_completion_tokens": 2124.755
+        }
+      },
+      "sahi": {}
+    }
+  }
+}

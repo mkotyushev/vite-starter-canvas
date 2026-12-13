@@ -1,0 +1,1408 @@
+{
+  "schema": "halo.writeup.opt_mistral/1",
+  "track": "opt-mistral",
+  "partner_tracks": [
+    "modal"
+  ],
+  "base_commit": "70cd62be9e925056afac9b8fa005bb72573079f8",
+  "head_commit": "d3ea656986efbc91edfd5b9596106d549e070d86",
+  "headline_model": "mistralai/Ministral-3-8B-Instruct-2512-BF16",
+  "title": "Fused Mistral3/Ministral3 FLCE, GQA/MLA RoPE & Triton AdamWBF16, NVLink/FP8 loading, and Arrow data bakes",
+  "sft_1gpu_b200": {
+    "row": "ministral-3-8b-sft-full-1gpu",
+    "model": {
+      "id": "mistralai/Ministral-3-8B-Instruct-2512-BF16",
+      "revision": "fb3313d27dd71163eb24636a1845883489b542f2"
+    },
+    "dataset": {
+      "id": "HuggingFaceH4/ultrachat_200k",
+      "revision": "8049631c405ae6576f93f445c6b8166f76f5505a",
+      "split": "train_sft"
+    },
+    "hardware": {
+      "gpu_count": 1,
+      "gpu_name": "NVIDIA B200"
+    },
+    "repeats": 3,
+    "verdict": {
+      "failed": [],
+      "gain": 1.2913603717633613,
+      "pass": true,
+      "points_fit_on_head_only": [],
+      "points_measured": 12,
+      "points_outside_noise": 12,
+      "preview": false
+    },
+    "geomean_base_tok_s": 10898.2,
+    "geomean_head_tok_s": 14073.5,
+    "geomean_speedup": 1.2914,
+    "geomean_pct_gain": 29.14,
+    "max_base_alloc_gib": 164.87,
+    "max_head_alloc_gib": 79.98,
+    "max_vram_saved_gib": 84.88,
+    "unlocked_head_max": [],
+    "points": [
+      {
+        "key": "1024x1",
+        "label": "seq 1k, batch 1",
+        "seq_len": 1024,
+        "batch_size": 1,
+        "base_tok_s": 4805.4,
+        "head_tok_s": 5696.9,
+        "speedup": 1.1855,
+        "pct_gain": 18.55,
+        "within_noise": false,
+        "base_peak_alloc_gib": 65.67,
+        "head_peak_alloc_gib": 65.67,
+        "vram_alloc_saved_gib": 0.0,
+        "base_peak_resv_gib": 66.686,
+        "head_peak_resv_gib": 66.686,
+        "vram_resv_saved_gib": 0.0,
+        "base_ttfs_s": 37.02,
+        "head_ttfs_s": 36.88,
+        "base_ttw_s": 37.89,
+        "head_ttw_s": 37.7,
+        "checks_all_pass": true,
+        "checks": {
+          "batch_digests": true,
+          "data": true,
+          "finite_loss": true,
+          "loss_band": true,
+          "loss_mean": true,
+          "order": true,
+          "step1_loss": true
+        }
+      },
+      {
+        "key": "1024x32",
+        "label": "seq 1k, batch 32",
+        "seq_len": 1024,
+        "batch_size": 32,
+        "base_tok_s": 14139.6,
+        "head_tok_s": 19737.4,
+        "speedup": 1.3959,
+        "pct_gain": 39.59,
+        "within_noise": false,
+        "base_peak_alloc_gib": 107.35,
+        "head_peak_alloc_gib": 70.62,
+        "vram_alloc_saved_gib": 36.73,
+        "base_peak_resv_gib": 121.686,
+        "head_peak_resv_gib": 71.881,
+        "vram_resv_saved_gib": 49.81,
+        "base_ttfs_s": 39.15,
+        "head_ttfs_s": 39.02,
+        "base_ttw_s": 48.7,
+        "head_ttw_s": 45.75,
+        "checks_all_pass": true,
+        "checks": {
+          "batch_digests": true,
+          "data": true,
+          "finite_loss": true,
+          "loss_band": true,
+          "loss_mean": true,
+          "order": true,
+          "step1_loss": true
+        }
+      },
+      {
+        "key": "2048x1",
+        "label": "seq 2k, batch 1",
+        "seq_len": 2048,
+        "batch_size": 1,
+        "base_tok_s": 9880.2,
+        "head_tok_s": 11222.7,
+        "speedup": 1.1359,
+        "pct_gain": 13.59,
+        "within_noise": false,
+        "base_peak_alloc_gib": 65.68,
+        "head_peak_alloc_gib": 65.68,
+        "vram_alloc_saved_gib": 0.0,
+        "base_peak_resv_gib": 66.688,
+        "head_peak_resv_gib": 66.688,
+        "vram_resv_saved_gib": 0.0,
+        "base_ttfs_s": 36.2,
+        "head_ttfs_s": 35.06,
+        "base_ttw_s": 37.08,
+        "head_ttw_s": 35.88,
+        "checks_all_pass": true,
+        "checks": {
+          "batch_digests": true,
+          "data": true,
+          "finite_loss": true,
+          "loss_band": true,
+          "loss_mean": true,
+          "order": true,
+          "step1_loss": true
+        }
+      },
+      {
+        "key": "2048x32",
+        "label": "seq 2k, batch 32",
+        "seq_len": 2048,
+        "batch_size": 32,
+        "base_tok_s": 13917.5,
+        "head_tok_s": 19548.1,
+        "speedup": 1.4046,
+        "pct_gain": 40.46,
+        "within_noise": false,
+        "base_peak_alloc_gib": 164.85,
+        "head_peak_alloc_gib": 79.97,
+        "vram_alloc_saved_gib": 84.88,
+        "base_peak_resv_gib": 165.693,
+        "head_peak_resv_gib": 81.787,
+        "vram_resv_saved_gib": 83.91,
+        "base_ttfs_s": 41.64,
+        "head_ttfs_s": 40.3,
+        "base_ttw_s": 61.02,
+        "head_ttw_s": 53.76,
+        "checks_all_pass": true,
+        "checks": {
+          "batch_digests": true,
+          "data": true,
+          "finite_loss": true,
+          "loss_band": true,
+          "loss_mean": true,
+          "order": true,
+          "step1_loss": true
+        }
+      },
+      {
+        "key": "4096x1",
+        "label": "seq 4k, batch 1",
+        "seq_len": 4096,
+        "batch_size": 1,
+        "base_tok_s": 11829.5,
+        "head_tok_s": 14953.0,
+        "speedup": 1.264,
+        "pct_gain": 26.4,
+        "within_noise": false,
+        "base_peak_alloc_gib": 65.76,
+        "head_peak_alloc_gib": 65.76,
+        "vram_alloc_saved_gib": 0.0,
+        "base_peak_resv_gib": 66.688,
+        "head_peak_resv_gib": 66.688,
+        "vram_resv_saved_gib": 0.0,
+        "base_ttfs_s": 36.83,
+        "head_ttfs_s": 36.06,
+        "base_ttw_s": 38.22,
+        "head_ttw_s": 37.23,
+        "checks_all_pass": true,
+        "checks": {
+          "batch_digests": true,
+          "data": true,
+          "finite_loss": true,
+          "loss_band": true,
+          "loss_mean": true,
+          "order": true,
+          "step1_loss": true
+        }
+      },
+      {
+        "key": "4096x16",
+        "label": "seq 4k, batch 16",
+        "seq_len": 4096,
+        "batch_size": 16,
+        "base_tok_s": 13442.8,
+        "head_tok_s": 18732.6,
+        "speedup": 1.3935,
+        "pct_gain": 39.35,
+        "within_noise": false,
+        "base_peak_alloc_gib": 164.85,
+        "head_peak_alloc_gib": 79.97,
+        "vram_alloc_saved_gib": 84.88,
+        "base_peak_resv_gib": 165.693,
+        "head_peak_resv_gib": 81.787,
+        "vram_resv_saved_gib": 83.91,
+        "base_ttfs_s": 42.71,
+        "head_ttfs_s": 38.88,
+        "base_ttw_s": 62.75,
+        "head_ttw_s": 52.92,
+        "checks_all_pass": true,
+        "checks": {
+          "batch_digests": true,
+          "data": true,
+          "finite_loss": true,
+          "loss_band": true,
+          "loss_mean": true,
+          "order": true,
+          "step1_loss": true
+        }
+      },
+      {
+        "key": "8192x1",
+        "label": "seq 8k, batch 1",
+        "seq_len": 8192,
+        "batch_size": 1,
+        "base_tok_s": 12050.8,
+        "head_tok_s": 15579.7,
+        "speedup": 1.2928,
+        "pct_gain": 29.28,
+        "within_noise": false,
+        "base_peak_alloc_gib": 66.46,
+        "head_peak_alloc_gib": 65.93,
+        "vram_alloc_saved_gib": 0.53,
+        "base_peak_resv_gib": 73.678,
+        "head_peak_resv_gib": 66.686,
+        "vram_resv_saved_gib": 6.99,
+        "base_ttfs_s": 37.15,
+        "head_ttfs_s": 35.44,
+        "base_ttw_s": 39.88,
+        "head_ttw_s": 37.61,
+        "checks_all_pass": true,
+        "checks": {
+          "batch_digests": true,
+          "data": true,
+          "finite_loss": true,
+          "loss_band": true,
+          "loss_mean": true,
+          "order": true,
+          "step1_loss": true
+        }
+      },
+      {
+        "key": "8192x8",
+        "label": "seq 8k, batch 8",
+        "seq_len": 8192,
+        "batch_size": 8,
+        "base_tok_s": 12793.9,
+        "head_tok_s": 17388.4,
+        "speedup": 1.3591,
+        "pct_gain": 35.91,
+        "within_noise": false,
+        "base_peak_alloc_gib": 164.85,
+        "head_peak_alloc_gib": 79.97,
+        "vram_alloc_saved_gib": 84.88,
+        "base_peak_resv_gib": 165.654,
+        "head_peak_resv_gib": 81.787,
+        "vram_resv_saved_gib": 83.87,
+        "base_ttfs_s": 40.44,
+        "head_ttfs_s": 38.56,
+        "base_ttw_s": 61.42,
+        "head_ttw_s": 53.67,
+        "checks_all_pass": true,
+        "checks": {
+          "batch_digests": true,
+          "data": true,
+          "finite_loss": true,
+          "loss_band": true,
+          "loss_mean": true,
+          "order": true,
+          "step1_loss": true
+        }
+      },
+      {
+        "key": "16384x1",
+        "label": "seq 16k, batch 1",
+        "seq_len": 16384,
+        "batch_size": 1,
+        "base_tok_s": 11373.2,
+        "head_tok_s": 14563.0,
+        "speedup": 1.2805,
+        "pct_gain": 28.05,
+        "within_noise": false,
+        "base_peak_alloc_gib": 78.61,
+        "head_peak_alloc_gib": 67.5,
+        "vram_alloc_saved_gib": 11.11,
+        "base_peak_resv_gib": 89.691,
+        "head_peak_resv_gib": 67.973,
+        "vram_resv_saved_gib": 21.72,
+        "base_ttfs_s": 38.85,
+        "head_ttfs_s": 38.24,
+        "base_ttw_s": 44.6,
+        "head_ttw_s": 42.82,
+        "checks_all_pass": true,
+        "checks": {
+          "batch_digests": true,
+          "data": true,
+          "finite_loss": true,
+          "loss_band": true,
+          "loss_mean": true,
+          "order": true,
+          "step1_loss": true
+        }
+      },
+      {
+        "key": "16384x4",
+        "label": "seq 16k, batch 4",
+        "seq_len": 16384,
+        "batch_size": 4,
+        "base_tok_s": 11493.3,
+        "head_tok_s": 15196.7,
+        "speedup": 1.3222,
+        "pct_gain": 32.22,
+        "within_noise": false,
+        "base_peak_alloc_gib": 164.86,
+        "head_peak_alloc_gib": 79.98,
+        "vram_alloc_saved_gib": 84.88,
+        "base_peak_resv_gib": 165.654,
+        "head_peak_resv_gib": 81.436,
+        "vram_resv_saved_gib": 84.22,
+        "base_ttfs_s": 43.17,
+        "head_ttfs_s": 42.17,
+        "base_ttw_s": 66.38,
+        "head_ttw_s": 59.43,
+        "checks_all_pass": true,
+        "checks": {
+          "batch_digests": true,
+          "data": true,
+          "finite_loss": true,
+          "loss_band": true,
+          "loss_mean": true,
+          "order": true,
+          "step1_loss": true
+        }
+      },
+      {
+        "key": "32768x1",
+        "label": "seq 32k, batch 1",
+        "seq_len": 32768,
+        "batch_size": 1,
+        "base_tok_s": 9696.3,
+        "head_tok_s": 11981.2,
+        "speedup": 1.2356,
+        "pct_gain": 23.56,
+        "within_noise": false,
+        "base_peak_alloc_gib": 107.37,
+        "head_peak_alloc_gib": 70.64,
+        "vram_alloc_saved_gib": 36.73,
+        "base_peak_resv_gib": 121.686,
+        "head_peak_resv_gib": 71.744,
+        "vram_resv_saved_gib": 49.94,
+        "base_ttfs_s": 40.49,
+        "head_ttfs_s": 39.94,
+        "base_ttw_s": 53.95,
+        "head_ttw_s": 50.92,
+        "checks_all_pass": true,
+        "checks": {
+          "batch_digests": true,
+          "data": true,
+          "finite_loss": true,
+          "loss_band": true,
+          "loss_mean": true,
+          "order": true,
+          "step1_loss": true
+        }
+      },
+      {
+        "key": "32768x2",
+        "label": "seq 32k, batch 2",
+        "seq_len": 32768,
+        "batch_size": 2,
+        "base_tok_s": 9668.3,
+        "head_tok_s": 12163.1,
+        "speedup": 1.258,
+        "pct_gain": 25.8,
+        "within_noise": false,
+        "base_peak_alloc_gib": 164.87,
+        "head_peak_alloc_gib": 79.98,
+        "vram_alloc_saved_gib": 84.88,
+        "base_peak_resv_gib": 165.654,
+        "head_peak_resv_gib": 81.436,
+        "vram_resv_saved_gib": 84.22,
+        "base_ttfs_s": 45.63,
+        "head_ttfs_s": 44.11,
+        "base_ttw_s": 73.3,
+        "head_ttw_s": 65.62,
+        "checks_all_pass": true,
+        "checks": {
+          "batch_digests": true,
+          "data": true,
+          "finite_loss": true,
+          "loss_band": true,
+          "loss_mean": true,
+          "order": true,
+          "step1_loss": true
+        }
+      }
+    ]
+  },
+  "loss_parity_200steps": {
+    "point": "4096x1",
+    "hardware": "1x NVIDIA B200",
+    "steps": 200,
+    "base_tok_s_gpu": 11403.53,
+    "head_tok_s_gpu": 14560.02,
+    "speedup": 1.2768,
+    "pct_gain": 27.68,
+    "base_peak_gib": 65.76,
+    "head_peak_gib": 65.76,
+    "step1_loss_base": 1.515357,
+    "step1_loss_head": 1.515532,
+    "step100_loss_base": 1.050139,
+    "step100_loss_head": 1.052519,
+    "step200_loss_base": 1.678095,
+    "step200_loss_head": 1.678011,
+    "mean_loss_base": 1.121572,
+    "mean_loss_head": 1.121055,
+    "mean_abs_loss_diff": 0.004323,
+    "max_abs_loss_diff": 0.06746,
+    "checks": {
+      "finite_loss": true,
+      "batch_digests": true,
+      "order": true,
+      "data": true,
+      "step1_loss": true,
+      "loss_band": false
+    },
+    "note": "Exact batch_digests, order, data, finite_loss, step1_loss pass across 200 steps; mean loss 1.121572 vs 1.121055 (mean_abs_diff=0.004323, step-200 loss 1.678095 vs 1.678011); single-step BF16 trajectory noise exceeded the tight 1% band at 1 peak step (max_abs_loss_diff=0.06746)."
+  },
+  "weight_load_8xb200": {
+    "row": "ministral-3-8b-sft-fsdp8",
+    "hardware": "8x NVIDIA B200 (NVLink, local NVMe)",
+    "model_bf16": "mistralai/Ministral-3-8B-Instruct-2512-BF16",
+    "model_fp8": "mistralai/Ministral-3-8B-Instruct-2512",
+    "repeats": 3,
+    "base_bf16_eager": {
+      "median_s": 7.6942,
+      "warm_up_s": 70.3088,
+      "repeats_s": [
+        7.8459,
+        7.6942,
+        7.6468
+      ],
+      "peak_alloc_gib": 16.682,
+      "peak_resv_gib": 16.711,
+      "digest": "20a7c82104832dc12b7ddabdf3bd0a99fc96eba5196fa1529b6a8dab0c34145d",
+      "cross_rank_identical": true
+    },
+    "head_bf16_eager": {
+      "median_s": 7.208,
+      "warm_up_s": 9.4352,
+      "repeats_s": [
+        7.4801,
+        7.208,
+        7.1332
+      ],
+      "digest": "20a7c82104832dc12b7ddabdf3bd0a99fc96eba5196fa1529b6a8dab0c34145d"
+    },
+    "head_bf16_lazy_nvlink": {
+      "median_s": 2.3613,
+      "warm_up_s": 2.3331,
+      "repeats_s": [
+        2.3613,
+        2.4258,
+        2.3381
+      ],
+      "peak_alloc_gib": 16.734,
+      "peak_resv_gib": 16.807,
+      "digest": "20a7c82104832dc12b7ddabdf3bd0a99fc96eba5196fa1529b6a8dab0c34145d",
+      "cross_rank_identical": true,
+      "bitwise_match_vs_base": true,
+      "speedup_median_vs_base": 3.258,
+      "speedup_warmup_vs_base": 30.1
+    },
+    "head_static_fp8_lazy_nvlink": {
+      "median_s": 2.4202,
+      "warm_up_s": 2.6311,
+      "repeats_s": [
+        2.4187,
+        2.4202,
+        2.5138
+      ],
+      "peak_alloc_gib": 16.734,
+      "peak_resv_gib": 17.451,
+      "digest": "91e40a33eace77dd5fd2e94146468701a5682e0bd5d591acfa0ee0f8d8498ffe",
+      "cross_rank_identical": true,
+      "speedup_median_vs_base_bf16": 3.179,
+      "speedup_warmup_vs_base_bf16": 26.7
+    }
+  },
+  "cpu16_reference_rows": {
+    "hardware": "16 pinned CPUs (0-15) on Modal H100, FineWeb-Edu sample-10BT",
+    "data_processing": {
+      "row": "mistral-small-4-data-processing-cpu16",
+      "method": "data-processing",
+      "model": "mistralai/Mistral-Small-4-119B-2603",
+      "unit": "rows",
+      "cpus_pinned": 16,
+      "repeats": 3,
+      "base_rate": 3873.1,
+      "head_rate": 28547.0,
+      "speedup": 7.3705,
+      "pct_gain": 637.05,
+      "base_launch_s": null,
+      "head_launch_s": null,
+      "verdict_pass": true,
+      "checks": {
+        "inputs": true,
+        "batch_digests": true,
+        "cold_launches": true,
+        "whole_launch": true
+      },
+      "launch_seconds": 272.9
+    },
+    "tokenization": {
+      "row": "mistral-small-4-tokenization-cpu16",
+      "method": "tokenization",
+      "model": "mistralai/Mistral-Small-4-119B-2603",
+      "unit": "text-tokens",
+      "cpus_pinned": 16,
+      "repeats": 3,
+      "base_rate": 4299203.4,
+      "head_rate": 32258526.2,
+      "speedup": 7.5034,
+      "pct_gain": 650.34,
+      "base_launch_s": null,
+      "head_launch_s": null,
+      "verdict_pass": true,
+      "checks": {
+        "inputs": true,
+        "batch_digests": true,
+        "cold_launches": true,
+        "whole_launch": true
+      },
+      "launch_seconds": 262.3
+    }
+  },
+  "cross_family_transfer": {
+    "qwen3_4b_sft_1gpu": {
+      "row": "qwen3-4b-sft-1gpu",
+      "model": {
+        "id": "Qwen/Qwen3-4B-Instruct-2507",
+        "revision": "cdbee75f17c01a7cc42f958dc650907174af0554"
+      },
+      "hardware": "1x NVIDIA H200 (HF Jobs)",
+      "repeats": 3,
+      "steps": 100,
+      "gradient_checkpointing": false,
+      "verdict": {
+        "failed": [],
+        "gain": 0.9961331926751492,
+        "pass": true,
+        "points_fit_on_head_only": [],
+        "points_measured": 8,
+        "points_outside_noise": 2
+      },
+      "points_r3": [
+        {
+          "key": "1024x1",
+          "label": "seq 1k, batch 1",
+          "seq_len": 1024,
+          "batch_size": 1,
+          "base_tok_s": 7839.1,
+          "head_tok_s": 8036.3,
+          "speedup": 1.0,
+          "pct_gain": 0.0,
+          "within_noise": true,
+          "base_peak_alloc_gib": 31.48,
+          "head_peak_alloc_gib": 31.48,
+          "vram_alloc_saved_gib": 0.0,
+          "base_peak_resv_gib": 32.572,
+          "head_peak_resv_gib": 32.572,
+          "vram_resv_saved_gib": 0.0,
+          "base_ttfs_s": 19.94,
+          "head_ttfs_s": 19.75,
+          "base_ttw_s": 20.52,
+          "head_ttw_s": 20.31,
+          "checks_all_pass": true,
+          "checks": {
+            "batch_digests": true,
+            "data": true,
+            "finite_loss": true,
+            "loss_band": true,
+            "loss_mean": true,
+            "order": true,
+            "step1_loss": true
+          }
+        },
+        {
+          "key": "1024x16",
+          "label": "seq 1k, batch 16",
+          "seq_len": 1024,
+          "batch_size": 16,
+          "base_tok_s": 21841.5,
+          "head_tok_s": 21771.1,
+          "speedup": 1.0,
+          "pct_gain": 0.0,
+          "within_noise": true,
+          "base_peak_alloc_gib": 96.96,
+          "head_peak_alloc_gib": 96.96,
+          "vram_alloc_saved_gib": 0.0,
+          "base_peak_resv_gib": 97.037,
+          "head_peak_resv_gib": 97.037,
+          "vram_resv_saved_gib": 0.0,
+          "base_ttfs_s": 20.65,
+          "head_ttfs_s": 20.34,
+          "base_ttw_s": 23.66,
+          "head_ttw_s": 23.36,
+          "checks_all_pass": true,
+          "checks": {
+            "batch_digests": true,
+            "data": true,
+            "finite_loss": true,
+            "loss_band": true,
+            "loss_mean": true,
+            "order": true,
+            "step1_loss": true
+          }
+        },
+        {
+          "key": "2048x1",
+          "label": "seq 2k, batch 1",
+          "seq_len": 2048,
+          "batch_size": 1,
+          "base_tok_s": 14291.3,
+          "head_tok_s": 14007.3,
+          "speedup": 0.9801,
+          "pct_gain": -1.99,
+          "within_noise": false,
+          "base_peak_alloc_gib": 31.84,
+          "head_peak_alloc_gib": 31.84,
+          "vram_alloc_saved_gib": 0.0,
+          "base_peak_resv_gib": 32.953,
+          "head_peak_resv_gib": 32.953,
+          "vram_resv_saved_gib": 0.0,
+          "base_ttfs_s": 20.06,
+          "head_ttfs_s": 20.35,
+          "base_ttw_s": 20.67,
+          "head_ttw_s": 20.96,
+          "checks_all_pass": true,
+          "checks": {
+            "batch_digests": true,
+            "data": true,
+            "finite_loss": true,
+            "loss_band": true,
+            "loss_mean": true,
+            "order": true,
+            "step1_loss": true
+          }
+        },
+        {
+          "key": "2048x12",
+          "label": "seq 2k, batch 12",
+          "seq_len": 2048,
+          "batch_size": 12,
+          "base_tok_s": 21133.0,
+          "head_tok_s": 21098.8,
+          "speedup": 1.0,
+          "pct_gain": 0.0,
+          "within_noise": true,
+          "base_peak_alloc_gib": 134.17,
+          "head_peak_alloc_gib": 134.17,
+          "vram_alloc_saved_gib": 0.0,
+          "base_peak_resv_gib": 134.256,
+          "head_peak_resv_gib": 134.256,
+          "vram_resv_saved_gib": 0.0,
+          "base_ttfs_s": 22.8,
+          "head_ttfs_s": 22.62,
+          "base_ttw_s": 27.45,
+          "head_ttw_s": 27.27,
+          "checks_all_pass": true,
+          "checks": {
+            "batch_digests": true,
+            "data": true,
+            "finite_loss": true,
+            "loss_band": true,
+            "loss_mean": true,
+            "order": true,
+            "step1_loss": true
+          }
+        },
+        {
+          "key": "4096x1",
+          "label": "seq 4k, batch 1",
+          "seq_len": 4096,
+          "batch_size": 1,
+          "base_tok_s": 17121.0,
+          "head_tok_s": 16935.0,
+          "speedup": 0.9891,
+          "pct_gain": -1.09,
+          "within_noise": false,
+          "base_peak_alloc_gib": 41.15,
+          "head_peak_alloc_gib": 41.15,
+          "vram_alloc_saved_gib": 0.0,
+          "base_peak_resv_gib": 41.199,
+          "head_peak_resv_gib": 41.199,
+          "vram_resv_saved_gib": 0.0,
+          "base_ttfs_s": 20.41,
+          "head_ttfs_s": 21.13,
+          "base_ttw_s": 21.41,
+          "head_ttw_s": 22.15,
+          "checks_all_pass": true,
+          "checks": {
+            "batch_digests": true,
+            "data": true,
+            "finite_loss": true,
+            "loss_band": true,
+            "loss_mean": true,
+            "order": true,
+            "step1_loss": true
+          }
+        },
+        {
+          "key": "4096x6",
+          "label": "seq 4k, batch 6",
+          "seq_len": 4096,
+          "batch_size": 6,
+          "base_tok_s": 19901.1,
+          "head_tok_s": 19794.5,
+          "speedup": 1.0,
+          "pct_gain": 0.0,
+          "within_noise": true,
+          "base_peak_alloc_gib": 134.17,
+          "head_peak_alloc_gib": 134.17,
+          "vram_alloc_saved_gib": 0.0,
+          "base_peak_resv_gib": 134.258,
+          "head_peak_resv_gib": 134.258,
+          "vram_resv_saved_gib": 0.0,
+          "base_ttfs_s": 21.44,
+          "head_ttfs_s": 22.01,
+          "base_ttw_s": 26.38,
+          "head_ttw_s": 26.97,
+          "checks_all_pass": true,
+          "checks": {
+            "batch_digests": true,
+            "data": true,
+            "finite_loss": true,
+            "loss_band": true,
+            "loss_mean": true,
+            "order": true,
+            "step1_loss": true
+          }
+        },
+        {
+          "key": "8192x1",
+          "label": "seq 8k, batch 1",
+          "seq_len": 8192,
+          "batch_size": 1,
+          "base_tok_s": 16517.4,
+          "head_tok_s": 16495.3,
+          "speedup": 1.0,
+          "pct_gain": 0.0,
+          "within_noise": true,
+          "base_peak_alloc_gib": 59.75,
+          "head_peak_alloc_gib": 59.75,
+          "vram_alloc_saved_gib": 0.0,
+          "base_peak_resv_gib": 59.869,
+          "head_peak_resv_gib": 59.869,
+          "vram_resv_saved_gib": 0.0,
+          "base_ttfs_s": 21.29,
+          "head_ttfs_s": 21.44,
+          "base_ttw_s": 23.27,
+          "head_ttw_s": 23.43,
+          "checks_all_pass": true,
+          "checks": {
+            "batch_digests": true,
+            "data": true,
+            "finite_loss": true,
+            "loss_band": true,
+            "loss_mean": true,
+            "order": true,
+            "step1_loss": true
+          }
+        },
+        {
+          "key": "8192x3",
+          "label": "seq 8k, batch 3",
+          "seq_len": 8192,
+          "batch_size": 3,
+          "base_tok_s": 17517.7,
+          "head_tok_s": 17499.8,
+          "speedup": 1.0,
+          "pct_gain": 0.0,
+          "within_noise": true,
+          "base_peak_alloc_gib": 134.17,
+          "head_peak_alloc_gib": 134.17,
+          "vram_alloc_saved_gib": 0.0,
+          "base_peak_resv_gib": 134.256,
+          "head_peak_resv_gib": 134.256,
+          "vram_resv_saved_gib": 0.0,
+          "base_ttfs_s": 22.81,
+          "head_ttfs_s": 22.68,
+          "base_ttw_s": 28.43,
+          "head_ttw_s": 28.31,
+          "checks_all_pass": true,
+          "checks": {
+            "batch_digests": true,
+            "data": true,
+            "finite_loss": true,
+            "loss_band": true,
+            "loss_mean": true,
+            "order": true,
+            "step1_loss": true
+          }
+        }
+      ],
+      "point_16384x1_r2": {
+        "key": "16384x1",
+        "label": "seq 16k, batch 1",
+        "seq_len": 16384,
+        "batch_size": 1,
+        "base_tok_s": 14035.2,
+        "head_tok_s": 14022.7,
+        "speedup": 1.0,
+        "pct_gain": 0.0,
+        "within_noise": true,
+        "base_peak_alloc_gib": 96.96,
+        "head_peak_alloc_gib": 96.96,
+        "vram_alloc_saved_gib": 0.0,
+        "base_peak_resv_gib": 97.037,
+        "head_peak_resv_gib": 97.037,
+        "vram_resv_saved_gib": 0.0,
+        "base_ttfs_s": 21.94,
+        "head_ttfs_s": 21.42,
+        "base_ttw_s": 26.62,
+        "head_ttw_s": 26.1,
+        "checks_all_pass": true,
+        "checks": {
+          "batch_digests": true,
+          "data": true,
+          "finite_loss": true,
+          "loss_band": true,
+          "loss_mean": true,
+          "order": true,
+          "step1_loss": true
+        }
+      }
+    },
+    "qwen35_35b_a3b_sft_ep8": {
+      "row": "qwen3.5-35b-a3b-sft-ep8",
+      "model": "Qwen/Qwen3.5-35B-A3B",
+      "hardware": "8x NVIDIA H200 (HF Jobs, 1-repeat preview)",
+      "repeats": 1,
+      "raw_geomean_speedup": 1.0663,
+      "raw_geomean_pct_gain": 6.63,
+      "verdict": {
+        "gain": null,
+        "points_measured": 2,
+        "points_outside_noise": null,
+        "points_fit_on_head_only": [],
+        "failed": [
+          "PREVIEW at 1 repeat per side, never a judged result. One launch a side has no spread: each point's speedup is the ratio of its two launches, with no noise margin and no verdict; loss_mean, where the row lists it, is not computed; a loss or signal check's band is its floor alone, so a FAIL there may be noise to confirm at 2 repeats"
+        ],
+        "pass": false,
+        "preview_raw_gain": 1.0663300990034448,
+        "preview": true
+      },
+      "points": [
+        {
+          "key": "4096x1",
+          "label": "seq 4k, batch 1",
+          "seq_len": 4096,
+          "batch_size": 1,
+          "base_tok_s": 4618.4,
+          "head_tok_s": 5038.3,
+          "speedup": 1.0909,
+          "pct_gain": 9.09,
+          "within_noise": null,
+          "base_peak_alloc_gib": 71.62,
+          "head_peak_alloc_gib": 79.12,
+          "vram_alloc_saved_gib": -7.5,
+          "base_peak_resv_gib": 83.111,
+          "head_peak_resv_gib": 91.869,
+          "vram_resv_saved_gib": -8.76,
+          "base_ttfs_s": 43.61,
+          "head_ttfs_s": 43.7,
+          "base_ttw_s": 47.24,
+          "head_ttw_s": 46.99,
+          "checks_all_pass": true,
+          "checks": {
+            "finite_loss": true,
+            "batch_digests": true,
+            "order": true,
+            "data": true,
+            "step1_loss": true,
+            "loss_band": true
+          }
+        },
+        {
+          "key": "16384x1",
+          "label": "seq 16k, batch 1",
+          "seq_len": 16384,
+          "batch_size": 1,
+          "base_tok_s": 6754.8,
+          "head_tok_s": 7040.5,
+          "speedup": 1.0423,
+          "pct_gain": 4.23,
+          "within_noise": null,
+          "base_peak_alloc_gib": 97.11,
+          "head_peak_alloc_gib": 104.63,
+          "vram_alloc_saved_gib": -7.52,
+          "base_peak_resv_gib": 120.381,
+          "head_peak_resv_gib": 111.322,
+          "vram_resv_saved_gib": 9.06,
+          "base_ttfs_s": 44.2,
+          "head_ttfs_s": 77.36,
+          "base_ttw_s": 54.05,
+          "head_ttw_s": 86.89,
+          "checks_all_pass": true,
+          "checks": {
+            "finite_loss": true,
+            "batch_digests": true,
+            "order": true,
+            "data": true,
+            "step1_loss": true,
+            "loss_band": true
+          }
+        }
+      ]
+    }
+  },
+  "diff_loc": {
+    "total_files": 81,
+    "total_insertions": 17374,
+    "total_deletions": 316,
+    "halo_core_files": 33,
+    "halo_core_insertions": 5357,
+    "halo_core_deletions": 245,
+    "test_files": 22,
+    "test_insertions": 4075,
+    "test_deletions": 10,
+    "by_area": {
+      "docs_and_manifest": {
+        "files": 6,
+        "insertions": 176,
+        "deletions": 61,
+        "files_detail": [
+          {
+            "path": "competition/submission.yaml",
+            "insertions": 134,
+            "deletions": 32
+          },
+          {
+            "path": "competition/SUBMISSION.md",
+            "insertions": 21,
+            "deletions": 15
+          },
+          {
+            "path": "agent-docs/optimization/liger-kernels.md",
+            "insertions": 13,
+            "deletions": 6
+          },
+          {
+            "path": "agent-docs/models/mistral4.md",
+            "insertions": 4,
+            "deletions": 4
+          },
+          {
+            "path": "agent-docs/optimization/bf16-optimizer.md",
+            "insertions": 3,
+            "deletions": 3
+          },
+          {
+            "path": "agent-docs/models/ministral3.md",
+            "insertions": 1,
+            "deletions": 1
+          }
+        ]
+      },
+      "artifacts": {
+        "files": 7,
+        "insertions": 5477,
+        "deletions": 0,
+        "files_detail": [
+          {
+            "path": "competition/artifacts/ministral-3-8b-sft-full-1gpu/result.json",
+            "insertions": 2226,
+            "deletions": 0
+          },
+          {
+            "path": "competition/artifacts/qwen3-4b-sft-1gpu/summary.json",
+            "insertions": 1489,
+            "deletions": 0
+          },
+          {
+            "path": "competition/artifacts/qwen3.5-35b-a3b-sft-ep8-preview/result.json",
+            "insertions": 589,
+            "deletions": 0
+          },
+          {
+            "path": "competition/artifacts/mistral-small-4-data-processing-cpu16/result.json",
+            "insertions": 519,
+            "deletions": 0
+          },
+          {
+            "path": "competition/artifacts/mistral-small-4-tokenization-cpu16/result.json",
+            "insertions": 518,
+            "deletions": 0
+          },
+          {
+            "path": "competition/artifacts/ministral-3-8b-sft-fsdp8-load/ablation.json",
+            "insertions": 97,
+            "deletions": 0
+          },
+          {
+            "path": "competition/artifacts/ministral-3-8b-sft-full-1gpu/loss_parity_200steps.json",
+            "insertions": 39,
+            "deletions": 0
+          }
+        ]
+      },
+      "data_processing_tokenization": {
+        "files": 6,
+        "insertions": 801,
+        "deletions": 45,
+        "files_detail": [
+          {
+            "path": "halo/data/preprocessed/text_batch.py",
+            "insertions": 430,
+            "deletions": 0
+          },
+          {
+            "path": "halo/data/pipeline/sequence_packing.py",
+            "insertions": 223,
+            "deletions": 0
+          },
+          {
+            "path": "halo/data/pipeline/coordinated_map.py",
+            "insertions": 42,
+            "deletions": 21
+          },
+          {
+            "path": "halo/data/preprocessed/prepare_dataset_tool.py",
+            "insertions": 47,
+            "deletions": 4
+          },
+          {
+            "path": "halo/data/preprocessed/tokenization.py",
+            "insertions": 23,
+            "deletions": 19
+          },
+          {
+            "path": "halo/data/collators/padded.py",
+            "insertions": 36,
+            "deletions": 1
+          }
+        ]
+      },
+      "sft_kernels_liger_ep": {
+        "files": 17,
+        "insertions": 3441,
+        "deletions": 102,
+        "files_detail": [
+          {
+            "path": "halo/kernels/mistral4_mla.py",
+            "insertions": 764,
+            "deletions": 0
+          },
+          {
+            "path": "halo/model_loading/liger/fused_modules.py",
+            "insertions": 593,
+            "deletions": 9
+          },
+          {
+            "path": "halo/model_loading/liger/cross_entropy.py",
+            "insertions": 564,
+            "deletions": 25
+          },
+          {
+            "path": "halo/kernels/ministral3_rope.py",
+            "insertions": 420,
+            "deletions": 0
+          },
+          {
+            "path": "halo/kernels/moe_router.py",
+            "insertions": 350,
+            "deletions": 0
+          },
+          {
+            "path": "halo/kernels/grouped_mm.py",
+            "insertions": 199,
+            "deletions": 1
+          },
+          {
+            "path": "halo/optimizers/adamw_bf16.py",
+            "insertions": 133,
+            "deletions": 22
+          },
+          {
+            "path": "halo/kernels/histogram.py",
+            "insertions": 97,
+            "deletions": 2
+          },
+          {
+            "path": "halo/model_loading/liger/family_specs.py",
+            "insertions": 74,
+            "deletions": 6
+          },
+          {
+            "path": "halo/distributed/expert_parallel/moe_layer/grad_sync.py",
+            "insertions": 72,
+            "deletions": 3
+          },
+          {
+            "path": "halo/distributed/expert_parallel/moe_layer/shared_experts_layer.py",
+            "insertions": 50,
+            "deletions": 5
+          },
+          {
+            "path": "halo/distributed/expert_parallel/moe_layer/compute.py",
+            "insertions": 41,
+            "deletions": 5
+          },
+          {
+            "path": "halo/trainers/sft.py",
+            "insertions": 33,
+            "deletions": 3
+          },
+          {
+            "path": "halo/trainers/parallelism/grad_sync.py",
+            "insertions": 17,
+            "deletions": 6
+          },
+          {
+            "path": "halo/distributed/expert_parallel/moe_layer/routing.py",
+            "insertions": 13,
+            "deletions": 9
+          },
+          {
+            "path": "halo/model_loading/liger/dispatch.py",
+            "insertions": 12,
+            "deletions": 3
+          },
+          {
+            "path": "halo/distributed/expert_parallel/families/mistral4.py",
+            "insertions": 9,
+            "deletions": 3
+          }
+        ]
+      },
+      "weight_loading_nvlink_fp8": {
+        "files": 10,
+        "insertions": 1115,
+        "deletions": 98,
+        "files_detail": [
+          {
+            "path": "halo/model_loading/parallel/lazy_load.py",
+            "insertions": 302,
+            "deletions": 18
+          },
+          {
+            "path": "halo/model_loading/lazy_safetensors/device_staging.py",
+            "insertions": 197,
+            "deletions": 0
+          },
+          {
+            "path": "halo/model_loading/parallel/whole_model.py",
+            "insertions": 177,
+            "deletions": 3
+          },
+          {
+            "path": "halo/model_loading/parallel/expert_fuser.py",
+            "insertions": 80,
+            "deletions": 38
+          },
+          {
+            "path": "halo/model_loading/lazy_safetensors/materialization.py",
+            "insertions": 92,
+            "deletions": 25
+          },
+          {
+            "path": "halo/model_loading/lazy_safetensors/conversion.py",
+            "insertions": 94,
+            "deletions": 0
+          },
+          {
+            "path": "halo/model_loading/tokenizer_backend.py",
+            "insertions": 90,
+            "deletions": 0
+          },
+          {
+            "path": "halo/model_loading/parallel/lazy_plan.py",
+            "insertions": 72,
+            "deletions": 10
+          },
+          {
+            "path": "halo/model_loading/parallel/ep.py",
+            "insertions": 7,
+            "deletions": 4
+          },
+          {
+            "path": "halo/model_loading/lazy_safetensors/meta_shell.py",
+            "insertions": 4,
+            "deletions": 0
+          }
+        ]
+      },
+      "benchmarks": {
+        "files": 13,
+        "insertions": 2289,
+        "deletions": 0,
+        "files_detail": [
+          {
+            "path": "scripts/benchmarks/opt_mistral/runner.py",
+            "insertions": 995,
+            "deletions": 0
+          },
+          {
+            "path": "scripts/benchmarks/opt_mistral/test_runner.py",
+            "insertions": 364,
+            "deletions": 0
+          },
+          {
+            "path": "scripts/benchmarks/opt_mistral/load_bench.py",
+            "insertions": 258,
+            "deletions": 0
+          },
+          {
+            "path": "scripts/benchmarks/opt_mistral/rows.yaml",
+            "insertions": 240,
+            "deletions": 0
+          },
+          {
+            "path": "scripts/benchmarks/opt_mistral/phase2b_suite.yaml",
+            "insertions": 81,
+            "deletions": 0
+          },
+          {
+            "path": "scripts/benchmarks/opt_mistral/data_builder.py",
+            "insertions": 73,
+            "deletions": 0
+          },
+          {
+            "path": "scripts/benchmarks/opt_mistral/configs/mistral-small-4-119b-sft-lora-ep8.yaml",
+            "insertions": 57,
+            "deletions": 0
+          },
+          {
+            "path": "scripts/benchmarks/opt_mistral/configs/ministral-3-8b-sft-lora-1gpu.yaml",
+            "insertions": 44,
+            "deletions": 0
+          },
+          {
+            "path": "scripts/benchmarks/opt_mistral/configs/devstral-small-2-24b-sft-lora-fsdp8.yaml",
+            "insertions": 43,
+            "deletions": 0
+          },
+          {
+            "path": "scripts/benchmarks/opt_mistral/configs/ministral-3-8b-sft-full-1gpu.yaml",
+            "insertions": 42,
+            "deletions": 0
+          },
+          {
+            "path": "scripts/benchmarks/opt_mistral/configs/ministral-3-8b-sft-fsdp8.yaml",
+            "insertions": 41,
+            "deletions": 0
+          },
+          {
+            "path": "scripts/benchmarks/opt_mistral/configs/devstral-small-2-24b-sft-fsdp8.yaml",
+            "insertions": 40,
+            "deletions": 0
+          },
+          {
+            "path": "scripts/benchmarks/opt_mistral/configs/ministral-3-8b-prep.yaml",
+            "insertions": 11,
+            "deletions": 0
+          }
+        ]
+      },
+      "tests": {
+        "files": 22,
+        "insertions": 4075,
+        "deletions": 10,
+        "files_detail": [
+          {
+            "path": "tests/cpu/model_loading/test_dense_lazy_whole_load.py",
+            "insertions": 603,
+            "deletions": 0
+          },
+          {
+            "path": "tests/cpu/model_loading/test_native_static_fp8_load.py",
+            "insertions": 370,
+            "deletions": 0
+          },
+          {
+            "path": "tests/cpu/models/test_liger_wrapper_head.py",
+            "insertions": 329,
+            "deletions": 0
+          },
+          {
+            "path": "tests/cpu/kernels/test_mistral4_mla_fused.py",
+            "insertions": 293,
+            "deletions": 0
+          },
+          {
+            "path": "tests/cpu/kernels/test_grouped_mm_backward.py",
+            "insertions": 244,
+            "deletions": 3
+          },
+          {
+            "path": "tests/cpu/kernels/test_ministral3_rope.py",
+            "insertions": 240,
+            "deletions": 0
+          },
+          {
+            "path": "tests/cpu/model_loading/test_replicated_broadcast.py",
+            "insertions": 198,
+            "deletions": 0
+          },
+          {
+            "path": "tests/cpu/data/test_text_batch_tokenization.py",
+            "insertions": 197,
+            "deletions": 0
+          },
+          {
+            "path": "tests/cpu/kernels/test_moe_router.py",
+            "insertions": 183,
+            "deletions": 0
+          },
+          {
+            "path": "tests/cpu/parallelism/test_ep_coalesced_grad_hooks.py",
+            "insertions": 178,
+            "deletions": 0
+          },
+          {
+            "path": "tests/cpu/model_loading/test_sync_free_flce_and_mask.py",
+            "insertions": 170,
+            "deletions": 0
+          },
+          {
+            "path": "tests/cpu/kernels/test_adamw_bf16_fp32_fused.py",
+            "insertions": 161,
+            "deletions": 0
+          },
+          {
+            "path": "tests/cpu/model_loading/test_lazy_load_equivalence.py",
+            "insertions": 161,
+            "deletions": 0
+          },
+          {
+            "path": "tests/cpu/parallelism/test_ep_mistral4_grouped_lora.py",
+            "insertions": 131,
+            "deletions": 0
+          },
+          {
+            "path": "tests/common/goldens/registry_order.json",
+            "insertions": 125,
+            "deletions": 2
+          },
+          {
+            "path": "tests/cpu/model_loading/test_device_staging.py",
+            "insertions": 126,
+            "deletions": 0
+          },
+          {
+            "path": "tests/cpu/data/test_sequence_packing.py",
+            "insertions": 123,
+            "deletions": 0
+          },
+          {
+            "path": "tests/cpu/models/test_mistral4_ep_routing.py",
+            "insertions": 108,
+            "deletions": 0
+          },
+          {
+            "path": "tests/cpu/parallelism/test_ep_foreach_expert_divide.py",
+            "insertions": 108,
+            "deletions": 0
+          },
+          {
+            "path": "tests/cpu/model_loading/test_liger_family_coverage.py",
+            "insertions": 22,
+            "deletions": 2
+          },
+          {
+            "path": "tests/cpu/model_loading/test_liger_effective_config.py",
+            "insertions": 2,
+            "deletions": 2
+          },
+          {
+            "path": "tests/cpu/model_loading/test_native_rms_norm.py",
+            "insertions": 3,
+            "deletions": 1
+          }
+        ]
+      }
+    }
+  }
+}

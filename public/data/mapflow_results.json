@@ -1,0 +1,1200 @@
+{
+  "schema": "halo.writeup.mapflow/1",
+  "benchmark": {
+    "name": "Mapflow Interactive Fewshot-2 Agentic Geospatial Benchmark",
+    "environment": "Mapflow Interactive staging (SAM 3 MCP toolbox, zero-shot agentic loop)",
+    "tasks_total": 17,
+    "things_count": 13,
+    "stuff_count": 4,
+    "seeds": 3,
+    "note": "Zero aerial/satellite training data was added during post-training; measures out-of-domain agentic perception & tool-orchestration transfer."
+  },
+  "headline": {
+    "bolt_base_3seed": {
+      "per_seed": [
+        {
+          "all17_primary": 0.5329,
+          "things13_f1": 0.5407,
+          "stuff4_area_iou": 0.5076,
+          "all17_area_iou": 0.5015,
+          "n_tasks": 17,
+          "n_things": 13,
+          "n_stuff": 4,
+          "finished_count": 17,
+          "total_minutes": 88.9,
+          "total_calls": 324
+        },
+        {
+          "all17_primary": 0.5177,
+          "things13_f1": 0.5271,
+          "stuff4_area_iou": 0.487,
+          "all17_area_iou": 0.4994,
+          "n_tasks": 17,
+          "n_things": 13,
+          "n_stuff": 4,
+          "finished_count": 17,
+          "total_minutes": 57.6,
+          "total_calls": 361
+        },
+        {
+          "all17_primary": 0.5142,
+          "things13_f1": 0.5155,
+          "stuff4_area_iou": 0.5101,
+          "all17_area_iou": 0.4954,
+          "n_tasks": 17,
+          "n_things": 13,
+          "n_stuff": 4,
+          "finished_count": 17,
+          "total_minutes": 58.8,
+          "total_calls": 344
+        }
+      ],
+      "all17_primary": {
+        "mean": 0.5216,
+        "sd": 0.0099
+      },
+      "things13_f1": {
+        "mean": 0.5278,
+        "sd": 0.0126
+      },
+      "stuff4_area_iou": {
+        "mean": 0.5016,
+        "sd": 0.0127
+      },
+      "all17_area_iou": {
+        "mean": 0.4988,
+        "sd": 0.0031
+      }
+    },
+    "bolt_e066_r2_3seed_raw": {
+      "per_seed": [
+        {
+          "all17_primary": 0.4694,
+          "things13_f1": 0.4935,
+          "stuff4_area_iou": 0.391,
+          "all17_area_iou": 0.4533,
+          "n_tasks": 17,
+          "n_things": 13,
+          "n_stuff": 4,
+          "finished_count": 15,
+          "total_minutes": 101.2,
+          "total_calls": 369
+        },
+        {
+          "all17_primary": 0.5261,
+          "things13_f1": 0.5233,
+          "stuff4_area_iou": 0.535,
+          "all17_area_iou": 0.5208,
+          "n_tasks": 17,
+          "n_things": 13,
+          "n_stuff": 4,
+          "finished_count": 16,
+          "total_minutes": 57.6,
+          "total_calls": 386
+        },
+        {
+          "all17_primary": 0.5326,
+          "things13_f1": 0.5404,
+          "stuff4_area_iou": 0.5071,
+          "all17_area_iou": 0.5138,
+          "n_tasks": 17,
+          "n_things": 13,
+          "n_stuff": 4,
+          "finished_count": 17,
+          "total_minutes": 61.0,
+          "total_calls": 389
+        }
+      ],
+      "all17_primary": {
+        "mean": 0.5094,
+        "sd": 0.0348
+      },
+      "things13_f1": {
+        "mean": 0.5191,
+        "sd": 0.0237
+      },
+      "stuff4_area_iou": {
+        "mean": 0.4777,
+        "sd": 0.0764
+      },
+      "all17_area_iou": {
+        "mean": 0.496,
+        "sd": 0.0371
+      }
+    },
+    "bolt_e066_r2_3seed_retry_sensitivity": {
+      "per_seed": [
+        {
+          "all17_primary": 0.5407,
+          "things13_f1": 0.5513,
+          "stuff4_area_iou": 0.5062,
+          "all17_area_iou": 0.5243,
+          "n_tasks": 17,
+          "n_things": 13,
+          "n_stuff": 4,
+          "finished_count": 17,
+          "total_minutes": 102.8,
+          "total_calls": 358
+        },
+        {
+          "all17_primary": 0.5261,
+          "things13_f1": 0.5233,
+          "stuff4_area_iou": 0.535,
+          "all17_area_iou": 0.5208,
+          "n_tasks": 17,
+          "n_things": 13,
+          "n_stuff": 4,
+          "finished_count": 16,
+          "total_minutes": 57.6,
+          "total_calls": 386
+        },
+        {
+          "all17_primary": 0.5326,
+          "things13_f1": 0.5404,
+          "stuff4_area_iou": 0.5071,
+          "all17_area_iou": 0.5138,
+          "n_tasks": 17,
+          "n_things": 13,
+          "n_stuff": 4,
+          "finished_count": 17,
+          "total_minutes": 61.0,
+          "total_calls": 389
+        }
+      ],
+      "all17_primary": {
+        "mean": 0.5331,
+        "sd": 0.0073
+      },
+      "things13_f1": {
+        "mean": 0.5383,
+        "sd": 0.0141
+      },
+      "stuff4_area_iou": {
+        "mean": 0.5161,
+        "sd": 0.0164
+      },
+      "all17_area_iou": {
+        "mean": 0.5196,
+        "sd": 0.0053
+      }
+    },
+    "retry_note": "In raw s1, two tasks (fs-trains, fs-railways) hit transient staging empty/timeout quirks (0.000). Re-running only those two tasks in staging-bolt-e066-r2-quirks-retry recovered fs-trains=0.7515 and fs-railways=0.4609. Both raw (strict) and retry-sensitivity 3-seed means are reported transparently."
+  },
+  "per_task": [
+    {
+      "task_id": "fs-airplanes",
+      "class_name": "Airplanes",
+      "type": "thing",
+      "primary_metric": "f1",
+      "gt_count": 62,
+      "bolt_base": {
+        "primary_mean": 0.9422,
+        "primary_sd": 0.0431,
+        "primary_seeds": [
+          0.9919,
+          0.9173,
+          0.9173
+        ],
+        "f1_mean": 0.9422,
+        "area_iou_mean": 0.7788,
+        "precision_mean": 0.9061,
+        "recall_mean": 0.9839
+      },
+      "bolt_e066_r2_raw": {
+        "primary_mean": 0.9041,
+        "primary_sd": 0.0229,
+        "primary_seeds": [
+          0.9173,
+          0.9173,
+          0.8777
+        ],
+        "f1_mean": 0.9041,
+        "area_iou_mean": 0.7738,
+        "precision_mean": 0.8369,
+        "recall_mean": 0.9839
+      },
+      "bolt_e066_r2_retry_sensitivity": {
+        "primary_mean": 0.9041,
+        "primary_sd": 0.0229,
+        "primary_seeds": [
+          0.9173,
+          0.9173,
+          0.8777
+        ],
+        "f1_mean": 0.9041,
+        "area_iou_mean": 0.7738,
+        "retried_s1": false
+      },
+      "delta_raw_pp": -3.81,
+      "delta_retry_pp": -3.81
+    },
+    {
+      "task_id": "fs-containers",
+      "class_name": "Shipping Containers",
+      "type": "thing",
+      "primary_metric": "f1",
+      "gt_count": 932,
+      "bolt_base": {
+        "primary_mean": 0.686,
+        "primary_sd": 0.0786,
+        "primary_seeds": [
+          0.6927,
+          0.7611,
+          0.6043
+        ],
+        "f1_mean": 0.686,
+        "area_iou_mean": 0.6146,
+        "precision_mean": 0.8796,
+        "recall_mean": 0.5662
+      },
+      "bolt_e066_r2_raw": {
+        "primary_mean": 0.7468,
+        "primary_sd": 0.1373,
+        "primary_seeds": [
+          0.5913,
+          0.7979,
+          0.8513
+        ],
+        "f1_mean": 0.7468,
+        "area_iou_mean": 0.6649,
+        "precision_mean": 0.8883,
+        "recall_mean": 0.6653
+      },
+      "bolt_e066_r2_retry_sensitivity": {
+        "primary_mean": 0.7468,
+        "primary_sd": 0.1373,
+        "primary_seeds": [
+          0.5913,
+          0.7979,
+          0.8513
+        ],
+        "f1_mean": 0.7468,
+        "area_iou_mean": 0.6649,
+        "retried_s1": false
+      },
+      "delta_raw_pp": 6.08,
+      "delta_retry_pp": 6.08
+    },
+    {
+      "task_id": "fs-crowns",
+      "class_name": "Tree Crowns",
+      "type": "thing",
+      "primary_metric": "f1",
+      "gt_count": 325,
+      "bolt_base": {
+        "primary_mean": 0.6668,
+        "primary_sd": 0.0691,
+        "primary_seeds": [
+          0.7114,
+          0.7017,
+          0.5872
+        ],
+        "f1_mean": 0.6668,
+        "area_iou_mean": 0.678,
+        "precision_mean": 0.9172,
+        "recall_mean": 0.5292
+      },
+      "bolt_e066_r2_raw": {
+        "primary_mean": 0.6532,
+        "primary_sd": 0.1082,
+        "primary_seeds": [
+          0.7004,
+          0.7298,
+          0.5295
+        ],
+        "f1_mean": 0.6532,
+        "area_iou_mean": 0.7055,
+        "precision_mean": 0.8868,
+        "recall_mean": 0.5292
+      },
+      "bolt_e066_r2_retry_sensitivity": {
+        "primary_mean": 0.6532,
+        "primary_sd": 0.1082,
+        "primary_seeds": [
+          0.7004,
+          0.7298,
+          0.5295
+        ],
+        "f1_mean": 0.6532,
+        "area_iou_mean": 0.7055,
+        "retried_s1": false
+      },
+      "delta_raw_pp": -1.36,
+      "delta_retry_pp": -1.36
+    },
+    {
+      "task_id": "fs-garages",
+      "class_name": "Garages",
+      "type": "thing",
+      "primary_metric": "f1",
+      "gt_count": 159,
+      "bolt_base": {
+        "primary_mean": 0.0,
+        "primary_sd": 0.0,
+        "primary_seeds": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "f1_mean": 0.0,
+        "area_iou_mean": 0.0,
+        "precision_mean": 0.0,
+        "recall_mean": 0.0
+      },
+      "bolt_e066_r2_raw": {
+        "primary_mean": 0.0545,
+        "primary_sd": 0.0944,
+        "primary_seeds": [
+          0.1635,
+          0.0,
+          0.0
+        ],
+        "f1_mean": 0.0545,
+        "area_iou_mean": 0.0274,
+        "precision_mean": 0.0377,
+        "recall_mean": 0.0985
+      },
+      "bolt_e066_r2_retry_sensitivity": {
+        "primary_mean": 0.0545,
+        "primary_sd": 0.0944,
+        "primary_seeds": [
+          0.1635,
+          0.0,
+          0.0
+        ],
+        "f1_mean": 0.0545,
+        "area_iou_mean": 0.0274,
+        "retried_s1": false
+      },
+      "delta_raw_pp": 5.45,
+      "delta_retry_pp": 5.45
+    },
+    {
+      "task_id": "fs-playgrounds",
+      "class_name": "Playgrounds",
+      "type": "thing",
+      "primary_metric": "f1",
+      "gt_count": 15,
+      "bolt_base": {
+        "primary_mean": 0.0091,
+        "primary_sd": 0.0158,
+        "primary_seeds": [
+          0.0,
+          0.0273,
+          0.0
+        ],
+        "f1_mean": 0.0091,
+        "area_iou_mean": 0.0049,
+        "precision_mean": 0.0048,
+        "recall_mean": 0.0889
+      },
+      "bolt_e066_r2_raw": {
+        "primary_mean": 0.0,
+        "primary_sd": 0.0,
+        "primary_seeds": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "f1_mean": 0.0,
+        "area_iou_mean": 0.0,
+        "precision_mean": 0.0,
+        "recall_mean": 0.0
+      },
+      "bolt_e066_r2_retry_sensitivity": {
+        "primary_mean": 0.0,
+        "primary_sd": 0.0,
+        "primary_seeds": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "f1_mean": 0.0,
+        "area_iou_mean": 0.0,
+        "retried_s1": false
+      },
+      "delta_raw_pp": -0.91,
+      "delta_retry_pp": -0.91
+    },
+    {
+      "task_id": "fs-railways",
+      "class_name": "Railways",
+      "type": "stuff",
+      "primary_metric": "area_iou",
+      "gt_count": 139,
+      "bolt_base": {
+        "primary_mean": 0.5024,
+        "primary_sd": 0.0208,
+        "primary_seeds": [
+          0.5232,
+          0.5025,
+          0.4816
+        ],
+        "f1_mean": 0.0247,
+        "area_iou_mean": 0.5024,
+        "precision_mean": 0.0206,
+        "recall_mean": 0.0312
+      },
+      "bolt_e066_r2_raw": {
+        "primary_mean": 0.3142,
+        "primary_sd": 0.2723,
+        "primary_seeds": [
+          0.0,
+          0.4609,
+          0.4816
+        ],
+        "f1_mean": 0.0151,
+        "area_iou_mean": 0.3142,
+        "precision_mean": 0.0125,
+        "recall_mean": 0.0192
+      },
+      "bolt_e066_r2_retry_sensitivity": {
+        "primary_mean": 0.4678,
+        "primary_sd": 0.012,
+        "primary_seeds": [
+          0.4609,
+          0.4609,
+          0.4816
+        ],
+        "f1_mean": 0.0192,
+        "area_iou_mean": 0.4678,
+        "retried_s1": true
+      },
+      "delta_raw_pp": -18.82,
+      "delta_retry_pp": -3.46
+    },
+    {
+      "task_id": "fs-roads_city",
+      "class_name": "Urban Roads",
+      "type": "stuff",
+      "primary_metric": "area_iou",
+      "gt_count": 338,
+      "bolt_base": {
+        "primary_mean": 0.4324,
+        "primary_sd": 0.0595,
+        "primary_seeds": [
+          0.3876,
+          0.4098,
+          0.4999
+        ],
+        "f1_mean": 0.0174,
+        "area_iou_mean": 0.4324,
+        "precision_mean": 0.0482,
+        "recall_mean": 0.0109
+      },
+      "bolt_e066_r2_raw": {
+        "primary_mean": 0.4837,
+        "primary_sd": 0.0197,
+        "primary_seeds": [
+          0.4618,
+          0.4894,
+          0.4999
+        ],
+        "f1_mean": 0.0225,
+        "area_iou_mean": 0.4837,
+        "precision_mean": 0.066,
+        "recall_mean": 0.0138
+      },
+      "bolt_e066_r2_retry_sensitivity": {
+        "primary_mean": 0.4837,
+        "primary_sd": 0.0197,
+        "primary_seeds": [
+          0.4618,
+          0.4894,
+          0.4999
+        ],
+        "f1_mean": 0.0225,
+        "area_iou_mean": 0.4837,
+        "retried_s1": false
+      },
+      "delta_raw_pp": 5.13,
+      "delta_retry_pp": 5.13
+    },
+    {
+      "task_id": "fs-roads_countryside",
+      "class_name": "Rural Roads",
+      "type": "stuff",
+      "primary_metric": "area_iou",
+      "gt_count": 278,
+      "bolt_base": {
+        "primary_mean": 0.2613,
+        "primary_sd": 0.0715,
+        "primary_seeds": [
+          0.2225,
+          0.3439,
+          0.2176
+        ],
+        "f1_mean": 0.0441,
+        "area_iou_mean": 0.2613,
+        "precision_mean": 0.1868,
+        "recall_mean": 0.0252
+      },
+      "bolt_e066_r2_raw": {
+        "primary_mean": 0.2583,
+        "primary_sd": 0.0986,
+        "primary_seeds": [
+          0.2658,
+          0.353,
+          0.1562
+        ],
+        "f1_mean": 0.0352,
+        "area_iou_mean": 0.2583,
+        "precision_mean": 0.1971,
+        "recall_mean": 0.0204
+      },
+      "bolt_e066_r2_retry_sensitivity": {
+        "primary_mean": 0.2583,
+        "primary_sd": 0.0986,
+        "primary_seeds": [
+          0.2658,
+          0.353,
+          0.1562
+        ],
+        "f1_mean": 0.0352,
+        "area_iou_mean": 0.2583,
+        "retried_s1": false
+      },
+      "delta_raw_pp": -0.3,
+      "delta_retry_pp": -0.3
+    },
+    {
+      "task_id": "fs-roofs_city",
+      "class_name": "City Roofs",
+      "type": "thing",
+      "primary_metric": "f1",
+      "gt_count": 761,
+      "bolt_base": {
+        "primary_mean": 0.5255,
+        "primary_sd": 0.0878,
+        "primary_seeds": [
+          0.4455,
+          0.6194,
+          0.5116
+        ],
+        "f1_mean": 0.5255,
+        "area_iou_mean": 0.6149,
+        "precision_mean": 0.8735,
+        "recall_mean": 0.382
+      },
+      "bolt_e066_r2_raw": {
+        "primary_mean": 0.5218,
+        "primary_sd": 0.1486,
+        "primary_seeds": [
+          0.5532,
+          0.36,
+          0.6522
+        ],
+        "f1_mean": 0.5218,
+        "area_iou_mean": 0.6176,
+        "precision_mean": 0.7687,
+        "recall_mean": 0.4402
+      },
+      "bolt_e066_r2_retry_sensitivity": {
+        "primary_mean": 0.5218,
+        "primary_sd": 0.1486,
+        "primary_seeds": [
+          0.5532,
+          0.36,
+          0.6522
+        ],
+        "f1_mean": 0.5218,
+        "area_iou_mean": 0.6176,
+        "retried_s1": false
+      },
+      "delta_raw_pp": -0.37,
+      "delta_retry_pp": -0.37
+    },
+    {
+      "task_id": "fs-roofs_residential",
+      "class_name": "Residential Roofs",
+      "type": "thing",
+      "primary_metric": "f1",
+      "gt_count": 991,
+      "bolt_base": {
+        "primary_mean": 0.6429,
+        "primary_sd": 0.0123,
+        "primary_seeds": [
+          0.6571,
+          0.6359,
+          0.6356
+        ],
+        "f1_mean": 0.6429,
+        "area_iou_mean": 0.8092,
+        "precision_mean": 0.6781,
+        "recall_mean": 0.6125
+      },
+      "bolt_e066_r2_raw": {
+        "primary_mean": 0.599,
+        "primary_sd": 0.1022,
+        "primary_seeds": [
+          0.6577,
+          0.481,
+          0.6583
+        ],
+        "f1_mean": 0.599,
+        "area_iou_mean": 0.7889,
+        "precision_mean": 0.8188,
+        "recall_mean": 0.4854
+      },
+      "bolt_e066_r2_retry_sensitivity": {
+        "primary_mean": 0.599,
+        "primary_sd": 0.1022,
+        "primary_seeds": [
+          0.6577,
+          0.481,
+          0.6583
+        ],
+        "f1_mean": 0.599,
+        "area_iou_mean": 0.7889,
+        "retried_s1": false
+      },
+      "delta_raw_pp": -4.39,
+      "delta_retry_pp": -4.39
+    },
+    {
+      "task_id": "fs-slums",
+      "class_name": "Informal Settlements",
+      "type": "thing",
+      "primary_metric": "f1",
+      "gt_count": 978,
+      "bolt_base": {
+        "primary_mean": 0.7572,
+        "primary_sd": 0.0181,
+        "primary_seeds": [
+          0.7476,
+          0.746,
+          0.7781
+        ],
+        "f1_mean": 0.7572,
+        "area_iou_mean": 0.7692,
+        "precision_mean": 0.8161,
+        "recall_mean": 0.7174
+      },
+      "bolt_e066_r2_raw": {
+        "primary_mean": 0.6886,
+        "primary_sd": 0.0212,
+        "primary_seeds": [
+          0.7128,
+          0.6799,
+          0.6731
+        ],
+        "f1_mean": 0.6886,
+        "area_iou_mean": 0.7688,
+        "precision_mean": 0.669,
+        "recall_mean": 0.7376
+      },
+      "bolt_e066_r2_retry_sensitivity": {
+        "primary_mean": 0.6886,
+        "primary_sd": 0.0212,
+        "primary_seeds": [
+          0.7128,
+          0.6799,
+          0.6731
+        ],
+        "f1_mean": 0.6886,
+        "area_iou_mean": 0.7688,
+        "retried_s1": false
+      },
+      "delta_raw_pp": -6.86,
+      "delta_retry_pp": -6.86
+    },
+    {
+      "task_id": "fs-solars",
+      "class_name": "Solar Panels",
+      "type": "thing",
+      "primary_metric": "f1",
+      "gt_count": 341,
+      "bolt_base": {
+        "primary_mean": 0.328,
+        "primary_sd": 0.125,
+        "primary_seeds": [
+          0.3614,
+          0.1897,
+          0.433
+        ],
+        "f1_mean": 0.328,
+        "area_iou_mean": 0.3974,
+        "precision_mean": 0.3065,
+        "recall_mean": 0.4761
+      },
+      "bolt_e066_r2_raw": {
+        "primary_mean": 0.5431,
+        "primary_sd": 0.0093,
+        "primary_seeds": [
+          0.5377,
+          0.5538,
+          0.5377
+        ],
+        "f1_mean": 0.5431,
+        "area_iou_mean": 0.6038,
+        "precision_mean": 0.5927,
+        "recall_mean": 0.5093
+      },
+      "bolt_e066_r2_retry_sensitivity": {
+        "primary_mean": 0.5431,
+        "primary_sd": 0.0093,
+        "primary_seeds": [
+          0.5377,
+          0.5538,
+          0.5377
+        ],
+        "f1_mean": 0.5431,
+        "area_iou_mean": 0.6038,
+        "retried_s1": false
+      },
+      "delta_raw_pp": 21.51,
+      "delta_retry_pp": 21.51
+    },
+    {
+      "task_id": "fs-trains",
+      "class_name": "Trains",
+      "type": "thing",
+      "primary_metric": "f1",
+      "gt_count": 234,
+      "bolt_base": {
+        "primary_mean": 0.713,
+        "primary_sd": 0.141,
+        "primary_seeds": [
+          0.7916,
+          0.7972,
+          0.5503
+        ],
+        "f1_mean": 0.713,
+        "area_iou_mean": 0.6448,
+        "precision_mean": 0.7246,
+        "recall_mean": 0.7621
+      },
+      "bolt_e066_r2_raw": {
+        "primary_mean": 0.4163,
+        "primary_sd": 0.3981,
+        "primary_seeds": [
+          0.0,
+          0.7934,
+          0.4554
+        ],
+        "f1_mean": 0.4163,
+        "area_iou_mean": 0.3633,
+        "precision_mean": 0.6267,
+        "recall_mean": 0.339
+      },
+      "bolt_e066_r2_retry_sensitivity": {
+        "primary_mean": 0.6668,
+        "primary_sd": 0.1842,
+        "primary_seeds": [
+          0.7515,
+          0.7934,
+          0.4554
+        ],
+        "f1_mean": 0.6668,
+        "area_iou_mean": 0.6118,
+        "retried_s1": true
+      },
+      "delta_raw_pp": -29.67,
+      "delta_retry_pp": -4.62
+    },
+    {
+      "task_id": "fs-trampolines",
+      "class_name": "Trampolines",
+      "type": "thing",
+      "primary_metric": "f1",
+      "gt_count": 19,
+      "bolt_base": {
+        "primary_mean": 0.7309,
+        "primary_sd": 0.0805,
+        "primary_seeds": [
+          0.7347,
+          0.6486,
+          0.8095
+        ],
+        "f1_mean": 0.7309,
+        "area_iou_mean": 0.5006,
+        "precision_mean": 0.6686,
+        "recall_mean": 0.8246
+      },
+      "bolt_e066_r2_raw": {
+        "primary_mean": 0.6824,
+        "primary_sd": 0.1712,
+        "primary_seeds": [
+          0.8095,
+          0.4878,
+          0.75
+        ],
+        "f1_mean": 0.6824,
+        "area_iou_mean": 0.4449,
+        "precision_mean": 0.6048,
+        "recall_mean": 0.7895
+      },
+      "bolt_e066_r2_retry_sensitivity": {
+        "primary_mean": 0.6824,
+        "primary_sd": 0.1712,
+        "primary_seeds": [
+          0.8095,
+          0.4878,
+          0.75
+        ],
+        "f1_mean": 0.6824,
+        "area_iou_mean": 0.4449,
+        "retried_s1": false
+      },
+      "delta_raw_pp": -4.85,
+      "delta_retry_pp": -4.85
+    },
+    {
+      "task_id": "fs-vehicles",
+      "class_name": "Vehicles",
+      "type": "thing",
+      "primary_metric": "f1",
+      "gt_count": 580,
+      "bolt_base": {
+        "primary_mean": 0.8234,
+        "primary_sd": 0.0545,
+        "primary_seeds": [
+          0.853,
+          0.7605,
+          0.8567
+        ],
+        "f1_mean": 0.8234,
+        "area_iou_mean": 0.5678,
+        "precision_mean": 0.7334,
+        "recall_mean": 0.95
+      },
+      "bolt_e066_r2_raw": {
+        "primary_mean": 0.761,
+        "primary_sd": 0.0,
+        "primary_seeds": [
+          0.761,
+          0.761,
+          0.761
+        ],
+        "f1_mean": 0.761,
+        "area_iou_mean": 0.5343,
+        "precision_mean": 0.6209,
+        "recall_mean": 0.9828
+      },
+      "bolt_e066_r2_retry_sensitivity": {
+        "primary_mean": 0.761,
+        "primary_sd": 0.0,
+        "primary_seeds": [
+          0.761,
+          0.761,
+          0.761
+        ],
+        "f1_mean": 0.761,
+        "area_iou_mean": 0.5343,
+        "retried_s1": false
+      },
+      "delta_raw_pp": -6.24,
+      "delta_retry_pp": -6.24
+    },
+    {
+      "task_id": "fs-walls",
+      "class_name": "Walls / Fences",
+      "type": "thing",
+      "primary_metric": "f1",
+      "gt_count": 319,
+      "bolt_base": {
+        "primary_mean": 0.0358,
+        "primary_sd": 0.0158,
+        "primary_seeds": [
+          0.0417,
+          0.0479,
+          0.0179
+        ],
+        "f1_mean": 0.0358,
+        "area_iou_mean": 0.0929,
+        "precision_mean": 0.3207,
+        "recall_mean": 0.0219
+      },
+      "bolt_e066_r2_raw": {
+        "primary_mean": 0.1773,
+        "primary_sd": 0.1447,
+        "primary_seeds": [
+          0.0116,
+          0.2412,
+          0.2791
+        ],
+        "f1_mean": 0.1773,
+        "area_iou_mean": 0.2275,
+        "precision_mean": 0.23,
+        "recall_mean": 0.1557
+      },
+      "bolt_e066_r2_retry_sensitivity": {
+        "primary_mean": 0.1773,
+        "primary_sd": 0.1447,
+        "primary_seeds": [
+          0.0116,
+          0.2412,
+          0.2791
+        ],
+        "f1_mean": 0.1773,
+        "area_iou_mean": 0.2275,
+        "retried_s1": false
+      },
+      "delta_raw_pp": 14.15,
+      "delta_retry_pp": 14.15
+    },
+    {
+      "task_id": "fs-water",
+      "class_name": "Water Bodies",
+      "type": "stuff",
+      "primary_metric": "area_iou",
+      "gt_count": 10,
+      "bolt_base": {
+        "primary_mean": 0.8102,
+        "primary_sd": 0.1062,
+        "primary_seeds": [
+          0.8972,
+          0.6918,
+          0.8415
+        ],
+        "f1_mean": 0.315,
+        "area_iou_mean": 0.8102,
+        "precision_mean": 0.5192,
+        "recall_mean": 0.4
+      },
+      "bolt_e066_r2_raw": {
+        "primary_mean": 0.8545,
+        "primary_sd": 0.0312,
+        "primary_seeds": [
+          0.8365,
+          0.8365,
+          0.8905
+        ],
+        "f1_mean": 0.4688,
+        "area_iou_mean": 0.8545,
+        "precision_mean": 0.6833,
+        "recall_mean": 0.3667
+      },
+      "bolt_e066_r2_retry_sensitivity": {
+        "primary_mean": 0.8545,
+        "primary_sd": 0.0312,
+        "primary_seeds": [
+          0.8365,
+          0.8365,
+          0.8905
+        ],
+        "f1_mean": 0.4688,
+        "area_iou_mean": 0.8545,
+        "retried_s1": false
+      },
+      "delta_raw_pp": 4.43,
+      "delta_retry_pp": 4.43
+    }
+  ],
+  "visual_examples": [
+    {
+      "id": "crowns",
+      "task_id": "fs-crowns",
+      "class_name": "Tree Crowns",
+      "type": "thing",
+      "seed": "s2",
+      "crop_px": [
+        640,
+        768,
+        1408,
+        1536
+      ],
+      "base_image": "mapflow/crowns_base.jpg",
+      "ft_image": "mapflow/crowns_ft.jpg",
+      "base_score_seed": 0.7017,
+      "ft_score_seed": 0.7298,
+      "base_score_3seed": 0.6668,
+      "ft_score_3seed": 0.6532,
+      "base_agent_action": "sam3 tree x2 thr 0.5 (275 detections, P=0.899, R=0.575)",
+      "ft_agent_action": "sam3 tree x2 thr 0.4 (336 detections, P=0.849, R=0.640)",
+      "caption": "In dense urban tree canopy around the roundabout, Bolt E066-R2 lowers the threshold to 0.4, recovering missed interior canopy crowns and all 6 ornamental trees inside the roundabout (+6.5 pp recall, F1 0.702 -> 0.730)."
+    },
+    {
+      "id": "solars",
+      "task_id": "fs-solars",
+      "class_name": "Solar Panels",
+      "type": "thing",
+      "seed": "s1",
+      "crop_px": [
+        2816,
+        3584,
+        3840,
+        4608
+      ],
+      "base_image": "mapflow/solars_base.jpg",
+      "ft_image": "mapflow/solars_ft.jpg",
+      "base_score_seed": 0.3614,
+      "ft_score_seed": 0.5377,
+      "base_score_3seed": 0.328,
+      "ft_score_3seed": 0.5431,
+      "base_agent_action": "sam3 solar panels x0.5 thr 0.4 (218 detections, P=0.463, R=0.296)",
+      "ft_agent_action": "sam3 solar panel array x1 thr 0.3 (336 detections, P=0.542, R=0.534)",
+      "caption": "Biggest Mapflow transfer win (+21.5 pp 3-seed F1: 0.328 -> 0.543). Base zooms too far out (x0.5), merging an entire apartment roof into one blob while missing the upper building; Bolt E066-R2 selects x1 scale and isolates individual rooftop solar arrays cleanly."
+    },
+    {
+      "id": "containers",
+      "task_id": "fs-containers",
+      "class_name": "Shipping Containers",
+      "type": "thing",
+      "seed": "s3",
+      "crop_px": [
+        2816,
+        768,
+        3584,
+        1536
+      ],
+      "base_image": "mapflow/containers_base.jpg",
+      "ft_image": "mapflow/containers_ft.jpg",
+      "base_score_seed": 0.6043,
+      "ft_score_seed": 0.8513,
+      "base_score_3seed": 0.686,
+      "ft_score_3seed": 0.7468,
+      "base_agent_action": "edit on r1 split1 (511 detections, P=0.853, R=0.468)",
+      "ft_agent_action": "edit on r2 split1 (870 detections, P=0.882, R=0.823)",
+      "caption": "Dense port terminal (932 GT containers, +6.1 pp 3-seed F1: 0.686 -> 0.747; +24.7 pp on s3). Base merges entire container rows into coarse blobs; Bolt E066-R2 separates almost every individual shipping container row-by-row (recall 46.8% -> 82.3%)."
+    }
+  ],
+  "additional_s1_runs": {
+    "ministral3-3b-base": {
+      "run_label": "staging-ministral3-3b-base-fs2-s1",
+      "status": "in_progress",
+      "summary": {
+        "all17_primary": 0.4708,
+        "things13_f1": 0.5068,
+        "stuff4_area_iou": 0.3146,
+        "all17_area_iou": 0.4383,
+        "n_tasks": 16,
+        "n_things": 13,
+        "n_stuff": 3,
+        "finished_count": 15,
+        "total_minutes": 79.8,
+        "total_calls": 352
+      },
+      "per_task": [
+        {
+          "task_id": "fs-airplanes",
+          "class_name": "Airplanes",
+          "type": "thing",
+          "primary": 0.9683,
+          "f1": 0.9683,
+          "area_iou": 0.7963
+        },
+        {
+          "task_id": "fs-containers",
+          "class_name": "Shipping Containers",
+          "type": "thing",
+          "primary": 0.7954,
+          "f1": 0.7954,
+          "area_iou": 0.6676
+        },
+        {
+          "task_id": "fs-crowns",
+          "class_name": "Tree Crowns",
+          "type": "thing",
+          "primary": 0.0,
+          "f1": 0.0,
+          "area_iou": 0.0
+        },
+        {
+          "task_id": "fs-garages",
+          "class_name": "Garages",
+          "type": "thing",
+          "primary": 0.0,
+          "f1": 0.0,
+          "area_iou": 0.0
+        },
+        {
+          "task_id": "fs-playgrounds",
+          "class_name": "Playgrounds",
+          "type": "thing",
+          "primary": 0.0,
+          "f1": 0.0,
+          "area_iou": 0.0
+        },
+        {
+          "task_id": "fs-railways",
+          "class_name": "Railways",
+          "type": "stuff",
+          "primary": 0.3434,
+          "f1": 0.0,
+          "area_iou": 0.3434
+        },
+        {
+          "task_id": "fs-roads_city",
+          "class_name": "Urban Roads",
+          "type": "stuff",
+          "primary": 0.4808,
+          "f1": 0.0279,
+          "area_iou": 0.4808
+        },
+        {
+          "task_id": "fs-roads_countryside",
+          "class_name": "Rural Roads",
+          "type": "stuff",
+          "primary": 0.1197,
+          "f1": 0.0142,
+          "area_iou": 0.1197
+        },
+        {
+          "task_id": "fs-roofs_city",
+          "class_name": "City Roofs",
+          "type": "thing",
+          "primary": 0.6499,
+          "f1": 0.6499,
+          "area_iou": 0.6822
+        },
+        {
+          "task_id": "fs-roofs_residential",
+          "class_name": "Residential Roofs",
+          "type": "thing",
+          "primary": 0.6674,
+          "f1": 0.6674,
+          "area_iou": 0.8223
+        },
+        {
+          "task_id": "fs-slums",
+          "class_name": "Informal Settlements",
+          "type": "thing",
+          "primary": 0.7128,
+          "f1": 0.7128,
+          "area_iou": 0.7849
+        },
+        {
+          "task_id": "fs-solars",
+          "class_name": "Solar Panels",
+          "type": "thing",
+          "primary": 0.542,
+          "f1": 0.542,
+          "area_iou": 0.579
+        },
+        {
+          "task_id": "fs-trains",
+          "class_name": "Trains",
+          "type": "thing",
+          "primary": 0.7873,
+          "f1": 0.7873,
+          "area_iou": 0.7177
+        },
+        {
+          "task_id": "fs-trampolines",
+          "class_name": "Trampolines",
+          "type": "thing",
+          "primary": 0.6129,
+          "f1": 0.6129,
+          "area_iou": 0.4047
+        },
+        {
+          "task_id": "fs-vehicles",
+          "class_name": "Vehicles",
+          "type": "thing",
+          "primary": 0.8114,
+          "f1": 0.8114,
+          "area_iou": 0.5756
+        },
+        {
+          "task_id": "fs-walls",
+          "class_name": "Walls / Fences",
+          "type": "thing",
+          "primary": 0.0413,
+          "f1": 0.0413,
+          "area_iou": 0.0383
+        }
+      ]
+    }
+  }
+}
