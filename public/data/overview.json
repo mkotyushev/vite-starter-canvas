@@ -717,10 +717,33 @@
       "primary_pair": {
         "base_run_key": "qwen35_9b_base_nothink",
         "best_run_key": "qwen35_9b_e069_r1",
-        "best_status": "pending_hf_jobs",
+        "best_status": "complete",
         "seeds": 1,
         "mode": "NoThink",
-        "deltas": null
+        "deltas": {
+          "composites_pp": {
+            "tier1_perception": 0.25,
+            "tier2_fresh_spatial": -1.51,
+            "general_retention": 0.68,
+            "vision_overall": -0.63,
+            "all12_avg": -0.05
+          },
+          "tasks_pp": {
+            "refcoco_m": -1.2,
+            "countbench": -12.4,
+            "coco_det": 15.61,
+            "ocrbench": -0.4,
+            "cvbench": -0.33,
+            "behavior_ground": 3.33,
+            "behavior_vqa": -7.33,
+            "rf_odv2_local": -0.55,
+            "mmmu": 2.08,
+            "realworldqa": -2.0,
+            "mmlu_pro": -0.36,
+            "ifeval": 3.0
+          },
+          "sahi_pp": {}
+        }
       },
       "think_base_run_key": "qwen35_9b_base_think",
       "direct_smpo_mining_lift": {
@@ -2798,6 +2821,173 @@
           "instruction_strict": 0.4525,
           "thinking_truncated_rate": 0.735,
           "avg_completion_tokens": 2124.755
+        }
+      },
+      "sahi": {}
+    },
+    "qwen35_9b_e069_r1": {
+      "run_key": "qwen35_9b_e069_r1",
+      "run_id": "eval_v3_e069_qwen35_9b_r1_nothink",
+      "model_key": "qwen3.5-9b",
+      "model_id": "Qwen/Qwen3.5-9B",
+      "role": "best",
+      "label": "Qwen3.5-9B E069-R1 Direct SMPO (NoThink, s42)",
+      "mode": "nothink",
+      "color": "#06b6d4",
+      "eval_version": "v3",
+      "thinking_enabled": false,
+      "reasoning_effort": "none",
+      "seeds": [
+        42
+      ],
+      "num_seeds": 1,
+      "adapter_dir": "e069_qwen35_9b_r1_adapter",
+      "usage_totals": {
+        "prompt_tokens": 1475638,
+        "completion_tokens": 127141,
+        "items": 2747,
+        "thinking_truncated": 0
+      },
+      "composites": {
+        "tier1_perception": {
+          "mean": 0.8414,
+          "std": null
+        },
+        "tier2_fresh_spatial": {
+          "mean": 0.446,
+          "std": null
+        },
+        "tier2_fresh": {
+          "mean": 0.446,
+          "std": null
+        },
+        "general_retention": {
+          "mean": 0.6981,
+          "std": null
+        },
+        "vision_overall": {
+          "mean": 0.6437,
+          "std": null
+        },
+        "all12_avg": {
+          "mean": 0.6948,
+          "std": null
+        },
+        "all_tasks_avg": {
+          "mean": 0.6948,
+          "std": null
+        }
+      },
+      "tasks": {
+        "refcoco_m": {
+          "primary_metric": "acc50",
+          "mean": 0.94,
+          "std": null,
+          "acc75": 0.896,
+          "mean_iou": 0.8785,
+          "parse_rate": 1.0,
+          "thinking_truncated_rate": 0.0,
+          "avg_completion_tokens": 18.76
+        },
+        "countbench": {
+          "primary_metric": "exact_match",
+          "mean": 0.748,
+          "std": null,
+          "mae": 0.348,
+          "parse_rate": 1.0,
+          "thinking_truncated_rate": 0.0,
+          "avg_completion_tokens": 3.14
+        },
+        "coco_det": {
+          "primary_metric": "f1_50",
+          "mean": 0.7426,
+          "std": null,
+          "cg_f1": 0.7132,
+          "f1_50": 0.7426,
+          "ap50": 0.5768,
+          "absent_fp_rate": 0.04,
+          "thinking_truncated_rate": 0.0,
+          "avg_completion_tokens": 16.8633
+        },
+        "ocrbench": {
+          "primary_metric": "accuracy",
+          "mean": 0.9,
+          "std": null,
+          "thinking_truncated_rate": 0.0,
+          "avg_completion_tokens": 8.58
+        },
+        "cvbench": {
+          "primary_metric": "accuracy",
+          "mean": 0.8767,
+          "std": null,
+          "accuracy_2d": 0.82,
+          "accuracy_3d": 0.9333,
+          "parse_rate": 1.0,
+          "thinking_truncated_rate": 0.0,
+          "avg_completion_tokens": 3.0067
+        },
+        "behavior_ground": {
+          "primary_metric": "acc50",
+          "mean": 0.3933,
+          "std": null,
+          "acc75": 0.2933,
+          "mean_iou": 0.3622,
+          "parse_rate": 1.0,
+          "thinking_truncated_rate": 0.0,
+          "avg_completion_tokens": 18.9933
+        },
+        "behavior_vqa": {
+          "primary_metric": "accuracy",
+          "mean": 0.5067,
+          "std": null,
+          "parse_rate": 1.0,
+          "thinking_truncated_rate": 0.0,
+          "avg_completion_tokens": 3.9867
+        },
+        "rf_odv2_local": {
+          "primary_metric": "map50",
+          "mean": 0.4379,
+          "std": null,
+          "cg_f1": 0.1844,
+          "f1_50": 0.2944,
+          "map50_95": 0.3348,
+          "loop_collapse_rate": 0.0,
+          "dup_box_rate": 0.0013,
+          "recall_50_sz_lt1": 0.1544,
+          "parse_rate": 0.9764,
+          "thinking_truncated_rate": 0.0,
+          "avg_completion_tokens": 455.252
+        },
+        "mmmu": {
+          "primary_metric": "accuracy",
+          "mean": 0.625,
+          "std": null,
+          "parse_rate": 1.0,
+          "thinking_truncated_rate": 0.0,
+          "avg_completion_tokens": 3.3292
+        },
+        "realworldqa": {
+          "primary_metric": "accuracy",
+          "mean": 0.776,
+          "std": null,
+          "thinking_truncated_rate": 0.0,
+          "avg_completion_tokens": 3.024
+        },
+        "mmlu_pro": {
+          "primary_metric": "accuracy",
+          "mean": 0.5714,
+          "std": null,
+          "parse_rate": 1.0,
+          "thinking_truncated_rate": 0.0,
+          "avg_completion_tokens": 3.0214
+        },
+        "ifeval": {
+          "primary_metric": "prompt_strict",
+          "mean": 0.82,
+          "std": null,
+          "instruction_strict": 0.8758,
+          "thinking_truncated_rate": 0.0,
+          "avg_completion_tokens": 249.475
         }
       },
       "sahi": {}

@@ -516,7 +516,7 @@ export function adaptExperiments(raw: any): ExperimentsBundle {
       modelName: "Qwen3.5-9B (E069-R1 Direct Stage-2 SMPO)",
       color: MODEL_COLORS.qwen35_9b,
       headline:
-        "Zero-SFT direct VLM-SMPO on hybrid GatedDeltaNet: held-out greedy r_strict +12.65 pp, loops -78.3% relative.",
+        "Zero-SFT R1-only VLM-SMPO on hybrid GatedDeltaNet: COCO-Det +15.61 pp (absent FP 92%→4%), 0.00% RF-ODv2 loops, Retention +0.68 pp (IFEval +3.0 pp).",
     },
   };
 
