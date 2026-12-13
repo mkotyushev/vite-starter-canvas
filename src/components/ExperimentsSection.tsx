@@ -9,9 +9,6 @@ interface ExperimentsSectionProps {
   data: ExperimentsBundle;
 }
 
-const readableInk = (hex: string) => (hex.toUpperCase() === "#76B900" ? "#4B7700" : hex);
-const pillInk = (hex: string) => (hex.toUpperCase() === "#76B900" ? "#141914" : "#FFFFFF");
-
 const VERDICT_STYLE: Record<string, string> = {
   verified_win: "bg-bolt/12 text-bolt border-bolt/30",
   stepping_stone: "bg-cobalt/10 text-cobalt border-cobalt/25",
@@ -235,7 +232,7 @@ export function ExperimentsSection({ markdown, data }: ExperimentsSectionProps) 
                   <span className="text-muted-foreground">{activeCone.headline}</span>
                 </div>
                 <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border/50 pt-1.5">
-                  <span className="font-mono text-[11px] font-semibold" style={{ color: readableInk(activeCone.color) }}>
+                  <span className="font-mono text-[11px] font-semibold" style={{ color: activeCone.color }}>
                     Base: {activeCone.base_node} → Recipe: {activeCone.target_node}
                   </span>
                   <label className="inline-flex cursor-pointer items-center gap-1.5 font-mono text-[11px] text-muted-foreground">
@@ -259,7 +256,7 @@ export function ExperimentsSection({ markdown, data }: ExperimentsSectionProps) 
                         style={{ backgroundColor: c.color }}
                       />
                       <span className="font-medium text-foreground">{c.label}:</span>
-                      <span style={{ color: readableInk(c.color) }}>
+                      <span style={{ color: c.color }}>
                         {c.base_node} → {c.target_node}
                       </span>
                     </span>
@@ -438,7 +435,7 @@ export function ExperimentsSection({ markdown, data }: ExperimentsSectionProps) 
                         x={x + 6 + (isFinal ? 22 : 17)}
                         y={y + 1.5}
                         textAnchor="middle"
-                        fill={isFinal ? pillInk(endpointColor) : readableInk(endpointColor)}
+                        fill={isFinal ? "#FFFFFF" : endpointColor}
                         className="font-mono text-[8px] font-bold tracking-wide"
                       >
                         {isFinal ? "RECIPE" : "BASE"}

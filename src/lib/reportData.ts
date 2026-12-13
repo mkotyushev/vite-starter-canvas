@@ -15,7 +15,7 @@ import type {
 const MEDIA_BASE_URL = "https://huggingface.co/datasets/mkotyushev/halo-eval-v3-media/resolve/main";
 
 const MODEL_COLORS: Record<string, string> = {
-  bolt_think: "#76B900",
+  bolt_think: "#2B2926",
   bolt_nothink: "#0E7490",
   ministral_8b: "#C24D2C",
   ministral_3b: "#B5811C",

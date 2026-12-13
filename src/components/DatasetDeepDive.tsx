@@ -50,8 +50,7 @@ const MODEL_PAIRS: Array<{
     label: "Nemotron-Bolt (Think)",
     baseKey: "bolt_base_think",
     bestKey: "bolt_e066_r2_think",
-    color: "#76B900",
-    textColor: "#4B7700",
+    color: "#2B2926",
   },
   {
     id: "bolt_nothink",
