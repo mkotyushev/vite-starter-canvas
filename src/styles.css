@@ -88,7 +88,7 @@
   --bolt: oklch(0.45 0.105 158);
   --mistral8: oklch(0.55 0.155 36);
   --mistral3: oklch(0.62 0.13 78);
-  --qwen9: oklch(0.47 0.095 244);
+  --qwen9: oklch(0.55 0.008 260);
   --cobalt: oklch(0.43 0.12 254);
   --paper-warm: oklch(0.962 0.007 82);
   --ink-subtle: oklch(0.54 0.014 75);
@@ -96,7 +96,7 @@
   --chart-1: oklch(0.45 0.105 158);
   --chart-2: oklch(0.55 0.155 36);
   --chart-3: oklch(0.62 0.13 78);
-  --chart-4: oklch(0.47 0.095 244);
+  --chart-4: oklch(0.55 0.008 260);
   --chart-5: oklch(0.43 0.12 254);
 }
 
@@ -270,4 +270,12 @@
 
 .editorial-prose tbody tr:hover {
   background-color: oklch(0.96 0.006 82 / 0.6);
+}
+
+/* Subtle highlight when navigating to a deep-linked heading or paragraph */
+.editorial-anchor-target:target {
+  background-color: oklch(0.935 0.032 82 / 0.72);
+  border-radius: 4px;
+  box-shadow: -6px 0 0 oklch(0.45 0.105 158 / 0.55);
+  transition: background-color 0.35s ease;
 }

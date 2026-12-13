@@ -1,9 +1,13 @@
-import { useEffect, useMemo, useState } from "react";
+import { Fragment, useEffect, useMemo, useState } from "react";
 import { ChevronLeft, ChevronRight, Eye, Search } from "lucide-react";
+import ftEvalsIntroMd from "../content/ft-evals-intro.md?raw";
 import { adaptTaskDeepDive } from "../lib/reportData";
+import { MarkdownBlock } from "./MarkdownBlock";
+import { PerBenchmarkBarChart } from "./PerBenchmarkBarChart";
 import type {
   DeepDiveBox,
   DeepDiveItem,
+  ModelOverviewEntry,
   OverviewBundle,
   TaskDeepDiveBundle,
 } from "../types/report";
@@ -14,20 +18,21 @@ interface DatasetDeepDiveProps {
 
 type DiffMode = "all" | "wins" | "regressions" | "both_fail" | "both_pass";
 
-const TASK_TABS: Array<{ id: string; label: string; tier: string }> = [
-  { id: "rf_odv2_local", label: "RF-ODv2", tier: "Tier-2" },
+// Exact Table 1 order (RefCOCO-m default) + dynamic-resolution SAHI diagnostic at the end
+const TASK_TABS: Array<{ id: string; label: string; tier: string; secondary?: boolean }> = [
   { id: "refcoco_m", label: "RefCOCO-m", tier: "Tier-1" },
-  { id: "coco_det", label: "COCO-Det", tier: "Tier-1" },
-  { id: "behavior_ground", label: "BEHAVIOR-G", tier: "Tier-2" },
-  { id: "behavior_vqa", label: "BEHAVIOR-V", tier: "Tier-2" },
   { id: "countbench", label: "CountBench", tier: "Tier-1" },
+  { id: "coco_det", label: "COCO-Det", tier: "Tier-1" },
   { id: "ocrbench", label: "OCRBench", tier: "Tier-1" },
   { id: "cvbench", label: "CV-Bench", tier: "Tier-1" },
+  { id: "behavior_ground", label: "BEHAVIOR-G", tier: "Tier-2" },
+  { id: "behavior_vqa", label: "BEHAVIOR-V", tier: "Tier-2" },
+  { id: "rf_odv2_local", label: "RF-ODv2", tier: "Tier-2" },
   { id: "mmmu", label: "MMMU", tier: "Retention" },
   { id: "realworldqa", label: "RealWorldQA", tier: "Retention" },
   { id: "mmlu_pro", label: "MMLU-Pro", tier: "Retention" },
   { id: "ifeval", label: "IFEval", tier: "Retention" },
-  { id: "rf_odv2_local_sahi", label: "RF-ODv2 SAHI", tier: "SAHI" },
+  { id: "rf_odv2_local_sahi", label: "RF-ODv2 SAHI*", tier: "SAHI", secondary: true },
 ];
 
 const MODEL_PAIRS: Array<{
@@ -49,7 +54,7 @@ const MODEL_PAIRS: Array<{
     label: "Nemotron-Bolt (NoThink)",
     baseKey: "bolt_base_nothink",
     bestKey: "bolt_e066_r2_nothink",
-    color: "#2E8561",
+    color: "#0E7490",
   },
   {
     id: "ministral_8b",
@@ -67,10 +72,10 @@ const MODEL_PAIRS: Array<{
   },
   {
     id: "qwen35_9b",
-    label: "Qwen3.5-9B",
+    label: "Qwen3.5-9B*",
     baseKey: "qwen35_9b_base_nothink",
     bestKey: "qwen35_9b_e069_r1",
-    color: "#2A5C87",
+    color: "#71717A",
   },
 ];
 
@@ -228,17 +233,238 @@ function ImageBoxOverlay({
   );
 }
 
+function DeepDiveExampleCard({
+  item,
+  taskData,
+  activePair,
+  mediaBaseUrl,
+}: {
+  item: DeepDiveItem;
+  taskData: TaskDeepDiveBundle;
+  activePair: (typeof MODEL_PAIRS)[number];
+  mediaBaseUrl: string;
+}) {
+  // Per-example independent overlay toggles so readers can isolate GT, Base, or Recipe on any card
+  const [showGt, setShowGt] = useState(true);
+  const [showBase, setShowBase] = useState(true);
+  const [showRecipe, setShowRecipe] = useState(true);
+
+  const rBase = item.runs[activePair.baseKey];
+  const rBest = item.runs[activePair.bestKey];
+  const bPct = rBase?.score != null ? (rBase.score * 100).toFixed(1) : "—";
+  const fPct = rBest?.score != null ? (rBest.score * 100).toFixed(1) : "—";
+  const imageUrl =
+    item.image_rel_path && mediaBaseUrl
+      ? `${mediaBaseUrl.replace(/\/$/, "")}/${item.image_rel_path}`
+      : "";
+
+  return (
+    <article className="flex flex-col rounded border border-border bg-background p-3.5">
+      <div className="mb-2 flex items-center justify-between gap-2 font-mono text-[11px]">
+        <span className="truncate font-semibold text-foreground">
+          #{item.index} · {item.item_id}
+        </span>
+        <div className="flex shrink-0 items-center gap-1.5">
+          <span className="rounded bg-[#c24d2c]/12 px-1.5 py-0.5 text-[#c24d2c]">Base {bPct}%</span>
+          <span
+            className="rounded px-1.5 py-0.5 font-semibold"
+            style={{
+              backgroundColor: `${activePair.color}1c`,
+              color: activePair.color,
+            }}
+          >
+            Recipe {fPct}%
+          </span>
+        </div>
+      </div>
+
+      {/* Per-example bounding-box layer toggles */}
+      {taskData.has_boxes && (
+        <div className="mb-2 flex flex-wrap items-center justify-between gap-2 rounded bg-paper-warm/80 px-2.5 py-1.5 font-mono text-[10.5px]">
+          <div className="flex flex-wrap items-center gap-3">
+            <label className="inline-flex cursor-pointer items-center gap-1">
+              <input
+                type="checkbox"
+                checked={showGt}
+                onChange={(e) => setShowGt(e.target.checked)}
+                className="accent-[#15803d]"
+              />
+              <span className="text-[#15803d]">GT ({item.gt_boxes?.length ?? 0})</span>
+            </label>
+            <label className="inline-flex cursor-pointer items-center gap-1">
+              <input
+                type="checkbox"
+                checked={showBase}
+                onChange={(e) => setShowBase(e.target.checked)}
+                className="accent-[#c24d2c]"
+              />
+              <span className="text-[#c24d2c]">Base ({rBase?.num_pred ?? 0})</span>
+            </label>
+            <label className="inline-flex cursor-pointer items-center gap-1">
+              <input
+                type="checkbox"
+                checked={showRecipe}
+                onChange={(e) => setShowRecipe(e.target.checked)}
+                className="accent-bolt"
+              />
+              <span style={{ color: activePair.color }}>Recipe ({rBest?.num_pred ?? 0})</span>
+            </label>
+          </div>
+          <div className="flex items-center gap-1.5 text-[10px] text-muted-foreground">
+            <button
+              type="button"
+              onClick={() => {
+                setShowGt(true);
+                setShowBase(false);
+                setShowRecipe(true);
+              }}
+              className="rounded px-1 py-0.5 hover:bg-card hover:text-foreground"
+              title="Show GT + Recipe only"
+            >
+              GT+Recipe
+            </button>
+            <span>·</span>
+            <button
+              type="button"
+              onClick={() => {
+                setShowGt(true);
+                setShowBase(true);
+                setShowRecipe(true);
+              }}
+              className="rounded px-1 py-0.5 hover:bg-card hover:text-foreground"
+              title="Show all overlays"
+            >
+              All
+            </button>
+          </div>
+        </div>
+      )}
+
+      {taskData.has_images && imageUrl && (
+        <ImageBoxOverlay
+          imageUrl={imageUrl}
+          width={item.width}
+          height={item.height}
+          gtBoxes={item.gt_boxes ?? []}
+          baseBoxes={rBase?.pred_boxes ?? []}
+          bestBoxes={rBest?.pred_boxes ?? []}
+          coordOrder={taskData.coord_order}
+          showGt={showGt}
+          showBase={showBase}
+          showBest={showRecipe}
+          bestColor={activePair.color}
+        />
+      )}
+
+      {item.prompt && (
+        <p className="mt-2 line-clamp-2 text-xs text-muted-foreground">
+          <span className="font-semibold text-foreground">Prompt:</span> {item.prompt}
+        </p>
+      )}
+
+      <div className="mt-2 flex flex-wrap gap-2 font-mono text-[10.5px] text-muted-foreground">
+        {item.stratum && <span>stratum: {item.stratum}</span>}
+        {rBase?.loop_detected && <span className="text-destructive">Base loop</span>}
+        {rBest?.loop_detected && <span className="text-destructive">Recipe loop</span>}
+      </div>
+
+      <details className="mt-2 border-t border-border/70 pt-2 text-[11.5px]">
+        <summary className="cursor-pointer font-mono text-[11px] text-muted-foreground hover:text-foreground">
+          Inspect GT, outputs &amp; reasoning trace
+        </summary>
+        <div className="mt-2 space-y-2 text-xs">
+          {item.gt_summary && (
+            <div>
+              <div className="font-mono text-[10px] text-muted-foreground uppercase">Ground truth</div>
+              <div className="mt-0.5 max-h-24 overflow-y-auto rounded bg-paper-warm p-2 font-mono text-[11px]">
+                {item.gt_summary}
+              </div>
+            </div>
+          )}
+          <div className="grid gap-2 sm:grid-cols-2">
+            <div>
+              <div className="font-mono text-[10px] text-[#c24d2c] uppercase">Base output</div>
+              <div className="mt-0.5 max-h-32 overflow-y-auto rounded bg-paper-warm p-2 font-mono text-[10.5px] whitespace-pre-wrap">
+                {rBase?.pred_text || "—"}
+              </div>
+            </div>
+            <div>
+              <div className="font-mono text-[10px] uppercase" style={{ color: activePair.color }}>
+                Recipe output
+              </div>
+              <div className="mt-0.5 max-h-32 overflow-y-auto rounded bg-paper-warm p-2 font-mono text-[10.5px] whitespace-pre-wrap">
+                {rBest?.pred_text || "—"}
+              </div>
+            </div>
+          </div>
+          {rBest?.reasoning && (
+            <div>
+              <div className="font-mono text-[10px] text-muted-foreground uppercase">
+                Recipe reasoning trace
+              </div>
+              <div className="mt-0.5 max-h-32 overflow-y-auto rounded bg-paper-warm p-2 font-mono text-[10.5px] whitespace-pre-wrap text-muted-foreground">
+                {rBest.reasoning}
+              </div>
+            </div>
+          )}
+        </div>
+      </details>
+    </article>
+  );
+}
+
+function AlignedScoreCells({
+  base,
+  recipe,
+  boldRow = false,
+}: {
+  base: number | null | undefined;
+  recipe: number | null | undefined;
+  boldRow?: boolean;
+}) {
+  const delta = base != null && recipe != null ? recipe - base : null;
+  const deltaClass =
+    delta != null && delta > 0.05
+      ? "text-bolt"
+      : delta != null && delta < -0.5
+        ? "text-destructive"
+        : "text-muted-foreground";
+
+  return (
+    <>
+      <td
+        className={`border-l border-border/60 py-1.5 pr-0.5 pl-2 text-right tabular-nums whitespace-nowrap ${
+          boldRow ? "font-medium text-foreground/80" : "text-muted-foreground"
+        }`}
+      >
+        {base != null ? base.toFixed(2) : "—"}
+      </td>
+      <td className="px-0.5 py-1.5 text-center text-muted-foreground/55 select-none">→</td>
+      <td
+        className={`px-0.5 py-1.5 text-right tabular-nums whitespace-nowrap ${
+          boldRow ? "font-bold text-foreground" : "font-semibold text-foreground"
+        }`}
+      >
+        {recipe != null ? recipe.toFixed(2) : "…"}
+      </td>
+      <td
+        className={`py-1.5 pr-2.5 pl-1 text-right text-[10.5px] font-semibold tabular-nums whitespace-nowrap ${deltaClass}`}
+      >
+        {delta != null ? `(${delta >= 0 ? "+" : ""}${delta.toFixed(2)})` : ""}
+      </td>
+    </>
+  );
+}
+
 export function DatasetDeepDive({ overview }: DatasetDeepDiveProps) {
-  const [selectedTask, setSelectedTask] = useState<string>("rf_odv2_local");
+  // Default to RefCOCO-m (first dataset in Table 1)
+  const [selectedTask, setSelectedTask] = useState<string>("refcoco_m");
   const [selectedPairId, setSelectedPairId] = useState<string>("bolt_think");
   // Mode: All items is default per user spec
   const [diffMode, setDiffMode] = useState<DiffMode>("all");
   const [selectedStratum, setSelectedStratum] = useState<string>("all");
   const [search, setSearch] = useState<string>("");
   const [page, setPage] = useState<number>(0);
-  const [showGt, setShowGt] = useState<boolean>(true);
-  const [showBase, setShowBase] = useState<boolean>(true);
-  const [showBest, setShowBest] = useState<boolean>(true);
 
   const [taskCache, setTaskCache] = useState<Record<string, TaskDeepDiveBundle>>({});
   const [loadingTask, setLoadingTask] = useState<boolean>(false);
@@ -331,9 +557,41 @@ export function DatasetDeepDive({ overview }: DatasetDeepDiveProps) {
   const boltThink = overview.models.find((m) => m.key === "bolt_think");
   const allCoreTasks = boltThink?.tasks ?? [];
 
+  const tierGroups: Array<{
+    key: "tier1" | "tier2" | "retention";
+    badge: string;
+    avgLabel: string;
+    getAvg: (m: ModelOverviewEntry) => { base: number | null; best: number | null };
+  }> = [
+    {
+      key: "tier1",
+      badge: "Tier-1",
+      avgLabel: "Tier-1 Perception Average",
+      getAvg: (m) => ({ base: m.base.tier1_perception, best: m.best.tier1_perception }),
+    },
+    {
+      key: "tier2",
+      badge: "Tier-2",
+      avgLabel: "Tier-2 Fresh Spatial Average",
+      getAvg: (m) => ({ base: m.base.tier2_fresh_spatial, best: m.best.tier2_fresh_spatial }),
+    },
+    {
+      key: "retention",
+      badge: "Retention",
+      avgLabel: "General Retention Average",
+      getAvg: (m) => ({ base: m.base.general_retention, best: m.best.general_retention }),
+    },
+  ];
+
+  const jumpToTaskInDeepDive = (taskId: string) => {
+    setSelectedTask(taskId);
+    const el = document.getElementById("dataset-deep-dive");
+    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
   return (
-    <div className="space-y-8">
-      {/* Section 1: Detailed Per-Dataset Breakdown Table across all 4 models */}
+    <div className="space-y-6">
+      {/* Section 1: Detailed Per-Dataset Breakdown Table + Per-Benchmark Plot in ONE card */}
       <section className="rounded-md border border-border bg-card p-5">
         <div className="flex flex-wrap items-end justify-between gap-2 border-b border-border/80 pb-3">
           <div>
@@ -352,11 +610,19 @@ export function DatasetDeepDive({ overview }: DatasetDeepDiveProps) {
         <div className="mt-3 overflow-x-auto">
           <table className="w-full border-collapse text-left text-xs">
             <thead>
-              <tr className="border-b-2 border-foreground bg-paper-warm text-[11px]">
-                <th className="px-2.5 py-2 font-sans font-semibold">Benchmark (Metric)</th>
-                <th className="px-2.5 py-2 font-sans font-semibold">Tier</th>
+              <tr className="border-b border-border bg-paper-warm text-[11px]">
+                <th rowSpan={2} className="border-b-2 border-foreground px-2.5 py-2 align-bottom font-sans font-semibold">
+                  Benchmark (Metric)
+                </th>
+                <th rowSpan={2} className="border-b-2 border-foreground px-2 py-2 align-bottom font-sans font-semibold">
+                  Tier
+                </th>
                 {primaryModels.map((m) => (
-                  <th key={m.key} className="px-2.5 py-2 text-right font-sans font-semibold">
+                  <th
+                    key={m.key}
+                    colSpan={4}
+                    className="border-l border-border/60 px-2.5 pt-2 pb-1 text-center font-sans font-semibold"
+                  >
                     <span className="inline-flex items-center gap-1.5">
                       <span
                         className="inline-block h-2 w-2 rounded-xs"
@@ -364,113 +630,129 @@ export function DatasetDeepDive({ overview }: DatasetDeepDiveProps) {
                       />
                       {m.shortName}
                     </span>
-                    <div className="font-mono text-[10px] font-normal text-muted-foreground">
-                      {m.seeds}s · Base → Best (Δ)
-                    </div>
+                    <span className="ml-1.5 font-mono text-[10px] font-normal text-muted-foreground">
+                      ({m.seeds} {m.seeds === 1 ? "seed" : "seeds"})
+                    </span>
                   </th>
                 ))}
               </tr>
+              <tr className="border-b-2 border-foreground bg-paper-warm font-mono text-[10px] font-normal text-muted-foreground">
+                {primaryModels.map((m) => (
+                  <Fragment key={`sub-${m.key}`}>
+                    <th className="border-l border-border/60 py-1 pr-0.5 pl-2 text-right font-normal">Base</th>
+                    <th className="px-0.5 py-1 text-center font-normal">→</th>
+                    <th className="px-0.5 py-1 text-right font-normal">Recipe</th>
+                    <th className="py-1 pr-2.5 pl-1 text-right font-normal">(Δ)</th>
+                  </Fragment>
+                ))}
+              </tr>
             </thead>
-            <tbody className="divide-y divide-border font-mono text-[11.5px]">
-              {allCoreTasks.map((t) => (
-                <tr
-                  key={t.task_id}
-                  onClick={() => setSelectedTask(t.task_id)}
-                  className={`cursor-pointer transition hover:bg-paper-warm/80 ${
-                    selectedTask === t.task_id ? "bg-paper-warm" : ""
-                  }`}
-                >
-                  <td className="px-2.5 py-1.5 font-sans font-medium text-foreground">
-                    {t.label}{" "}
-                    <span className="font-mono text-[10px] text-muted-foreground">({t.metric})</span>
-                  </td>
-                  <td className="px-2.5 py-1.5 font-mono text-[10px] text-muted-foreground uppercase">
-                    {t.tier}
-                  </td>
-                  {primaryModels.map((m) => {
-                    const mt = m.tasks.find((x) => x.task_id === t.task_id);
-                    const b = mt?.base;
-                    const v = mt?.best;
-                    const d = b != null && v != null ? v - b : null;
-                    return (
-                      <td key={m.key} className="px-2.5 py-1.5 text-right whitespace-nowrap">
-                        {b != null ? (
-                          v != null ? (
-                            <span>
-                              <span className="text-muted-foreground">{b.toFixed(1)}</span>
-                              <span className="mx-1 text-muted-foreground/60">→</span>
-                              <span className="font-semibold text-foreground">{v.toFixed(1)}</span>{" "}
-                              <span
-                                className={`text-[10.5px] font-semibold ${
-                                  d != null && d > 0.05
-                                    ? "text-bolt"
-                                    : d != null && d < -0.5
-                                      ? "text-destructive"
-                                      : "text-muted-foreground"
-                                }`}
-                              >
-                                ({d != null ? `${d >= 0 ? "+" : ""}${d.toFixed(1)}` : "—"})
-                              </span>
-                            </span>
-                          ) : (
-                            <span className="text-muted-foreground">{b.toFixed(1)} → …</span>
-                          )
-                        ) : (
-                          <span className="text-muted-foreground">—</span>
-                        )}
+            <tbody className="font-mono text-[11px]">
+              {tierGroups.map((tg, tgIdx) => {
+                const tierTasks = allCoreTasks.filter((t) => t.tier === tg.key);
+                return (
+                  <Fragment key={tg.key}>
+                    {tierTasks.map((t, rowIdx) => (
+                      <tr
+                        key={t.task_id}
+                        onClick={() => setSelectedTask(t.task_id)}
+                        className={`cursor-pointer border-b border-border/70 transition hover:bg-paper-warm/80 ${
+                          tgIdx > 0 && rowIdx === 0 ? "border-t-2 border-t-foreground/75" : ""
+                        } ${selectedTask === t.task_id ? "bg-paper-warm" : ""}`}
+                      >
+                        <td className="px-2.5 py-1.5 font-sans font-medium text-foreground">
+                          {t.label}{" "}
+                          <span className="font-mono text-[10px] text-muted-foreground">({t.metric})</span>
+                        </td>
+                        <td className="px-2 py-1.5 font-mono text-[10px] text-muted-foreground uppercase">
+                          {tg.badge}
+                        </td>
+                        {primaryModels.map((m) => {
+                          const mt = m.tasks.find((x) => x.task_id === t.task_id);
+                          return (
+                            <AlignedScoreCells
+                              key={`${t.task_id}-${m.key}`}
+                              base={mt?.base}
+                              recipe={mt?.best}
+                            />
+                          );
+                        })}
+                      </tr>
+                    ))}
+
+                    {/* Per-tier average row matching Overview numbers */}
+                    <tr className="border-t border-border bg-paper-warm/65">
+                      <td className="px-2.5 py-1.5 font-sans text-[11.5px] font-semibold text-foreground">
+                        {tg.avgLabel}
                       </td>
-                    );
-                  })}
-                </tr>
-              ))}
+                      <td className="px-2 py-1.5 font-mono text-[10px] font-semibold text-muted-foreground uppercase">
+                        Avg
+                      </td>
+                      {primaryModels.map((m) => {
+                        const avg = tg.getAvg(m);
+                        return (
+                          <AlignedScoreCells
+                            key={`${tg.key}-avg-${m.key}`}
+                            base={avg.base}
+                            recipe={avg.best}
+                            boldRow
+                          />
+                        );
+                      })}
+                    </tr>
+                  </Fragment>
+                );
+              })}
+
+              {/* Final All-12 Average Row */}
+              <tr className="border-t-2 border-foreground bg-paper-warm">
+                <td className="px-2.5 py-2 font-sans text-xs font-semibold text-foreground">
+                  All-12 Macro Average
+                </td>
+                <td className="px-2 py-2 font-mono text-[10px] font-semibold text-foreground uppercase">
+                  All-12
+                </td>
+                {primaryModels.map((m) => (
+                  <AlignedScoreCells
+                    key={`all12-avg-${m.key}`}
+                    base={m.base.all12_avg}
+                    recipe={m.best.all12_avg}
+                    boldRow
+                  />
+                ))}
+              </tr>
             </tbody>
           </table>
         </div>
         <p className="mt-2.5 text-[11px] text-muted-foreground">
-          Click any benchmark row above to load its item-level predictions in the Dataset Deep-Dive inspector below.
+          Click any benchmark row above to load its item-level predictions in the Dataset Deep-Dive inspector below.{" "}
+          <span className="font-medium text-foreground">* Qwen3.5-9B</span> ran Stage-2 Round-1 SMPO only (no
+          Stage-1 SFT).
         </p>
+
+        {/* Per-Benchmark Grouped Bar Plot inside the same Table 1 element */}
+        <PerBenchmarkBarChart overview={overview} onSelectTask={jumpToTaskInDeepDive} />
       </section>
 
-      {/* Section 2: Simplified Dataset Deep-Dive Browser (Base vs Best, Mode: All items default) */}
-      <section className="rounded-md border border-border bg-card p-5">
+      {/* Compact Guide Block directly below Table 1 + Plot so readers spot Deep-Dive & Mapflow */}
+      <aside className="rounded-md border border-border bg-paper-warm/75 px-5 py-3.5">
+        <MarkdownBlock content={ftEvalsIntroMd} className="!text-[0.87rem] [&>p]:!my-0" />
+      </aside>
+
+      {/* Section 2: Simplified Dataset Deep-Dive Browser (Base vs Recipe, Mode: All items default) */}
+      <section id="dataset-deep-dive" className="scroll-mt-6 rounded-md border border-border bg-card p-5">
         <div className="flex flex-col gap-3 border-b border-border/80 pb-4">
           <div className="flex flex-wrap items-end justify-between gap-2">
             <div>
               <div className="font-mono text-[11px] tracking-wider text-muted-foreground uppercase">
-                Interactive Inspector · Seed 42 (Base vs Best)
+                Interactive Inspector · Seed 42 (Base vs Recipe)
               </div>
               <h2 className="mt-0.5 font-serif text-xl font-medium text-foreground">
                 Dataset Deep-Dive Browser
               </h2>
             </div>
-            <div className="flex flex-wrap items-center gap-2 text-[11px]">
-              <label className="inline-flex cursor-pointer items-center gap-1.5 font-mono">
-                <input
-                  type="checkbox"
-                  checked={showGt}
-                  onChange={(e) => setShowGt(e.target.checked)}
-                  className="accent-bolt"
-                />
-                <span className="text-[#15803d]">GT (dashed)</span>
-              </label>
-              <label className="inline-flex cursor-pointer items-center gap-1.5 font-mono">
-                <input
-                  type="checkbox"
-                  checked={showBase}
-                  onChange={(e) => setShowBase(e.target.checked)}
-                  className="accent-mistral8"
-                />
-                <span className="text-[#c24d2c]">Base</span>
-              </label>
-              <label className="inline-flex cursor-pointer items-center gap-1.5 font-mono">
-                <input
-                  type="checkbox"
-                  checked={showBest}
-                  onChange={(e) => setShowBest(e.target.checked)}
-                  className="accent-bolt"
-                />
-                <span style={{ color: activePair.color }}>Recipe Best</span>
-              </label>
+            <div className="font-mono text-[11px] text-muted-foreground">
+              Toggle GT / Base / Recipe overlays independently on each example card below
             </div>
           </div>
 
@@ -499,22 +781,31 @@ export function DatasetDeepDive({ overview }: DatasetDeepDiveProps) {
             })}
           </div>
 
-          {/* Task switcher */}
-          <div className="flex flex-wrap gap-1.5">
-            {TASK_TABS.map((t) => (
-              <button
-                key={t.id}
-                type="button"
-                onClick={() => setSelectedTask(t.id)}
-                className={`rounded-sm border px-2 py-1 font-mono text-[11px] transition ${
-                  selectedTask === t.id
-                    ? "border-bolt bg-bolt/10 font-semibold text-bolt"
-                    : "border-border bg-background text-muted-foreground hover:text-foreground"
-                }`}
-              >
-                {t.label}
-              </button>
-            ))}
+          {/* Task switcher in exact Table 1 order (RefCOCO-m default) + SAHI* footnote */}
+          <div>
+            <div className="flex flex-wrap gap-1.5">
+              {TASK_TABS.map((t) => (
+                <button
+                  key={t.id}
+                  type="button"
+                  onClick={() => setSelectedTask(t.id)}
+                  className={`rounded-sm border px-2 py-1 font-mono text-[11px] transition ${
+                    selectedTask === t.id
+                      ? "border-bolt bg-bolt/10 font-semibold text-bolt"
+                      : t.secondary
+                        ? "border-dashed border-border bg-paper-warm/70 text-muted-foreground hover:text-foreground"
+                        : "border-border bg-background text-muted-foreground hover:text-foreground"
+                  }`}
+                >
+                  {t.label}
+                </button>
+              ))}
+            </div>
+            <p className="mt-1.5 text-[11px] text-muted-foreground">
+              <span className="font-mono font-medium text-foreground">* RF-ODv2 SAHI</span> runs inference-time
+              dynamic tiled resolution (<span className="font-mono">3×3@560</span> crops + global pass + WBF
+              fusion) and is a secondary diagnostic not scored in the 12-task Eval v3 composite.
+            </p>
           </div>
 
           {/* Filter controls: Mode: All items default */}
@@ -647,126 +938,15 @@ export function DatasetDeepDive({ overview }: DatasetDeepDiveProps) {
               </div>
 
               <div className="grid gap-4 md:grid-cols-2">
-                {pagedItems.map((item) => {
-                  const rBase = item.runs[activePair.baseKey];
-                  const rBest = item.runs[activePair.bestKey];
-                  const bPct = rBase?.score != null ? (rBase.score * 100).toFixed(1) : "—";
-                  const fPct = rBest?.score != null ? (rBest.score * 100).toFixed(1) : "—";
-                  const imageUrl =
-                    item.image_rel_path && overview.media_base_url
-                      ? `${overview.media_base_url.replace(/\/$/, "")}/${item.image_rel_path}`
-                      : "";
-
-                  return (
-                    <article
-                      key={item.item_id}
-                      className="flex flex-col rounded border border-border bg-background p-3.5"
-                    >
-                      <div className="mb-2 flex items-center justify-between gap-2 font-mono text-[11px]">
-                        <span className="truncate font-semibold text-foreground">
-                          #{item.index} · {item.item_id}
-                        </span>
-                        <div className="flex shrink-0 items-center gap-1.5">
-                          <span className="rounded bg-[#c24d2c]/12 px-1.5 py-0.5 text-[#c24d2c]">
-                            Base {bPct}%
-                          </span>
-                          <span
-                            className="rounded px-1.5 py-0.5 font-semibold"
-                            style={{
-                              backgroundColor: `${activePair.color}1c`,
-                              color: activePair.color,
-                            }}
-                          >
-                            Best {fPct}%
-                          </span>
-                        </div>
-                      </div>
-
-                      {taskData.has_images && imageUrl && (
-                        <ImageBoxOverlay
-                          imageUrl={imageUrl}
-                          width={item.width}
-                          height={item.height}
-                          gtBoxes={item.gt_boxes ?? []}
-                          baseBoxes={rBase?.pred_boxes ?? []}
-                          bestBoxes={rBest?.pred_boxes ?? []}
-                          coordOrder={taskData.coord_order}
-                          showGt={showGt}
-                          showBase={showBase}
-                          showBest={showBest}
-                          bestColor={activePair.color}
-                        />
-                      )}
-
-                      {item.prompt && (
-                        <p className="mt-2 line-clamp-2 text-xs text-muted-foreground">
-                          <span className="font-semibold text-foreground">Prompt:</span> {item.prompt}
-                        </p>
-                      )}
-
-                      <div className="mt-2 flex flex-wrap gap-2 font-mono text-[10.5px] text-muted-foreground">
-                        {item.stratum && <span>stratum: {item.stratum}</span>}
-                        {taskData.has_boxes && (
-                          <span>
-                            GT: {item.gt_boxes?.length ?? 0} · Base: {rBase?.num_pred ?? 0} · Best:{" "}
-                            {rBest?.num_pred ?? 0}
-                          </span>
-                        )}
-                        {rBase?.loop_detected && <span className="text-destructive">Base loop</span>}
-                        {rBest?.loop_detected && <span className="text-destructive">Best loop</span>}
-                      </div>
-
-                      <details className="mt-2 border-t border-border/70 pt-2 text-[11.5px]">
-                        <summary className="cursor-pointer font-mono text-[11px] text-muted-foreground hover:text-foreground">
-                          Inspect GT, outputs &amp; reasoning trace
-                        </summary>
-                        <div className="mt-2 space-y-2 text-xs">
-                          {item.gt_summary && (
-                            <div>
-                              <div className="font-mono text-[10px] text-muted-foreground uppercase">
-                                Ground truth
-                              </div>
-                              <div className="mt-0.5 max-h-24 overflow-y-auto rounded bg-paper-warm p-2 font-mono text-[11px]">
-                                {item.gt_summary}
-                              </div>
-                            </div>
-                          )}
-                          <div className="grid gap-2 sm:grid-cols-2">
-                            <div>
-                              <div className="font-mono text-[10px] text-[#c24d2c] uppercase">
-                                Base output
-                              </div>
-                              <div className="mt-0.5 max-h-32 overflow-y-auto rounded bg-paper-warm p-2 font-mono text-[10.5px] whitespace-pre-wrap">
-                                {rBase?.pred_text || "—"}
-                              </div>
-                            </div>
-                            <div>
-                              <div
-                                className="font-mono text-[10px] uppercase"
-                                style={{ color: activePair.color }}
-                              >
-                                Recipe Best output
-                              </div>
-                              <div className="mt-0.5 max-h-32 overflow-y-auto rounded bg-paper-warm p-2 font-mono text-[10.5px] whitespace-pre-wrap">
-                                {rBest?.pred_text || "—"}
-                              </div>
-                            </div>
-                          </div>
-                          {rBest?.reasoning && (
-                            <div>
-                              <div className="font-mono text-[10px] text-muted-foreground uppercase">
-                                Recipe reasoning trace
-                              </div>
-                              <div className="mt-0.5 max-h-32 overflow-y-auto rounded bg-paper-warm p-2 font-mono text-[10.5px] whitespace-pre-wrap text-muted-foreground">
-                                {rBest.reasoning}
-                              </div>
-                            </div>
-                          )}
-                        </div>
-                      </details>
-                    </article>
-                  );
-                })}
+                {pagedItems.map((item) => (
+                  <DeepDiveExampleCard
+                    key={`${selectedTask}-${activePair.id}-${item.item_id}`}
+                    item={item}
+                    taskData={taskData}
+                    activePair={activePair}
+                    mediaBaseUrl={overview.media_base_url}
+                  />
+                ))}
               </div>
             </>
           )}

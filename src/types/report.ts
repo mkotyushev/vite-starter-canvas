@@ -124,11 +124,28 @@ export interface MapflowTaskRow {
   gt_count: number;
   base_f1: number;
   ft_f1: number;
+  ft_f1_raw: number;
   base_area_iou: number;
   ft_area_iou: number;
+  ft_area_iou_raw: number;
+  retried_s1?: boolean;
   base_f1_seeds?: number[];
   ft_f1_seeds?: number[];
   note?: string;
+}
+
+export interface MapflowAdditionalRun {
+  id: string;
+  run_label: string;
+  status: string;
+  note?: string;
+  n_tasks: number;
+  finished_count: number;
+  micro_f1: number | null;
+  macro_f1: number | null;
+  macro_area_iou: number | null;
+  all17_primary: number | null;
+  total_minutes: number | null;
 }
 
 export interface MapflowCropExample {
@@ -182,6 +199,7 @@ export interface MapflowBundle {
     };
   };
   followup_status?: string;
+  additional_runs: MapflowAdditionalRun[];
   crops: MapflowCropExample[];
   tasks: MapflowTaskRow[];
 }
@@ -225,6 +243,7 @@ export interface CausalConePreset {
   id: string;
   label: string;
   model_name: string;
+  base_node: string;
   target_node: string;
   color: string;
   headline: string;

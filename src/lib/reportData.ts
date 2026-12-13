@@ -16,10 +16,10 @@ const MEDIA_BASE_URL = "https://huggingface.co/datasets/mkotyushev/halo-eval-v3-
 
 const MODEL_COLORS: Record<string, string> = {
   bolt_think: "#1B6B4A",
-  bolt_nothink: "#2E8561",
+  bolt_nothink: "#0E7490",
   ministral_8b: "#C24D2C",
   ministral_3b: "#B5811C",
-  qwen35_9b: "#2A5C87",
+  qwen35_9b: "#71717A",
 };
 
 const pct = (v: unknown): number | null => {
@@ -189,11 +189,11 @@ export function adaptOverview(raw: any): OverviewBundle {
     },
     {
       key: "qwen35_9b",
-      name: "Qwen3.5-9B (Direct Stage-2 SMPO)",
-      shortName: "Qwen3.5-9B",
+      name: "Qwen3.5-9B* (SMPO-only, no SFT)",
+      shortName: "Qwen3.5-9B*",
       architecture: "GatedDeltaNet",
       role: "companion",
-      trackLabel: "Universality",
+      trackLabel: "SMPO-only probe",
       checkpointId: "E069-R1",
       hfRepo: "mkotyushev/qwen3.5-9b-halo-grounding-smpo-r1",
       color: MODEL_COLORS.qwen35_9b,
@@ -355,16 +355,29 @@ export function adaptMapflow(raw: any): MapflowBundle {
   };
 
   const addRuns = raw?.additional_s1_runs ?? {};
-  const followupParts = Object.entries(addRuns).map(([k, v]) => {
+  const additionalRuns = Object.entries(addRuns).map(([id, v]) => {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const x = v as any;
-    const status = x?.status ?? "in_progress";
-    const done = x?.summary?.n_tasks ?? x?.completed_tasks ?? "?";
-    const f1 =
-      typeof x?.summary?.things13_f1 === "number"
-        ? `, Things F1 ${(x.summary.things13_f1 * 100).toFixed(1)}%`
-        : "";
-    return `${k}: ${done}/17 tasks (${status}${f1})`;
+    const s = x?.summary ?? {};
+    return {
+      id,
+      run_label: x?.run_label ?? id,
+      status: x?.status ?? "in_progress",
+      note: x?.note,
+      n_tasks: Number(s.n_tasks ?? 17),
+      finished_count: Number(s.finished_count ?? 0),
+      micro_f1: typeof s.micro_f1 === "number" ? s.micro_f1 : null,
+      macro_f1: typeof s.things13_f1 === "number" ? s.things13_f1 : null,
+      macro_area_iou: typeof s.stuff4_area_iou === "number" ? s.stuff4_area_iou : null,
+      all17_primary: typeof s.all17_primary === "number" ? s.all17_primary : null,
+      total_minutes: typeof s.total_minutes === "number" ? s.total_minutes : null,
+    };
+  });
+
+  const followupParts = additionalRuns.map((x) => {
+    const f1 = x.macro_f1 != null ? `, Macro F1 ${(x.macro_f1 * 100).toFixed(1)}%` : "";
+    const micro = x.micro_f1 != null ? `, Micro F1 ${(x.micro_f1 * 100).toFixed(1)}%` : "";
+    return `${x.id}: ${x.finished_count}/${x.n_tasks} finished (${x.status}${micro}${f1})`;
   });
 
   return {
@@ -410,8 +423,9 @@ export function adaptMapflow(raw: any): MapflowBundle {
     },
     followup_status:
       followupParts.length > 0
-        ? `Additional companion model staging runs in progress: ${followupParts.join(" · ")}`
+        ? `Companion model staging passes (seed 1): ${followupParts.join(" · ")}`
         : undefined,
+    additional_runs: additionalRuns,
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     crops: (raw?.visual_examples ?? []).map((v: any) => ({
       task: v.task_id,
@@ -429,17 +443,24 @@ export function adaptMapflow(raw: any): MapflowBundle {
       ft_image: `/${String(v.ft_image).replace(/^\//, "")}`,
     })),
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    tasks: (raw?.per_task ?? []).map((t: any) => ({
-      task: t.task_id,
-      label: t.class_name,
-      type: t.type === "stuff" ? "stuff" : "thing",
-      gt_count: Number(t.gt_count ?? 0),
-      base_f1: Number(t.bolt_base?.f1_mean ?? t.bolt_base?.primary_mean ?? 0),
-      ft_f1: Number(t.bolt_e066_r2_raw?.f1_mean ?? t.bolt_e066_r2_raw?.primary_mean ?? 0),
-      base_area_iou: Number(t.bolt_base?.area_iou_mean ?? 0),
-      ft_area_iou: Number(t.bolt_e066_r2_raw?.area_iou_mean ?? 0),
-      note: t.bolt_e066_r2_retry_sensitivity?.retried_s1 ? "s1 staging retry available" : undefined,
-    })),
+    tasks: (raw?.per_task ?? []).map((t: any) => {
+      const retry = t.bolt_e066_r2_retry_sensitivity ?? t.bolt_e066_r2_raw ?? {};
+      const rawRes = t.bolt_e066_r2_raw ?? {};
+      return {
+        task: t.task_id,
+        label: t.class_name,
+        type: t.type === "stuff" ? "stuff" : "thing",
+        gt_count: Number(t.gt_count ?? 0),
+        base_f1: Number(t.bolt_base?.f1_mean ?? t.bolt_base?.primary_mean ?? 0),
+        ft_f1: Number(retry?.f1_mean ?? retry?.primary_mean ?? 0),
+        ft_f1_raw: Number(rawRes?.f1_mean ?? rawRes?.primary_mean ?? 0),
+        base_area_iou: Number(t.bolt_base?.area_iou_mean ?? 0),
+        ft_area_iou: Number(retry?.area_iou_mean ?? 0),
+        ft_area_iou_raw: Number(rawRes?.area_iou_mean ?? 0),
+        retried_s1: Boolean(retry?.retried_s1),
+        note: retry?.retried_s1 ? "s1 quirk retried" : undefined,
+      };
+    }),
   };
 }
 
@@ -493,30 +514,34 @@ export function adaptExperiments(raw: any): ExperimentsBundle {
     edges.push({ source: e.source, target: e.target, kind: e.relation ?? "model", label: e.note });
   }
 
-  const coneMeta: Record<string, { modelName: string; color: string; headline: string }> = {
+  const coneMeta: Record<string, { modelName: string; baseNode: string; color: string; headline: string }> = {
     bolt_e4b: {
       modelName: "Nemotron-3.5-Bolt-VL-E4B (E068 / E066-R2 Ep1)",
+      baseNode: "E047",
       color: MODEL_COLORS.bolt_think,
       headline:
         "3-seed All-12 +8.54 pp (64.40%), RF-ODv2 3.36% → 29.57% (37.87% SAHI), Retention +2.06 pp, 0 regressions.",
     },
     ministral_8b: {
       modelName: "Ministral-3-8B (E058 Pareto Blend)",
+      baseNode: "E001",
       color: MODEL_COLORS.ministral_8b,
       headline:
         "3-seed All-12 +8.95 pp (48.18%), Tier-1 +18.27 pp (RefCOCO +75.3 pp, COCO +41.4 pp), 0% loops.",
     },
     ministral_3b: {
       modelName: "Ministral-3-3B (E056 Pareto Blend)",
+      baseNode: "E045",
       color: MODEL_COLORS.ministral_3b,
       headline:
         "Edge 3B companion: All-12 +8.71 pp (44.61%), Tier-1 +16.16 pp, RF-ODv2 0.24% → 8.45%, Retention +0.70 pp.",
     },
     qwen35_9b: {
-      modelName: "Qwen3.5-9B (E069-R1 Direct Stage-2 SMPO)",
+      modelName: "Qwen3.5-9B* (E069-R1 SMPO-Only, No SFT)",
+      baseNode: "E003",
       color: MODEL_COLORS.qwen35_9b,
       headline:
-        "Zero-SFT R1-only VLM-SMPO on hybrid GatedDeltaNet: COCO-Det +15.61 pp (absent FP 92%→4%), 0.00% RF-ODv2 loops, Retention +0.68 pp (IFEval +3.0 pp).",
+        "SMPO-only probe (no SFT): All-12 flat (-0.05 pp), while removing RF-ODv2 loops (3.15%→0.00%), cutting dup boxes -98.7%, lifting COCO-Det +15.61 pp and Retention +0.68 pp.",
     },
   };
 
@@ -524,7 +549,7 @@ export function adaptExperiments(raw: any): ExperimentsBundle {
     ([id, val]) => {
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       const c = val as any;
-      const meta = coneMeta[id] ?? { modelName: c.label ?? id, color: "#1B6B4A", headline: "" };
+      const meta = coneMeta[id] ?? { modelName: c.label ?? id, baseNode: "E001", color: "#1B6B4A", headline: "" };
       const edgeKeys = new Set<string>();
       for (const eid of c.research_edge_ids ?? []) {
         const k = rEdgeById.get(eid);
@@ -536,8 +561,9 @@ export function adaptExperiments(raw: any): ExperimentsBundle {
       }
       return {
         id,
-        label: c.label ?? id,
+        label: id === "qwen35_9b" ? "Qwen3.5-9B*" : (c.label ?? id),
         model_name: meta.modelName,
+        base_node: meta.baseNode,
         target_node: c.focus_id ?? "",
         color: meta.color,
         headline: meta.headline,

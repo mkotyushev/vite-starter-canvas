@@ -3,6 +3,7 @@ import type { ModelOverviewEntry, OverviewBundle } from "../types/report";
 
 interface TierBarChartProps {
   data: OverviewBundle;
+  onJumpToPerBenchmark?: () => void;
 }
 
 type TierField = "tier1_perception" | "tier2_fresh_spatial" | "general_retention" | "all12_avg";
@@ -31,7 +32,7 @@ interface HoverInfo {
   y: number;
 }
 
-export function TierBarChart({ data }: TierBarChartProps) {
+export function TierBarChart({ data, onJumpToPerBenchmark }: TierBarChartProps) {
   const [viewMode, setViewMode] = useState<"universal" | "bolt_dual">("universal");
   const [hover, setHover] = useState<HoverInfo | null>(null);
 
@@ -66,9 +67,6 @@ export function TierBarChart({ data }: TierBarChartProps) {
   const groupLeft = (gi: number) =>
     pad.left + gi * (groupW + groupGap) + (gi === TIERS.length - 1 ? summaryExtraGap : 0);
 
-  const boltThink = data.models.find((m) => m.key === "bolt_think");
-  const boltNoThink = data.models.find((m) => m.key === "bolt_nothink");
-
   return (
     <figure className="rounded-md border border-border bg-card p-5">
       <div className="flex flex-col gap-3 border-b border-border/80 pb-3.5 sm:flex-row sm:items-end sm:justify-between">
@@ -88,29 +86,40 @@ export function TierBarChart({ data }: TierBarChartProps) {
           </p>
         </div>
 
-        <div className="inline-flex shrink-0 rounded border border-border bg-paper-warm p-0.5 text-xs">
-          <button
-            type="button"
-            onClick={() => setViewMode("universal")}
-            className={`rounded-sm px-2.5 py-1 font-medium transition ${
-              viewMode === "universal"
-                ? "bg-card text-foreground shadow-2xs"
-                : "text-muted-foreground hover:text-foreground"
-            }`}
-          >
-            4 Models (Universal)
-          </button>
-          <button
-            type="button"
-            onClick={() => setViewMode("bolt_dual")}
-            className={`rounded-sm px-2.5 py-1 font-medium transition ${
-              viewMode === "bolt_dual"
-                ? "bg-card text-foreground shadow-2xs"
-                : "text-muted-foreground hover:text-foreground"
-            }`}
-          >
-            Bolt Dual-Mode
-          </button>
+        <div className="flex flex-wrap items-center gap-2 shrink-0">
+          {onJumpToPerBenchmark && (
+            <button
+              type="button"
+              onClick={onJumpToPerBenchmark}
+              className="rounded border border-bolt/35 bg-bolt/8 px-2.5 py-1.5 font-mono text-[11px] font-medium text-bolt transition hover:bg-bolt/15"
+            >
+              Per-benchmark plot →
+            </button>
+          )}
+          <div className="inline-flex rounded border border-border bg-paper-warm p-0.5 text-xs">
+            <button
+              type="button"
+              onClick={() => setViewMode("universal")}
+              className={`rounded-sm px-2.5 py-1 font-medium transition ${
+                viewMode === "universal"
+                  ? "bg-card text-foreground shadow-2xs"
+                  : "text-muted-foreground hover:text-foreground"
+              }`}
+            >
+              4 Models (Universal)
+            </button>
+            <button
+              type="button"
+              onClick={() => setViewMode("bolt_dual")}
+              className={`rounded-sm px-2.5 py-1 font-medium transition ${
+                viewMode === "bolt_dual"
+                  ? "bg-card text-foreground shadow-2xs"
+                  : "text-muted-foreground hover:text-foreground"
+              }`}
+            >
+              Bolt Dual-Mode
+            </button>
+          </div>
         </div>
       </div>
 
@@ -128,8 +137,8 @@ export function TierBarChart({ data }: TierBarChartProps) {
               </span>
               <span className="font-mono text-[10px] text-muted-foreground">
                 {m.role === "flagship"
-                  ? `(${m.trackLabel}, ${m.seeds}s)`
-                  : `(${m.architecture}, ${m.seeds}s)`}
+                  ? `(${m.trackLabel}, ${m.seeds} ${m.seeds === 1 ? "seed" : "seeds"})`
+                  : `(${m.architecture}, ${m.seeds} ${m.seeds === 1 ? "seed" : "seeds"})`}
               </span>
             </div>
           ))}
@@ -348,7 +357,13 @@ export function TierBarChart({ data }: TierBarChartProps) {
                             className="font-mono text-[9.5px] font-semibold"
                           >
                             {delta != null
-                              ? `${delta >= 0 ? "+" : ""}${delta.toFixed(1)}`
+                              ? (() => {
+                                  const s1 = `${delta >= 0 ? "+" : ""}${delta.toFixed(1)}`;
+                                  if (s1 === "-0.0" || (s1 === "+0.0" && Math.abs(delta) >= 0.01)) {
+                                    return `${delta >= 0 ? "+" : ""}${delta.toFixed(2)}`;
+                                  }
+                                  return s1;
+                                })()
                               : ""}
                           </text>
                           <text
@@ -421,7 +436,9 @@ export function TierBarChart({ data }: TierBarChartProps) {
           >
             <div className="flex items-center justify-between gap-2">
               <span className="font-semibold text-foreground">{hover.model.name}</span>
-              <span className="font-mono text-[10px] text-muted-foreground">{hover.model.seeds}s</span>
+              <span className="font-mono text-[10px] text-muted-foreground">
+                {hover.model.seeds} {hover.model.seeds === 1 ? "seed" : "seeds"}
+              </span>
             </div>
             <div className="mt-0.5 text-[11px] text-muted-foreground">{hover.tierLabel}</div>
             <div className="mt-2 grid grid-cols-3 gap-1.5 border-t border-border/70 pt-1.5 font-mono text-[11px]">
@@ -457,26 +474,30 @@ export function TierBarChart({ data }: TierBarChartProps) {
         )}
       </div>
 
-      {/* Compact single-line callout strip for Bolt SAHI + NoThink */}
-      {boltThink?.sahi && (
-        <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-border/80 pt-2.5 text-[11.5px] text-muted-foreground">
-          <div>
-            <span className="font-semibold text-foreground">Nemotron-Bolt RF-ODv2 Dense OD:</span>{" "}
-            <span className="font-mono text-foreground">3.36% → 29.57%</span> single-pass (0.00% loops),{" "}
-            <span className="font-mono font-semibold text-bolt">
-              {boltThink.sahi.rf_odv2_best?.toFixed(2)}%
-            </span>{" "}
-            Think /{" "}
-            <span className="font-mono font-semibold text-bolt">
-              {boltNoThink?.sahi?.rf_odv2_best?.toFixed(2) ?? "38.45"}%
-            </span>{" "}
-            NoThink with 3×3@560 SAHI tiling.
-          </div>
-          <div className="font-mono text-[10.5px]">
-            Bolt Think: 11/12 wins, 1 tie, 0 regressions
-          </div>
-        </div>
-      )}
+      {/* Footnote: honest Qwen3.5-9B* SMPO-only framing + Per-benchmark link */}
+      <div className="mt-3 flex flex-col gap-2 border-t border-border/80 pt-2.5 text-[11.5px] leading-relaxed text-muted-foreground sm:flex-row sm:items-start sm:justify-between">
+        <p className="max-w-4xl">
+          <span className="font-semibold text-foreground">* Qwen3.5-9B (gray):</span> ran{" "}
+          <span className="font-medium text-foreground">Stage-2 Round-1 SMPO only</span> (no Stage-1 SFT, no
+          Round-2 recall-deficit SMPO). RL-only did not lift aggregate All-12 (
+          <span className="font-mono">69.53% → 69.48%, -0.05 pp</span>), showing that preference tuning alone
+          does not automatically raise composite accuracy on an already-strong VLM. Its gains are second-order
+          calibration effects: RF-ODv2 loop collapse drops{" "}
+          <span className="font-mono">3.15% → 0.00%</span>, duplicate boxes fall{" "}
+          <span className="font-mono">-98.7%</span>, COCO absent-class false positives drop{" "}
+          <span className="font-mono">92.0% → 4.0%</span> (<span className="font-mono">+15.61 pp</span>{" "}
+          COCO-Det F1@50), and General Retention rises <span className="font-mono">+0.68 pp</span>.
+        </p>
+        {onJumpToPerBenchmark && (
+          <button
+            type="button"
+            onClick={onJumpToPerBenchmark}
+            className="shrink-0 font-mono text-[11px] font-medium text-bolt underline underline-offset-4 hover:opacity-80"
+          >
+            Per-benchmark plot →
+          </button>
+        )}
+      </div>
     </figure>
   );
 }

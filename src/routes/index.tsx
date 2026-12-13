@@ -9,6 +9,7 @@ import optMistralMd from "../content/opt-mistral.md?raw";
 import complianceMd from "../content/compliance.md?raw";
 
 import { MarkdownBlock } from "../components/MarkdownBlock";
+import { MethodologyView } from "../components/MethodologyView";
 import { TierBarChart } from "../components/TierBarChart";
 import { DatasetDeepDive } from "../components/DatasetDeepDive";
 import { MapflowSection } from "../components/MapflowSection";
@@ -85,15 +86,35 @@ function ResearchMonographPage() {
     }
   };
 
-  const selectFtSubTab = (next: FtSubTab) => {
+  const selectFtSubTab = (next: FtSubTab, hash?: string) => {
     setFtSubTab(next);
     if (typeof window !== "undefined") {
       const url = new URL(window.location.href);
       url.searchParams.set("tab", "ft-nemotron");
       url.searchParams.set("sub", next);
+      url.hash = hash ?? "";
       window.history.replaceState({}, "", url.toString());
+      if (hash) {
+        const targetId = hash.replace(/^#/, "");
+        window.setTimeout(() => {
+          const el = document.getElementById(targetId);
+          if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+        }, 120);
+      }
     }
   };
+
+  // Smooth-scroll to initial URL hash (e.g., ?tab=ft-nemotron&sub=evals#per-benchmark-plot) once bundles mount
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const hash = window.location.hash.replace(/^#/, "");
+    if (!hash) return;
+    const timer = window.setTimeout(() => {
+      const el = document.getElementById(hash);
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 150);
+    return () => window.clearTimeout(timer);
+  }, [ftSubTab, overview, mapflow, experiments]);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -334,7 +355,10 @@ function ResearchMonographPage() {
 
                 {/* Signature Figure 1: Solid Base + Dashed Recipe Gain Bar Plot */}
                 {overview ? (
-                  <TierBarChart data={overview} />
+                  <TierBarChart
+                    data={overview}
+                    onJumpToPerBenchmark={() => selectFtSubTab("evals", "#per-benchmark-plot")}
+                  />
                 ) : (
                   <div className="rounded-md border border-border bg-card p-10 text-center font-mono text-xs text-muted-foreground">
                     Loading benchmark summary…
@@ -354,29 +378,32 @@ function ResearchMonographPage() {
                     </button>
                     <button
                       type="button"
-                      onClick={() => selectFtSubTab("evals")}
+                      onClick={() => selectFtSubTab("evals", "#per-benchmark-plot")}
                       className="rounded border border-bolt/40 bg-bolt/8 px-3 py-1.5 font-medium text-bolt hover:bg-bolt/15"
                     >
-                      Explore Dataset Deep-Dive &amp; Mapflow →
+                      Per-benchmark plot &amp; Table 1 →
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => selectFtSubTab("evals", "#dataset-deep-dive")}
+                      className="rounded border border-border bg-paper-warm px-3 py-1.5 font-medium text-foreground hover:bg-accent"
+                    >
+                      Dataset Deep-Dive &amp; Mapflow →
                     </button>
                     <button
                       type="button"
                       onClick={() => selectFtSubTab("experiments")}
                       className="rounded border border-border bg-paper-warm px-3 py-1.5 font-medium text-foreground hover:bg-accent"
                     >
-                      Trace 69 experiments &amp; causal cones →
+                      Trace 68 experiments &amp; causal cones →
                     </button>
                   </div>
                 </section>
               </div>
             )}
 
-            {/* Level-2 Tab 2: Detailed Methodology */}
-            {ftSubTab === "methodology" && (
-              <section className="rounded-md border border-border bg-card p-6 sm:p-8">
-                <MarkdownBlock content={ftMethodologyMd} />
-              </section>
-            )}
+            {/* Level-2 Tab 2: Detailed Methodology (Hidable ToC Sidebar + Paragraph Permalinks) */}
+            {ftSubTab === "methodology" && <MethodologyView markdown={ftMethodologyMd} />}
 
             {/* Level-2 Tab 3: Evals & Dataset Deep-Dive + Mapflow */}
             {ftSubTab === "evals" && (

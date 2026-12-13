@@ -1,7 +1,8 @@
 import { useMemo, useState } from "react";
 import { ArrowUpDown, Search } from "lucide-react";
+import ftExperimentsIntroMd from "../content/ft-experiments-intro.md?raw";
 import { MarkdownBlock } from "./MarkdownBlock";
-import type { ExperimentNode, ExperimentsBundle } from "../types/report";
+import type { CausalConePreset, ExperimentNode, ExperimentsBundle } from "../types/report";
 
 interface ExperimentsSectionProps {
   markdown: string;
@@ -19,7 +20,7 @@ const VERDICT_STYLE: Record<string, string> = {
 };
 
 export function ExperimentsSection({ markdown, data }: ExperimentsSectionProps) {
-  // Default to flagship Bolt causal cone in compact mode so target node is immediately visible
+  // Default to flagship Bolt causal cone in compact mode so Base + Final nodes are immediately visible
   const [activeConeId, setActiveConeId] = useState<string>(data.cones[0]?.id ?? "all");
   const [compactCone, setCompactCone] = useState<boolean>(true);
   const [selectedNodeId, setSelectedNodeId] = useState<string | null>(
@@ -36,6 +37,17 @@ export function ExperimentsSection({ markdown, data }: ExperimentsSectionProps) 
     [data.cones, activeConeId],
   );
 
+  // Maps from nodeId -> cone when a node is a model's Base or Final checkpoint (used in Show All + cone views)
+  const { baseByNodeId, targetByNodeId } = useMemo(() => {
+    const baseMap = new Map<string, CausalConePreset>();
+    const targetMap = new Map<string, CausalConePreset>();
+    for (const c of data.cones) {
+      if (c.base_node) baseMap.set(c.base_node, c);
+      if (c.target_node) targetMap.set(c.target_node, c);
+    }
+    return { baseByNodeId: baseMap, targetByNodeId: targetMap };
+  }, [data.cones]);
+
   const coneNodeSet = useMemo(
     () => (activeCone ? new Set(activeCone.node_ids) : null),
     [activeCone],
@@ -47,12 +59,12 @@ export function ExperimentsSection({ markdown, data }: ExperimentsSectionProps) 
 
   // Deterministic horizontal swimlane layout by direction (D01..D07)
   const layout = useMemo(() => {
-    const laneHeight = 82;
+    const laneHeight = 90;
     const padLeft = 175;
-    const nodeW = 112;
-    const nodeH = 44;
+    const nodeW = 118;
+    const nodeH = 46;
     const colGap = 20;
-    const topPad = 20;
+    const topPad = 24;
 
     const filterToCone = compactCone && coneNodeSet != null;
     const visibleNodes = filterToCone
@@ -88,7 +100,7 @@ export function ExperimentsSection({ markdown, data }: ExperimentsSectionProps) 
 
       list.forEach((node, colIdx) => {
         const x = padLeft + colIdx * (nodeW + colGap);
-        positions.set(node.id, { x, y: y + 18, node });
+        positions.set(node.id, { x, y: y + 24, node });
       });
     });
 
@@ -135,14 +147,19 @@ export function ExperimentsSection({ markdown, data }: ExperimentsSectionProps) 
   };
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-6">
+      {/* Compact Guide Block matching Evals & Deep-Dive style */}
+      <aside className="rounded-md border border-border bg-paper-warm/75 px-5 py-3.5">
+        <MarkdownBlock content={ftExperimentsIntroMd} className="!text-[0.87rem] [&>p]:!my-0" />
+      </aside>
+
       {/* Editable narrative overview */}
-      <section className="rounded-md border border-border bg-card p-6 sm:p-8">
+      <section id="experiments-narrative" className="scroll-mt-6 rounded-md border border-border bg-card p-6 sm:p-8">
         <MarkdownBlock content={markdown} />
       </section>
 
       {/* Interactive Experiments Graph with 4 Causal Cone Presets */}
-      <section className="rounded-md border border-border bg-card p-5">
+      <section id="experiments-graph" className="scroll-mt-6 rounded-md border border-border bg-card p-5">
         <div className="flex flex-col gap-3 border-b border-border/80 pb-3.5">
           <div className="flex flex-wrap items-end justify-between gap-2">
             <div>
@@ -151,7 +168,7 @@ export function ExperimentsSection({ markdown, data }: ExperimentsSectionProps) 
                 Directions)
               </div>
               <h2 className="mt-0.5 font-serif text-xl font-medium text-foreground">
-                Highlight causal cone for each final model
+                Highlight causal cone for each final model (Base &amp; Final highlighted)
               </h2>
             </div>
             <div className="font-mono text-[11px] text-muted-foreground">
@@ -218,15 +235,42 @@ export function ExperimentsSection({ markdown, data }: ExperimentsSectionProps) 
             )}
           </div>
 
-          {activeCone && (
+          {activeCone ? (
             <div className="flex flex-wrap items-center justify-between gap-2 rounded border border-border/80 bg-paper-warm/80 px-3 py-2 text-xs">
               <div>
                 <span className="font-semibold text-foreground">{activeCone.model_name}:</span>{" "}
                 <span className="text-muted-foreground">{activeCone.headline}</span>
               </div>
-              <span className="font-mono text-[11px]" style={{ color: activeCone.color }}>
-                Target: {activeCone.target_node}
+              <span className="font-mono text-[11px] font-semibold" style={{ color: activeCone.color }}>
+                Base: {activeCone.base_node} → Final: {activeCone.target_node}
               </span>
+            </div>
+          ) : (
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded border border-border/80 bg-paper-warm/80 px-3 py-2 text-[11px]">
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono">
+                {data.cones.map((c) => (
+                  <span key={c.id} className="inline-flex items-center gap-1.5">
+                    <span
+                      className="inline-block h-2.5 w-2.5 rounded-[2px]"
+                      style={{ backgroundColor: c.color }}
+                    />
+                    <span className="font-medium text-foreground">{c.label}:</span>
+                    <span style={{ color: c.color }}>
+                      {c.base_node} → {c.target_node}
+                    </span>
+                  </span>
+                ))}
+              </div>
+              <div className="flex items-center gap-3 font-mono text-[10.5px] text-muted-foreground">
+                <span className="inline-flex items-center gap-1">
+                  <span className="inline-block h-2.5 w-4 rounded-[2px] border border-dashed border-foreground" />
+                  BASE
+                </span>
+                <span className="inline-flex items-center gap-1">
+                  <span className="inline-block h-2.5 w-4 rounded-[2px] border-2 border-foreground bg-foreground/15" />
+                  FINAL
+                </span>
+              </div>
             </div>
           )}
         </div>
@@ -260,21 +304,21 @@ export function ExperimentsSection({ markdown, data }: ExperimentsSectionProps) 
                 />
                 <text
                   x={14}
-                  y={lane.y + 30}
+                  y={lane.y + 34}
                   className="fill-foreground font-mono text-[11px] font-semibold"
                 >
                   {lane.id}
                 </text>
                 <text
                   x={14}
-                  y={lane.y + 46}
+                  y={lane.y + 50}
                   className="fill-muted-foreground font-sans text-[10.5px]"
                 >
                   {lane.title.length > 24 ? `${lane.title.slice(0, 24)}…` : lane.title}
                 </text>
                 <text
                   x={14}
-                  y={lane.y + 62}
+                  y={lane.y + 66}
                   className="fill-muted-foreground font-mono text-[9.5px]"
                 >
                   {lane.count} exp · ${lane.spend.toFixed(0)}
@@ -304,10 +348,10 @@ export function ExperimentsSection({ markdown, data }: ExperimentsSectionProps) 
                   key={`${edgeKey}-${idx}`}
                   d={path}
                   fill="none"
-                  stroke={inCone ? (activeCone?.color ?? "#4A4842") : "#BDB8AC"}
+                  stroke={inCone ? (activeCone?.color ?? "#6D6A63") : "#BDB8AC"}
                   strokeWidth={inCone ? (crossLane ? 1.8 : 1.5) : 0.9}
                   strokeDasharray={crossLane ? "4 3" : undefined}
-                  strokeOpacity={inCone ? 0.85 : 0.22}
+                  strokeOpacity={inCone ? (activeCone ? 0.85 : 0.45) : 0.22}
                 />
               );
             })}
@@ -315,15 +359,40 @@ export function ExperimentsSection({ markdown, data }: ExperimentsSectionProps) 
             {/* Nodes */}
             {Array.from(layout.positions.values()).map(({ x, y, node }) => {
               const inCone = !coneNodeSet || coneNodeSet.has(node.id);
-              const isTarget = activeCone?.target_node === node.id;
               const isSelected = selectedNodeId === node.id;
-              const strokeColor = isTarget
-                ? activeCone.color
+
+              // Determine whether this node is a highlighted BASE or FINAL endpoint
+              const showAllMode = !activeCone;
+              const targetCone = showAllMode
+                ? targetByNodeId.get(node.id)
+                : activeCone.target_node === node.id
+                  ? activeCone
+                  : undefined;
+              const baseCone = showAllMode
+                ? baseByNodeId.get(node.id)
+                : activeCone.base_node === node.id
+                  ? activeCone
+                  : undefined;
+
+              const isFinal = Boolean(targetCone);
+              const isBase = Boolean(baseCone);
+              const endpointColor = targetCone?.color ?? baseCone?.color;
+
+              const strokeColor = endpointColor
+                ? endpointColor
                 : isSelected
                   ? "#1A1917"
                   : inCone
-                    ? (activeCone?.color ?? "#5A5852")
+                    ? (activeCone?.color ?? "#8C887F")
                     : "#D3CEC2";
+
+              const fillColor = isFinal
+                ? `${endpointColor}24`
+                : isBase
+                  ? `${endpointColor}14`
+                  : "#FFFFFF";
+
+              const strokeW = isFinal ? 2.4 : isBase ? 2.0 : isSelected ? 2 : 1.1;
 
               return (
                 <g
@@ -338,13 +407,41 @@ export function ExperimentsSection({ markdown, data }: ExperimentsSectionProps) 
                     width={layout.nodeW}
                     height={layout.nodeH}
                     rx={4}
-                    fill={isTarget ? `${activeCone.color}18` : "#FFFFFF"}
+                    fill={fillColor}
                     stroke={strokeColor}
-                    strokeWidth={isTarget || isSelected ? 2 : 1.1}
+                    strokeWidth={strokeW}
+                    strokeDasharray={isBase && !isFinal ? "4.5 2.5" : undefined}
                   />
+
+                  {/* Crisp perched BASE / FINAL pill badge */}
+                  {(isFinal || isBase) && endpointColor && (
+                    <g>
+                      <rect
+                        x={x + 6}
+                        y={y - 8}
+                        width={isFinal ? 38 : 34}
+                        height={13}
+                        rx={3}
+                        fill={isFinal ? endpointColor : "#FAF8F3"}
+                        stroke={endpointColor}
+                        strokeWidth={1.1}
+                      />
+                      <text
+                        x={x + 6 + (isFinal ? 19 : 17)}
+                        y={y + 1.5}
+                        textAnchor="middle"
+                        fill={isFinal ? "#FFFFFF" : endpointColor}
+                        className="font-mono text-[8px] font-bold tracking-wide"
+                      >
+                        {isFinal ? "FINAL" : "BASE"}
+                      </text>
+                    </g>
+                  )}
+
                   <text
                     x={x + 8}
-                    y={y + 16}
+                    y={y + 18}
+                    fill={endpointColor ? "#181715" : undefined}
                     className="fill-foreground font-mono text-[10.5px] font-semibold"
                   >
                     {node.id}
@@ -352,9 +449,9 @@ export function ExperimentsSection({ markdown, data }: ExperimentsSectionProps) 
                   {node.rf_odv2 != null && (
                     <text
                       x={x + layout.nodeW - 7}
-                      y={y + 16}
+                      y={y + 18}
                       textAnchor="end"
-                      fill={isTarget ? activeCone.color : "#4A4842"}
+                      fill={endpointColor ?? "#4A4842"}
                       className="font-mono text-[9.5px] font-semibold"
                     >
                       RF {node.rf_odv2.toFixed(1)}
@@ -362,10 +459,10 @@ export function ExperimentsSection({ markdown, data }: ExperimentsSectionProps) 
                   )}
                   <text
                     x={x + 8}
-                    y={y + 32}
+                    y={y + 34}
                     className="fill-muted-foreground font-sans text-[9.5px]"
                   >
-                    {(node.short_title || node.title).slice(0, 17)}
+                    {(node.short_title || node.title).slice(0, 18)}
                   </text>
                 </g>
               );
@@ -414,7 +511,7 @@ export function ExperimentsSection({ markdown, data }: ExperimentsSectionProps) 
       </section>
 
       {/* Flat Sortable & Filterable Experiments Table */}
-      <section className="rounded-md border border-border bg-card p-5">
+      <section id="experiments-table" className="scroll-mt-6 rounded-md border border-border bg-card p-5">
         <div className="flex flex-col gap-3 border-b border-border/80 pb-3.5 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <div className="font-mono text-[11px] tracking-wider text-muted-foreground uppercase">

@@ -9,7 +9,7 @@ Every training example in `mkotyushev/halo-bolt-grounding-100k-v2-dual` comes fr
 | HuggingFaceM4/FineVision | 15,500 | GUI grounding (`GroundUI`), TallyQA counting, SpatialSense yes/no, ScienceQA and A-OKVQA MCQ, CoSyn tables/diagrams/charts, olmOCR |
 | DocLayNet-v1.2 train | 12,000 | Document layout localization (multi-class, single-class, negative abstention) |
 | UltraChat-200k `train_sft` | 5,000 | Open text instruction retention (zero images) |
-| Bolt-E4B self-thought anchor (Bolt dual split) | 2,500 | 800 VQA and 1,700 UltraChat text traces generated locally by base Bolt-E4B to keep `<|think|>` active during zero-trace spatial SFT |
+| Bolt-E4B self-thought anchor (Bolt dual split) | 2,500 | 800 VQA and 1,700 UltraChat text traces generated locally by base Bolt-E4B to keep `<\|think\|>` active during zero-trace spatial SFT |
 
 ### Zero-leak audit
 
