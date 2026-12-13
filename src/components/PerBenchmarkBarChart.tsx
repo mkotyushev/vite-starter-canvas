@@ -88,8 +88,8 @@ export function PerBenchmarkBarChart({ overview, onSelectTask }: PerBenchmarkBar
       {
         id: "rf_odv2_local_sahi",
         taskId: "rf_odv2_local_sahi",
-        label: "RF-SAHI*",
-        fullLabel: "RF-ODv2 SAHI* (mAP@50, dynamic 3×3@560 tiling · excluded from averages)",
+        label: "RF-SAHI**",
+        fullLabel: "RF-ODv2 SAHI** (mAP@50, dynamic 3×3@560 tiling · excluded from averages)",
         tierGroup: "tier2",
         isSecondaryDiagnostic: true,
         getValues: (m) => ({
@@ -100,7 +100,7 @@ export function PerBenchmarkBarChart({ overview, onSelectTask }: PerBenchmarkBar
       {
         id: "avg_tier2",
         label: "Tier-2 Avg",
-        fullLabel: "Tier-2 Fresh Spatial Average (3 core tasks; SAHI* excluded)",
+        fullLabel: "Tier-2 Fresh Spatial Average (3 core tasks; SAHI** excluded)",
         tierGroup: "tier2",
         isAverage: true,
         getValues: (m) => ({
@@ -123,7 +123,7 @@ export function PerBenchmarkBarChart({ overview, onSelectTask }: PerBenchmarkBar
       {
         id: "avg_all12",
         label: "All-12 Avg",
-        fullLabel: "All-12 Macro Average (SAHI* excluded)",
+        fullLabel: "All-12 Macro Average (SAHI** excluded)",
         tierGroup: "summary",
         isAverage: true,
         isGrandSummary: true,
@@ -169,7 +169,7 @@ export function PerBenchmarkBarChart({ overview, onSelectTask }: PerBenchmarkBar
 
   const tierSpans = [
     { label: "Tier-1 Perception", start: 0, end: 5 },
-    { label: "Tier-2 Fresh Spatial (+ SAHI*)", start: 6, end: 10 },
+    { label: "Tier-2 Fresh Spatial (+ SAHI**)", start: 6, end: 10 },
     { label: "General Retention", start: 11, end: 15 },
     { label: "Macro", start: 16, end: 16 },
   ];
@@ -540,15 +540,22 @@ export function PerBenchmarkBarChart({ overview, onSelectTask }: PerBenchmarkBar
         )}
       </div>
 
-      <p className="mt-1.5 text-[11px] leading-relaxed text-muted-foreground">
-        Hover any bar for exact Base → Recipe scores, or click any task column to jump directly to its item-level
-        predictions in the Dataset Deep-Dive below.{" "}
-        <span className="font-mono font-medium text-foreground">* RF-ODv2 SAHI</span> (muted bars beside RF-ODv2)
-        runs inference-time dynamic tiled resolution (<span className="font-mono">3×3@560</span> crops + global
-        pass + WBF fusion, seed 42 on Nemotron-Bolt) and is a secondary diagnostic not scored in the Tier-2 or
-        All-12 averages. <span className="font-medium text-foreground">* Qwen3.5-9B (gray)</span> ran Stage-2
-        Round-1 SMPO only (no Stage-1 SFT).
-      </p>
+      <div className="mt-1.5 space-y-1 text-[11px] leading-relaxed text-muted-foreground">
+        <p>
+          Hover any bar for exact Base → Recipe scores, or click any task column to jump directly to its item-level
+          predictions in the Dataset Deep-Dive below.
+        </p>
+        <p>
+          <span className="font-medium text-foreground">* Qwen3.5-9B (gray):</span> ran Stage-2 Round-1 SMPO only
+          (no Stage-1 SFT).
+        </p>
+        <p>
+          <span className="font-mono font-medium text-foreground">** RF-ODv2 SAHI:</span> (muted bars beside
+          RF-ODv2) runs inference-time dynamic tiled resolution (<span className="font-mono">3×3@560</span> crops +
+          global pass + WBF fusion, seed 42 on Nemotron-Bolt) and is a secondary diagnostic not scored in the Tier-2
+          or All-12 averages.
+        </p>
+      </div>
     </div>
   );
 }

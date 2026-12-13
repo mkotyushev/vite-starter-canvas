@@ -34,7 +34,7 @@ const TASK_TABS: Array<{ id: string; label: string; tier: string; secondary?: bo
   { id: "realworldqa", label: "RealWorldQA", tier: "Retention" },
   { id: "mmlu_pro", label: "MMLU-Pro", tier: "Retention" },
   { id: "ifeval", label: "IFEval", tier: "Retention" },
-  { id: "rf_odv2_local_sahi", label: "RF-ODv2 SAHI*", tier: "SAHI", secondary: true },
+  { id: "rf_odv2_local_sahi", label: "RF-ODv2 SAHI**", tier: "SAHI", secondary: true },
 ];
 
 const MODEL_PAIRS: Array<{
@@ -727,13 +727,13 @@ export function DatasetDeepDive({ overview }: DatasetDeepDiveProps) {
                         }`}
                       >
                         <td className="px-2.5 py-1.5 font-sans italic text-foreground/80">
-                          RF-ODv2 SAHI*{" "}
+                          RF-ODv2 SAHI**{" "}
                           <span className="font-mono text-[10px] not-italic text-muted-foreground">
                             (mAP@50, 3×3@560)
                           </span>
                         </td>
                         <td className="px-2 py-1.5 font-mono text-[10px] italic text-muted-foreground uppercase">
-                          SAHI*
+                          SAHI**
                         </td>
                         {primaryModels.map((m) => (
                           <AlignedScoreCells
@@ -790,15 +790,21 @@ export function DatasetDeepDive({ overview }: DatasetDeepDiveProps) {
             </tbody>
           </table>
         </div>
-          <p className="mt-2.5 text-[11px] leading-relaxed text-muted-foreground">
-            Click any benchmark row above to load its item-level predictions in the Dataset Deep-Dive inspector below.{" "}
-            <span className="font-mono font-medium text-foreground">* RF-ODv2 SAHI</span> uses inference-time dynamic
-            tiled resolution (<span className="font-mono">3×3@560</span> crops + global pass + WBF fusion, seed 42 on
-            Nemotron-Bolt; <span className="font-mono">38.45%</span> in NoThink) and is a secondary diagnostic not
-            scored in the Tier-2 or All-12 averages.{" "}
-            <span className="font-medium text-foreground">* Qwen3.5-9B</span> ran Stage-2 Round-1 SMPO only (no
-            Stage-1 SFT).
-          </p>
+          <div className="mt-2.5 space-y-1 text-[11px] leading-relaxed text-muted-foreground">
+            <p>
+              Click any benchmark row above to load its item-level predictions in the Dataset Deep-Dive inspector below.
+            </p>
+            <p>
+              <span className="font-medium text-foreground">* Qwen3.5-9B:</span> ran Stage-2 Round-1 SMPO only (no
+              Stage-1 SFT).
+            </p>
+            <p>
+              <span className="font-mono font-medium text-foreground">** RF-ODv2 SAHI:</span> uses inference-time dynamic
+              tiled resolution (<span className="font-mono">3×3@560</span> crops + global pass + WBF fusion, seed 42 on
+              Nemotron-Bolt; <span className="font-mono">38.45%</span> in NoThink) and is a secondary diagnostic not
+              scored in the Tier-2 or All-12 averages.
+            </p>
+          </div>
         </div>
 
         {/* Concise 4-point results discussion directly below Table 1 */}
@@ -875,11 +881,17 @@ export function DatasetDeepDive({ overview }: DatasetDeepDiveProps) {
                 </button>
               ))}
             </div>
-            <p className="mt-1.5 text-[11px] text-muted-foreground">
-              <span className="font-mono font-medium text-foreground">* RF-ODv2 SAHI</span> runs inference-time
-              dynamic tiled resolution (<span className="font-mono">3×3@560</span> crops + global pass + WBF
-              fusion) and is a secondary diagnostic not scored in the 12-task Eval v3 composite.
-            </p>
+            <div className="mt-1.5 space-y-0.5 text-[11px] text-muted-foreground">
+              <p>
+                <span className="font-medium text-foreground">* Qwen3.5-9B:</span> ran Stage-2 Round-1 SMPO only (no
+                Stage-1 SFT).
+              </p>
+              <p>
+                <span className="font-mono font-medium text-foreground">** RF-ODv2 SAHI:</span> runs inference-time
+                dynamic tiled resolution (<span className="font-mono">3×3@560</span> crops + global pass + WBF
+                fusion) and is a secondary diagnostic not scored in the 12-task Eval v3 composite.
+              </p>
+            </div>
           </div>
 
           {/* Filter controls: Mode: All items default */}

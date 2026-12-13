@@ -37,7 +37,7 @@ In `halo/model_loading/vlm_memory.py`, we added bit-exact chunked fused VLM line
 
 Stage-1 SFT raises recall sharply yet introduces dense JSON repetition loops: `7.1%` loops and `38.3%` duplicate boxes on RF-ODv2 for Bolt SFT, and `7.9%` loops on Ministral-3B. In Stage 2 (`scripts/before_training/build_vlm_rlvr_pairs.py`), we mine on-policy rollouts on stratified training scenes and score each rollout with a deterministic geometric verifier. The reward combines Hungarian IoU@50/75, presence precision, recall-deficit weighting, and ZLIB plus duplicate-box loop penalties. Two rounds of stock Halo VLM-SMPO (`r=32`, composed analytically into an `r=128` adapter) drive repetition loops and duplicate boxes to `0.00%` on RF-ODv2 across Bolt-E4B, Ministral-3-8B, and Ministral-3-3B while improving mAP@50 and General Retention.
 
-## Evaluation suite and why three versions exist
+## Evaluation suite
 
 We evaluate every checkpoint across 12 core tasks, totaling `2,747` items per seed, grouped into three tiers:
 
@@ -47,11 +47,27 @@ We evaluate every checkpoint across 12 core tasks, totaling `2,747` items per se
 | Tier-2 Fresh Spatial (3) | `BEHAVIOR-Ground`, `BEHAVIOR-VQA`, `rf-odv2-local` | `acc@50`, accuracy, `mAP@50` (127 fresh 2026 images, 8,508 boxes, 94 classes, 8 domains) |
 | General Retention (4) | `MMMU`, `RealWorldQA`, `MMLU-Pro`, `IFEval` | Accuracy and prompt-strict instruction following |
 
+### Why three versions exist
+
 The harness evolved across three versions to fix measurement blind spots discovered during iteration.
 
 - **Eval v1:** 11 tasks on seed 42 with a 1024px image clamp. It scored absent-class false positives outside COCO-Det F1 and lacked a fresh out-of-distribution dense detection set.
 - **Eval v2:** Folded `absent_fp_boxes` into `COCO-Det` F1/AP, added IoU@75 and convention-swap diagnostics (`E008`), and introduced our curated `rf-odv2-local` benchmark plus a 35-degree rotated control split (`E011`).
 - **Eval v3:** Removed the 1024px and 1540px downscaling clamps so each VLM uses native preprocessing, added 3-seed stratified evaluation across seeds `42, 43, 44`, and added equalized `3x3@560` SAHI tiling (`rf_odv2_local_sahi`, `coco_det_sahi`) as secondary dense tasks.
+
+### Visual encoding pipelines and cross-family comparability
+
+The three evaluated VLM families convert raw images into visual tokens through distinct vision encoders, patch strides, and spatial layout schemes:
+
+| Model family | Vision tower | Patch × merge (stride) | Native resolution & token budget in Eval v3 | Spatial layout to LM |
+|---|---|---|---|---|
+| **Nemotron-3.5-Bolt-E4B** | `gemma4_vision` (16L, d=768) | `16×16` + `3×3` pool (`48 px/tok`) | Discrete aspect-preserving soft-token buckets `{280, 560, 1120}` (`280` stock; `[280, 1120]` unlocked) | Flat 1D `<\|image\|>` stream without row breaks |
+| **Ministral-3-8B / 3B** | `pixtral` (24L, d=1024) | `14×14` + `2×2` merge (`28 px/tok`) | Aspect-preserving resize capped at `1,540 px` longest edge (up to `3,025` tokens square) | 2D patch grid with `[IMG_BREAK]` row tokens and 2D RoPE |
+| **Qwen3.5-9B** | `qwen3_5` ViT (27L, d=1152) | `16×16` + `2×2` merge (`32 px/tok`) | Dynamic native resolution capped at `2.56M px²` (`~2,500` tokens) for single-GPU VRAM safety | 2D patch grid addressed via `image_grid_thw` M-RoPE |
+
+Despite these encoder differences, Eval v3 keeps cross-family comparisons direct. The harness turns off external downscaling (`max_image_side=0`) and feeds identical raw RGB images, stratified item splits, system prompts, and normalized `[0, 1000]` `[x1, y1, x2, y2]` box targets to every model. Normalized coordinates decouple localization accuracy from each encoder's internal patch stride and resized pixel dimensions.
+
+Letting every model run inside its native preprocessor also avoids breaking pretrained positional calibration, such as clamping Pixtral below `1540 px` or pushing Gemma-4 off its discrete buckets. Every headline number is a paired `Base → Recipe` delta measured under the same processor geometry on both sides, so encoder capacity cancels out when judging recipe transfer. On the secondary `RF-ODv2 SAHI**` diagnostic, `scripts/eval/sahi_tiling.py` equalizes all three families to `~560` visual tokens per overlapping crop (`560` soft tokens for Bolt, `560 × 28²` pixels for Pixtral, `560 × 32²` pixels for Qwen) for a token-matched dense detection view.
 
 ## What static benchmarks still miss
 
