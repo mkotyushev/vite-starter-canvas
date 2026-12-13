@@ -32,6 +32,11 @@ import type {
 type TopTab = "ft-nemotron" | "opt-mistral";
 type FtSubTab = "overview" | "methodology" | "evals" | "experiments";
 
+const FT_BASE_SHA = "4a6c0a60420262c1da8de11b32277a0d1bc1581b";
+const FT_HEAD_SHA = "943504f9157f376791dcb129546466a79a31e52b";
+const OPT_BASE_SHA = "70cd62be9e925056afac9b8fa005bb72573079f8";
+const OPT_HEAD_SHA = "d66903209d0b75fa008aaadb3c0f1b29b0c3b99d";
+
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
@@ -151,7 +156,7 @@ function ResearchMonographPage() {
                   <a
                     href="https://x.com/mkotyushev"
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     className="underline decoration-border underline-offset-2 transition hover:text-bolt hover:decoration-bolt"
                   >
                     X
@@ -160,7 +165,7 @@ function ResearchMonographPage() {
                   <a
                     href="https://www.linkedin.com/in/mkotyushev"
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     className="underline decoration-border underline-offset-2 transition hover:text-bolt hover:decoration-bolt"
                   >
                     LinkedIn
@@ -222,54 +227,90 @@ function ResearchMonographPage() {
             </nav>
           </div>
 
-          {/* Quick Open-Source Artifact Links */}
-          <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 border-t border-border/70 pt-2.5 font-mono text-[11px] text-muted-foreground">
+          {/* Quick Open-Source Artifact Links (compact single row on desktop for zero track-switch shift) */}
+          <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1.5 border-t border-border/70 pt-2.5 font-mono text-[11px] text-muted-foreground">
             <a
-              href="https://github.com/mkotyushev/halo"
+              href={
+                topTab === "ft-nemotron"
+                  ? `https://github.com/mkotyushev/halo/tree/${FT_HEAD_SHA}`
+                  : `https://github.com/mkotyushev/halo/tree/${optMistral?.head_commit ?? OPT_HEAD_SHA}`
+              }
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="inline-flex items-center gap-1 transition hover:text-bolt"
             >
-              <GitBranch className="h-3 w-3" /> GitHub Fork (
-              {topTab === "ft-nemotron" ? "branch: ft-nemotron" : "branch: opt-mistral"})
+              <GitBranch className="h-3 w-3" /> Fork (
+              {topTab === "ft-nemotron"
+                ? `ft-nemotron @ ${FT_HEAD_SHA.slice(0, 8)}`
+                : `opt-mistral @ ${(optMistral?.head_commit ?? OPT_HEAD_SHA).slice(0, 8)}`}
+              )
               <ExternalLink className="h-2.5 w-2.5 opacity-60" />
             </a>
             {topTab === "ft-nemotron" ? (
               <>
+                <span className="inline-flex items-center gap-1">
+                  base{" "}
+                  <a
+                    href={`https://github.com/whitecircle/halo/tree/${FT_BASE_SHA}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline decoration-border underline-offset-2 transition hover:text-bolt hover:decoration-bolt"
+                  >
+                    {FT_BASE_SHA.slice(0, 8)}
+                  </a>
+                </span>
                 <a
                   href="https://huggingface.co/mkotyushev/nemotron-3.5-bolt-vl-e4b-halo-r2"
                   target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-1 hover:text-bolt"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 transition hover:text-bolt"
                 >
-                  HF Model: Bolt-VL-E4B-R2 <ExternalLink className="h-2.5 w-2.5 opacity-60" />
+                  Model: Bolt-VL-E4B-R2 <ExternalLink className="h-2.5 w-2.5 opacity-60" />
                 </a>
                 <a
                   href="https://huggingface.co/datasets/mkotyushev/halo-bolt-grounding-100k-v2-dual"
                   target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-1 hover:text-bolt"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 transition hover:text-bolt"
                 >
-                  HF Dataset: 109.2k Open Spatial <ExternalLink className="h-2.5 w-2.5 opacity-60" />
+                  Dataset: 109.2k Open Spatial <ExternalLink className="h-2.5 w-2.5 opacity-60" />
                 </a>
                 <a
                   href="https://huggingface.co/datasets/mkotyushev/rf-odv2-local"
                   target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-1 hover:text-bolt"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 transition hover:text-bolt"
                 >
-                  HF Eval: rf-odv2-local <ExternalLink className="h-2.5 w-2.5 opacity-60" />
+                  Eval: rf-odv2-local <ExternalLink className="h-2.5 w-2.5 opacity-60" />
                 </a>
               </>
             ) : (
-              <span className="text-cobalt">
-                base_commit: 70cd62be · Halo 1.3.0 · 0 reference kit files modified
+              <span className="inline-flex flex-wrap items-center gap-1.5 text-muted-foreground">
+                <span>base</span>
+                <a
+                  href={`https://github.com/whitecircle/halo/tree/${optMistral?.base_commit ?? OPT_BASE_SHA}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-cobalt underline decoration-cobalt/40 underline-offset-2 transition hover:text-bolt hover:decoration-bolt"
+                >
+                  {(optMistral?.base_commit ?? OPT_BASE_SHA).slice(0, 8)}
+                </a>
+                <span>→</span>
+                <a
+                  href={`https://github.com/mkotyushev/halo/tree/${optMistral?.head_commit ?? OPT_HEAD_SHA}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-cobalt underline decoration-cobalt/40 underline-offset-2 transition hover:text-bolt hover:decoration-bolt"
+                >
+                  {(optMistral?.head_commit ?? OPT_HEAD_SHA).slice(0, 8)}
+                </a>
+                <span>· Halo 1.3.0 · 0 reference kit files modified</span>
               </span>
             )}
             <a
               href="https://huggingface.co/datasets/mkotyushev/halo-competition-trajectories"
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="inline-flex items-center gap-1 transition hover:text-bolt"
             >
               Agent Trajectories <ExternalLink className="h-2.5 w-2.5 opacity-60" />

@@ -14,6 +14,7 @@ interface PlotSlot {
   tierGroup: "tier1" | "tier2" | "retention" | "summary";
   isAverage?: boolean;
   isGrandSummary?: boolean;
+  isSecondaryDiagnostic?: boolean;
   getValues: (m: ModelOverviewEntry) => { base: number | null; best: number | null };
 }
 
@@ -85,9 +86,21 @@ export function PerBenchmarkBarChart({ overview, onSelectTask }: PerBenchmarkBar
       },
       ...byTier("tier2").map((t) => makeTaskSlot(t, "tier2")),
       {
+        id: "rf_odv2_local_sahi",
+        taskId: "rf_odv2_local_sahi",
+        label: "RF-SAHI*",
+        fullLabel: "RF-ODv2 SAHI* (mAP@50, dynamic 3×3@560 tiling · excluded from averages)",
+        tierGroup: "tier2",
+        isSecondaryDiagnostic: true,
+        getValues: (m) => ({
+          base: m.sahi?.rf_odv2_base ?? null,
+          best: m.sahi?.rf_odv2_best ?? null,
+        }),
+      },
+      {
         id: "avg_tier2",
         label: "Tier-2 Avg",
-        fullLabel: "Tier-2 Fresh Spatial Average (3 tasks)",
+        fullLabel: "Tier-2 Fresh Spatial Average (3 core tasks; SAHI* excluded)",
         tierGroup: "tier2",
         isAverage: true,
         getValues: (m) => ({
@@ -110,7 +123,7 @@ export function PerBenchmarkBarChart({ overview, onSelectTask }: PerBenchmarkBar
       {
         id: "avg_all12",
         label: "All-12 Avg",
-        fullLabel: "All-12 Macro Average",
+        fullLabel: "All-12 Macro Average (SAHI* excluded)",
         tierGroup: "summary",
         isAverage: true,
         isGrandSummary: true,
@@ -122,7 +135,7 @@ export function PerBenchmarkBarChart({ overview, onSelectTask }: PerBenchmarkBar
     ];
   }, [models]);
 
-  const width = 1080;
+  const width = 1120;
   const height = 345;
   const pad = { top: 44, right: 16, bottom: 64, left: 42 };
   const plotW = width - pad.left - pad.right;
@@ -132,10 +145,10 @@ export function PerBenchmarkBarChart({ overview, onSelectTask }: PerBenchmarkBar
   const yTicks = [0, 20, 40, 60, 80, 100];
   const yScale = (v: number) => pad.top + plotH - (Math.max(0, Math.min(yMax, v)) / yMax) * plotH;
 
-  // Extra spacing after each tier-average separator so the 3 tiers + All-12 visually separate
-  const baseGap = 8;
+  // Extra spacing after each tier-average separator (indices: 5=T1 Avg, 10=T2 Avg, 15=Ret Avg)
+  const baseGap = 7;
   const tierBreakExtra = 14;
-  const breakAfterIdx = new Set([5, 9, 14]); // after Tier-1 Avg, Tier-2 Avg, Ret Avg
+  const breakAfterIdx = new Set([5, 10, 15]);
   const totalGaps = baseGap * (slots.length - 1) + breakAfterIdx.size * tierBreakExtra;
   const groupW = (plotW - totalGaps) / slots.length;
 
@@ -150,15 +163,15 @@ export function PerBenchmarkBarChart({ overview, onSelectTask }: PerBenchmarkBar
   }, [slots.length, groupW]);
 
   const nBars = models.length;
-  const barGap = 2.2;
-  const barW = Math.max(6, (groupW - 6 - barGap * (nBars - 1)) / Math.max(1, nBars));
+  const barGap = 2.0;
+  const barW = Math.max(5.5, (groupW - 5 - barGap * (nBars - 1)) / Math.max(1, nBars));
   const clusterW = nBars * barW + (nBars - 1) * barGap;
 
   const tierSpans = [
     { label: "Tier-1 Perception", start: 0, end: 5 },
-    { label: "Tier-2 Fresh Spatial", start: 6, end: 9 },
-    { label: "General Retention", start: 10, end: 14 },
-    { label: "Macro", start: 15, end: 15 },
+    { label: "Tier-2 Fresh Spatial (+ SAHI*)", start: 6, end: 10 },
+    { label: "General Retention", start: 11, end: 15 },
+    { label: "Macro", start: 16, end: 16 },
   ];
 
   return (
@@ -221,9 +234,9 @@ export function PerBenchmarkBarChart({ overview, onSelectTask }: PerBenchmarkBar
       <div className="relative mt-2 w-full overflow-x-auto">
         <svg
           viewBox={`0 0 ${width} ${height}`}
-          className="h-auto w-full min-w-[820px] select-none"
+          className="h-auto w-full min-w-[840px] select-none"
           role="img"
-          aria-label="Per-benchmark grouped bar chart showing baseline and recipe performance across 12 benchmarks and tier averages"
+          aria-label="Per-benchmark grouped bar chart showing baseline and recipe performance across 12 benchmarks, SAHI diagnostic, and tier averages"
           onMouseLeave={() => setHover(null)}
         >
           <defs>
@@ -238,6 +251,16 @@ export function PerBenchmarkBarChart({ overview, onSelectTask }: PerBenchmarkBar
               <line x1="0" y1="0" x2="0" y2="5" stroke="#16A34A" strokeWidth="1.9" strokeOpacity="0.74" />
             </pattern>
             <pattern
+              id="pb-gain-hatch-muted"
+              width="5"
+              height="5"
+              patternUnits="userSpaceOnUse"
+              patternTransform="rotate(42)"
+            >
+              <rect width="5" height="5" fill="#22C55E" fillOpacity="0.11" />
+              <line x1="0" y1="0" x2="0" y2="5" stroke="#16A34A" strokeWidth="1.6" strokeOpacity="0.42" />
+            </pattern>
+            <pattern
               id="pb-drop-hatch"
               width="5"
               height="5"
@@ -246,6 +269,16 @@ export function PerBenchmarkBarChart({ overview, onSelectTask }: PerBenchmarkBar
             >
               <rect width="5" height="5" fill="#EF4444" fillOpacity="0.18" />
               <line x1="0" y1="0" x2="0" y2="5" stroke="#DC2626" strokeWidth="1.6" strokeOpacity="0.74" />
+            </pattern>
+            <pattern
+              id="pb-drop-hatch-muted"
+              width="5"
+              height="5"
+              patternUnits="userSpaceOnUse"
+              patternTransform="rotate(-45)"
+            >
+              <rect width="5" height="5" fill="#EF4444" fillOpacity="0.1" />
+              <line x1="0" y1="0" x2="0" y2="5" stroke="#DC2626" strokeWidth="1.4" strokeOpacity="0.42" />
             </pattern>
           </defs>
 
@@ -276,7 +309,7 @@ export function PerBenchmarkBarChart({ overview, onSelectTask }: PerBenchmarkBar
             );
           })}
 
-          {/* Subtle archival tint behind per-tier averages & All-12 + dashed tier dividers */}
+          {/* Subtle archival tint behind per-tier averages & All-12 + dashed box behind RF-SAHI* */}
           {slots.map((slot, si) => {
             const left = slotLefts[si];
             return (
@@ -292,6 +325,20 @@ export function PerBenchmarkBarChart({ overview, onSelectTask }: PerBenchmarkBar
                     fillOpacity={slot.isGrandSummary ? "0.7" : "0.62"}
                   />
                 )}
+                {slot.isSecondaryDiagnostic && (
+                  <rect
+                    x={left - 2}
+                    y={pad.top - 4}
+                    width={groupW + 4}
+                    height={plotH + 4}
+                    rx="3"
+                    fill="#F4F2EC"
+                    fillOpacity="0.55"
+                    stroke="#C7C1B5"
+                    strokeWidth="0.9"
+                    strokeDasharray="3 2.5"
+                  />
+                )}
                 {breakAfterIdx.has(si) && (
                   <line
                     x1={left + groupW + (baseGap + tierBreakExtra) / 2}
@@ -299,8 +346,8 @@ export function PerBenchmarkBarChart({ overview, onSelectTask }: PerBenchmarkBar
                     x2={left + groupW + (baseGap + tierBreakExtra) / 2}
                     y2={pad.top + plotH + 12}
                     stroke="#3D3A34"
-                    strokeOpacity={si === 14 ? 0.34 : 0.22}
-                    strokeWidth={si === 14 ? 1.3 : 1}
+                    strokeOpacity={si === 15 ? 0.34 : 0.22}
+                    strokeWidth={si === 15 ? 1.3 : 1}
                     strokeDasharray="3 3"
                   />
                 )}
@@ -339,6 +386,7 @@ export function PerBenchmarkBarChart({ overview, onSelectTask }: PerBenchmarkBar
             const gLeft = slotLefts[si];
             const startX = gLeft + (groupW - clusterW) / 2;
             const yZero = yScale(0);
+            const muted = Boolean(slot.isSecondaryDiagnostic);
 
             return (
               <g
@@ -375,41 +423,43 @@ export function PerBenchmarkBarChart({ overview, onSelectTask }: PerBenchmarkBar
                         })
                       }
                     >
-                      {/* Solid portion */}
+                      {/* Solid portion (bleaker opacity for secondary SAHI* diagnostic) */}
                       <rect
                         x={x}
                         y={isDrop ? yBest : yBase}
                         width={barW}
                         height={Math.max(1, yZero - (isDrop ? yBest : yBase))}
                         fill={model.color}
-                        fillOpacity={model.role === "flagship" ? 0.94 : 0.84}
+                        fillOpacity={muted ? 0.44 : model.role === "flagship" ? 0.94 : 0.84}
                         rx="1"
                       />
 
-                      {/* Dashed hatched gain cap (uniform bright green across all models) */}
+                      {/* Dashed hatched gain cap (uniform bright green; bleaker for SAHI*) */}
                       {isGain && (
                         <rect
                           x={x + 0.5}
                           y={yBest}
                           width={Math.max(1, barW - 1)}
                           height={Math.max(1.5, yBase - yBest)}
-                          fill="url(#pb-gain-hatch)"
+                          fill={muted ? "url(#pb-gain-hatch-muted)" : "url(#pb-gain-hatch)"}
                           stroke="#16A34A"
+                          strokeOpacity={muted ? 0.52 : 1}
                           strokeWidth="1.2"
                           strokeDasharray="2.5 1.8"
                           rx="1"
                         />
                       )}
 
-                      {/* Honest crimson drop band (uniform red across all models) */}
+                      {/* Honest crimson drop band */}
                       {isDrop && (
                         <rect
                           x={x + 0.5}
                           y={yBase}
                           width={Math.max(1, barW - 1)}
                           height={Math.max(1.5, yBest - yBase)}
-                          fill="url(#pb-drop-hatch)"
+                          fill={muted ? "url(#pb-drop-hatch-muted)" : "url(#pb-drop-hatch)"}
                           stroke="#DC2626"
+                          strokeOpacity={muted ? 0.52 : 1}
                           strokeWidth="1.15"
                           strokeDasharray="2 1.6"
                           rx="1"
@@ -419,15 +469,17 @@ export function PerBenchmarkBarChart({ overview, onSelectTask }: PerBenchmarkBar
                   );
                 })}
 
-                {/* Rotated or centered X-tick label */}
+                {/* X-tick label */}
                 <text
                   x={gLeft + groupW / 2}
                   y={pad.top + plotH + 17}
                   textAnchor="middle"
-                  className={`font-mono text-[9.5px] ${
+                  className={`font-mono text-[9.2px] ${
                     slot.isAverage
                       ? "fill-foreground font-semibold"
-                      : "fill-muted-foreground font-normal"
+                      : slot.isSecondaryDiagnostic
+                        ? "fill-muted-foreground italic"
+                        : "fill-muted-foreground font-normal"
                   }`}
                 >
                   {slot.label}
@@ -439,9 +491,9 @@ export function PerBenchmarkBarChart({ overview, onSelectTask }: PerBenchmarkBar
 
         {hover && (
           <div
-            className="pointer-events-none absolute z-20 w-60 rounded border border-border bg-card/98 p-2.5 text-xs shadow-sm"
+            className="pointer-events-none absolute z-20 w-64 rounded border border-border bg-card/98 p-2.5 text-xs shadow-sm"
             style={{
-              left: `${Math.min(74, Math.max(2, (hover.x / width) * 100 - 11))}%`,
+              left: `${Math.min(72, Math.max(2, (hover.x / width) * 100 - 11))}%`,
               top: `${Math.max(2, (hover.y / height) * 100 - 4)}%`,
             }}
           >
@@ -488,11 +540,14 @@ export function PerBenchmarkBarChart({ overview, onSelectTask }: PerBenchmarkBar
         )}
       </div>
 
-      <p className="mt-1.5 text-[11px] text-muted-foreground">
+      <p className="mt-1.5 text-[11px] leading-relaxed text-muted-foreground">
         Hover any bar for exact Base → Recipe scores, or click any task column to jump directly to its item-level
         predictions in the Dataset Deep-Dive below.{" "}
-        <span className="font-medium text-foreground">* Qwen3.5-9B (gray)</span> ran Stage-2 Round-1 SMPO only
-        (no Stage-1 SFT).
+        <span className="font-mono font-medium text-foreground">* RF-ODv2 SAHI</span> (muted bars beside RF-ODv2)
+        runs inference-time dynamic tiled resolution (<span className="font-mono">3×3@560</span> crops + global
+        pass + WBF fusion, seed 42 on Nemotron-Bolt) and is a secondary diagnostic not scored in the Tier-2 or
+        All-12 averages. <span className="font-medium text-foreground">* Qwen3.5-9B (gray)</span> ran Stage-2
+        Round-1 SMPO only (no Stage-1 SFT).
       </p>
     </div>
   );

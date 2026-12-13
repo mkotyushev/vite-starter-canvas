@@ -2,10 +2,11 @@
   "schema": "halo.writeup.opt_mistral/1",
   "track": "opt-mistral",
   "partner_tracks": [
-    "modal"
+    "modal",
+    "lovable"
   ],
   "base_commit": "70cd62be9e925056afac9b8fa005bb72573079f8",
-  "head_commit": "d3ea656986efbc91edfd5b9596106d549e070d86",
+  "head_commit": "d66903209d0b75fa008aaadb3c0f1b29b0c3b99d",
   "headline_model": "mistralai/Ministral-3-8B-Instruct-2512-BF16",
   "title": "Fused Mistral3/Ministral3 FLCE, GQA/MLA RoPE & Triton AdamWBF16, NVLink/FP8 loading, and Arrow data bakes",
   "sft_1gpu_b200": {

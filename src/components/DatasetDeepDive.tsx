@@ -1,6 +1,7 @@
 import { Fragment, useEffect, useMemo, useState } from "react";
 import { ChevronLeft, ChevronRight, Eye, Search } from "lucide-react";
 import ftEvalsIntroMd from "../content/ft-evals-intro.md?raw";
+import ftEvalsDiscussionMd from "../content/ft-evals-discussion.md?raw";
 import { adaptTaskDeepDive } from "../lib/reportData";
 import { MarkdownBlock } from "./MarkdownBlock";
 import { PerBenchmarkBarChart } from "./PerBenchmarkBarChart";
@@ -417,24 +418,46 @@ function AlignedScoreCells({
   base,
   recipe,
   boldRow = false,
+  muted = false,
 }: {
   base: number | null | undefined;
   recipe: number | null | undefined;
   boldRow?: boolean;
+  muted?: boolean;
 }) {
   const delta = base != null && recipe != null ? recipe - base : null;
-  const deltaClass =
-    delta != null && delta > 0.05
+  const deltaClass = muted
+    ? delta != null && delta > 0.05
+      ? "text-bolt/70"
+      : delta != null && delta < -0.5
+        ? "text-destructive/70"
+        : "text-muted-foreground"
+    : delta != null && delta > 0.05
       ? "text-bolt"
       : delta != null && delta < -0.5
         ? "text-destructive"
         : "text-muted-foreground";
 
+  if (base == null && recipe == null) {
+    return (
+      <td
+        colSpan={4}
+        className="border-l border-border/60 py-1.5 text-center text-muted-foreground/60"
+      >
+        —
+      </td>
+    );
+  }
+
   return (
     <>
       <td
         className={`border-l border-border/60 py-1.5 pr-0.5 pl-2 text-right tabular-nums whitespace-nowrap ${
-          boldRow ? "font-medium text-foreground/80" : "text-muted-foreground"
+          boldRow
+            ? "font-medium text-foreground/80"
+            : muted
+              ? "text-muted-foreground/80"
+              : "text-muted-foreground"
         }`}
       >
         {base != null ? base.toFixed(2) : "—"}
@@ -442,7 +465,11 @@ function AlignedScoreCells({
       <td className="px-0.5 py-1.5 text-center text-muted-foreground/55 select-none">→</td>
       <td
         className={`px-0.5 py-1.5 text-right tabular-nums whitespace-nowrap ${
-          boldRow ? "font-bold text-foreground" : "font-normal text-foreground"
+          boldRow
+            ? "font-bold text-foreground"
+            : muted
+              ? "font-normal text-foreground/75"
+              : "font-normal text-foreground"
         }`}
       >
         {recipe != null ? recipe.toFixed(2) : "…"}
@@ -685,6 +712,34 @@ export function DatasetDeepDive({ overview }: DatasetDeepDiveProps) {
                       </tr>
                     ))}
 
+                    {/* Diagnostic dynamic-resolution SAHI* row beside RF-ODv2 (excluded from Tier-2 & All-12 averages) */}
+                    {tg.key === "tier2" && (
+                      <tr
+                        onClick={() => setSelectedTask("rf_odv2_local_sahi")}
+                        className={`cursor-pointer border-b border-dashed border-border/80 bg-paper-warm/35 transition hover:bg-paper-warm/75 ${
+                          selectedTask === "rf_odv2_local_sahi" ? "bg-paper-warm/80" : ""
+                        }`}
+                      >
+                        <td className="px-2.5 py-1.5 font-sans italic text-foreground/80">
+                          RF-ODv2 SAHI*{" "}
+                          <span className="font-mono text-[10px] not-italic text-muted-foreground">
+                            (mAP@50, 3×3@560)
+                          </span>
+                        </td>
+                        <td className="px-2 py-1.5 font-mono text-[10px] italic text-muted-foreground uppercase">
+                          SAHI*
+                        </td>
+                        {primaryModels.map((m) => (
+                          <AlignedScoreCells
+                            key={`rf-sahi-${m.key}`}
+                            base={m.sahi?.rf_odv2_base ?? null}
+                            recipe={m.sahi?.rf_odv2_best ?? null}
+                            muted
+                          />
+                        ))}
+                      </tr>
+                    )}
+
                     {/* Per-tier average row matching Overview numbers */}
                     <tr className="border-t border-border bg-paper-warm/65">
                       <td className="px-2.5 py-1.5 font-sans text-[11.5px] font-semibold text-foreground">
@@ -729,14 +784,26 @@ export function DatasetDeepDive({ overview }: DatasetDeepDiveProps) {
             </tbody>
           </table>
         </div>
-        <p className="mt-2.5 text-[11px] text-muted-foreground">
+        <p className="mt-2.5 text-[11px] leading-relaxed text-muted-foreground">
           Click any benchmark row above to load its item-level predictions in the Dataset Deep-Dive inspector below.{" "}
+          <span className="font-mono font-medium text-foreground">* RF-ODv2 SAHI</span> uses inference-time dynamic
+          tiled resolution (<span className="font-mono">3×3@560</span> crops + global pass + WBF fusion, seed 42 on
+          Nemotron-Bolt; <span className="font-mono">38.45%</span> in NoThink) and is a secondary diagnostic not
+          scored in the Tier-2 or All-12 averages.{" "}
           <span className="font-medium text-foreground">* Qwen3.5-9B</span> ran Stage-2 Round-1 SMPO only (no
           Stage-1 SFT).
         </p>
 
         {/* Per-Benchmark Grouped Bar Plot inside the same Table 1 element */}
         <PerBenchmarkBarChart overview={overview} onSelectTask={jumpToTaskInDeepDive} />
+
+        {/* Concise 4-point results discussion directly below Figure 1B */}
+        <div className="mt-5 border-t border-border/80 pt-4">
+          <MarkdownBlock
+            content={ftEvalsDiscussionMd}
+            className="!text-[0.88rem] [&_h3]:!mt-0 [&_h3]:!mb-2 [&_ul]:!mb-0"
+          />
+        </div>
       </section>
 
       {/* Section 2: Simplified Dataset Deep-Dive Browser (Base vs Recipe, Mode: All items default) */}
@@ -948,6 +1015,42 @@ export function DatasetDeepDive({ overview }: DatasetDeepDiveProps) {
                   />
                 ))}
               </div>
+
+              {/* Bottom pagination bar mirroring top selector */}
+              {filteredItems.length > 0 && (
+                <div className="mt-4 flex items-center justify-between border-t border-border/70 pt-3 font-mono text-[11px] text-muted-foreground">
+                  <span>
+                    Showing {pagedItems.length} of {filteredItems.length} items (total {taskData.items.length})
+                  </span>
+                  <div className="flex items-center gap-1.5">
+                    <button
+                      type="button"
+                      disabled={page === 0}
+                      onClick={() => {
+                        setPage((p) => Math.max(0, p - 1));
+                        document.getElementById("dataset-deep-dive")?.scrollIntoView({ behavior: "smooth", block: "start" });
+                      }}
+                      className="inline-flex items-center rounded border border-border px-2 py-0.5 text-foreground disabled:opacity-40"
+                    >
+                      <ChevronLeft className="h-3.5 w-3.5" />
+                    </button>
+                    <span>
+                      Page {page + 1} / {totalPages}
+                    </span>
+                    <button
+                      type="button"
+                      disabled={page + 1 >= totalPages}
+                      onClick={() => {
+                        setPage((p) => Math.min(totalPages - 1, p + 1));
+                        document.getElementById("dataset-deep-dive")?.scrollIntoView({ behavior: "smooth", block: "start" });
+                      }}
+                      className="inline-flex items-center rounded border border-border px-2 py-0.5 text-foreground disabled:opacity-40"
+                    >
+                      <ChevronRight className="h-3.5 w-3.5" />
+                    </button>
+                  </div>
+                </div>
+              )}
             </>
           )}
         </div>

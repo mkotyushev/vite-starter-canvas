@@ -123,10 +123,10 @@ export function adaptOverview(raw: any): OverviewBundle {
       best: readTier(boltBestThink),
       tasks: readTasks(taskOrder, taskCatalog, boltBaseThink, boltBestThink),
       sahi: {
-        rf_odv2_base: pct(boltBaseThink?.tasks?.rf_odv2_local_sahi?.mean) ?? 5.84,
-        rf_odv2_best: pct(boltBestThink?.tasks?.rf_odv2_local_sahi?.mean) ?? 37.87,
-        coco_base: pct(boltBaseThink?.tasks?.coco_det_sahi?.mean) ?? 35.72,
-        coco_best: pct(boltBestThink?.tasks?.coco_det_sahi?.mean) ?? 53.38,
+        rf_odv2_base: pct(boltBaseThink?.sahi?.rf_odv2_local_sahi?.mean ?? boltBaseThink?.tasks?.rf_odv2_local_sahi?.mean) ?? 5.84,
+        rf_odv2_best: pct(boltBestThink?.sahi?.rf_odv2_local_sahi?.mean ?? boltBestThink?.tasks?.rf_odv2_local_sahi?.mean) ?? 37.87,
+        coco_base: pct(boltBaseThink?.sahi?.coco_det_sahi?.mean ?? boltBaseThink?.tasks?.coco_det_sahi?.mean) ?? 35.72,
+        coco_best: pct(boltBestThink?.sahi?.coco_det_sahi?.mean ?? boltBestThink?.tasks?.coco_det_sahi?.mean) ?? 53.38,
       },
       note: boltMeta.recipe_summary,
     },
@@ -626,7 +626,7 @@ export function adaptOptMistral(raw: any): OptMistralBundle {
 
   return {
     base_commit: raw?.base_commit ?? "70cd62be9e925056afac9b8fa005bb72573079f8",
-    head_commit: raw?.head_commit ?? "d3ea6569",
+    head_commit: raw?.head_commit ?? "d66903209d0b75fa008aaadb3c0f1b29b0c3b99d",
     diff_stats: {
       halo_files: Number(dl.halo_core_files ?? 33),
       halo_added: Number(dl.halo_core_insertions ?? 5357),

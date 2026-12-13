@@ -69,20 +69,20 @@ export function TierBarChart({ data, onJumpToPerBenchmark }: TierBarChartProps) 
 
   return (
     <figure className="rounded-md border border-border bg-card p-5">
-      <div className="flex flex-col gap-3 border-b border-border/80 pb-3.5 sm:flex-row sm:items-end sm:justify-between">
-        <div>
+      <div className="flex flex-col gap-3 border-b border-border/80 pb-3.5 md:flex-row md:items-center md:justify-between md:gap-4">
+        <div className="min-w-0 flex-1">
           <div className="flex items-center gap-2 font-mono text-[11px] tracking-wider text-muted-foreground uppercase">
             <span>Figure 1</span>
             <span>·</span>
             <span>Eval v3 Native Resolution</span>
           </div>
-          <h2 className="mt-0.5 font-serif text-xl font-medium text-foreground">
+          <h2 className="mt-0.5 font-serif text-lg font-medium leading-snug text-foreground sm:text-[1.18rem]">
             {viewMode === "universal"
-              ? "Dense vision gains across 3 VLM architectures without sacrificing general capabilities"
-              : "Nemotron-3.5-Bolt-E4B dual-mode unlock: Think=medium & fast NoThink"}
+              ? "Dense vision gains across 3 VLM families with preserved general skills"
+              : "Nemotron-3.5-Bolt-E4B dual-mode unlock: Think=med & fast NoThink"}
           </h2>
           <p className="mt-1 text-xs text-muted-foreground">
-            Solid bars show base checkpoints; hatched dashed caps show the open-data SFT + 2-round VLM-SMPO lift.
+            Solid bars show base checkpoints; hatched green/red caps show the open-data SFT + 2-round VLM-SMPO change.
           </p>
         </div>
 
@@ -123,9 +123,9 @@ export function TierBarChart({ data, onJumpToPerBenchmark }: TierBarChartProps) 
         </div>
       </div>
 
-      {/* Minimal editorial legend */}
-      <div className="mt-3 flex flex-wrap items-center justify-between gap-x-5 gap-y-2 text-xs">
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
+      {/* Minimal editorial legend (2 fixed lines so 4-Model <-> Bolt Dual-Mode never shifts vertically) */}
+      <div className="mt-3 space-y-1.5 text-xs">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
           {visibleModels.map((m) => (
             <div key={m.key} className="flex items-center gap-1.5">
               <span

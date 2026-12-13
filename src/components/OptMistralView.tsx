@@ -72,8 +72,26 @@ export function OptMistralView({ markdown, data }: OptMistralViewProps) {
       {/* Stage-by-Stage Breakdown Visual */}
       <section className="rounded-md border border-border bg-card p-5">
         <div className="border-b border-border/80 pb-3">
-          <div className="font-mono text-[11px] tracking-wider text-muted-foreground uppercase">
-            Figure 1 · Pipeline Stage Speedups (vs base {data.base_commit.slice(0, 8)})
+          <div className="flex flex-wrap items-center gap-1.5 font-mono text-[11px] tracking-wider text-muted-foreground uppercase">
+            <span>Figure 1 · Pipeline Stage Speedups (</span>
+            <a
+              href={`https://github.com/whitecircle/halo/tree/${data.base_commit}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="normal-case text-cobalt underline decoration-cobalt/40 underline-offset-2 transition hover:text-bolt hover:decoration-bolt"
+            >
+              base {data.base_commit.slice(0, 8)}
+            </a>
+            <span>→</span>
+            <a
+              href={`https://github.com/mkotyushev/halo/tree/${data.head_commit}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="normal-case text-cobalt underline decoration-cobalt/40 underline-offset-2 transition hover:text-bolt hover:decoration-bolt"
+            >
+              head {data.head_commit.slice(0, 8)}
+            </a>
+            <span>)</span>
           </div>
           <h2 className="mt-0.5 font-serif text-xl font-medium text-foreground">
             End-to-end acceleration across every Halo training stage
@@ -84,16 +102,16 @@ export function OptMistralView({ markdown, data }: OptMistralViewProps) {
           {data.stages.map((stage) => {
             const pct = Math.max(10, (stage.speedup / maxStageSpeedup) * 100);
             return (
-              <div key={stage.id} className="grid items-center gap-2 sm:grid-cols-12">
-                <div className="sm:col-span-4">
-                  <div className="flex items-center gap-2">
-                    <span className="rounded border border-border bg-paper-warm px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground uppercase">
+              <div key={stage.id} className="grid items-center gap-3 sm:grid-cols-12">
+                <div className="text-left sm:col-span-4">
+                  <div className="text-sm font-semibold text-foreground">{stage.title}</div>
+                  <div className="mt-0.5 flex flex-wrap items-center gap-1.5 font-mono text-[10.5px] text-muted-foreground">
+                    <span className="rounded border border-border bg-paper-warm px-1.5 py-0.25 text-[9.5px] uppercase">
                       {stage.category}
                     </span>
-                    <span className="text-sm font-semibold text-foreground">{stage.title}</span>
-                  </div>
-                  <div className="mt-0.5 font-mono text-[11px] text-muted-foreground">
-                    {stage.hardware} · {stage.workload}
+                    <span>
+                      {stage.hardware} · {stage.workload}
+                    </span>
                   </div>
                 </div>
 
@@ -108,7 +126,7 @@ export function OptMistralView({ markdown, data }: OptMistralViewProps) {
                   </div>
                 </div>
 
-                <div className="sm:col-span-3 sm:text-right">
+                <div className="text-left sm:col-span-3">
                   <div className="font-mono text-xs font-medium text-foreground">
                     {stage.baseline_str} → {stage.head_str}
                   </div>
@@ -125,7 +143,7 @@ export function OptMistralView({ markdown, data }: OptMistralViewProps) {
         <div className="flex flex-wrap items-end justify-between gap-2 border-b border-border/80 pb-3">
           <div>
             <div className="font-mono text-[11px] tracking-wider text-muted-foreground uppercase">
-              Table 1 · 12-Point SFT Sweep (`ministral-3-8b-sft-full-1gpu`, 1x B200, 3 repeats)
+              Table 1 · 12-Point SFT Sweep (ministral-3-8b-sft-full-1gpu, 1x B200, 3 repeats)
             </div>
             <h2 className="mt-0.5 font-serif text-xl font-medium text-foreground">
               Throughput and peak memory across 1k to 32k contexts
