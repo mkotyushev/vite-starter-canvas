@@ -37,7 +37,7 @@ type FtSubTab = "overview" | "methodology" | "evals" | "experiments";
 const FT_BASE_SHA = "4a6c0a60420262c1da8de11b32277a0d1bc1581b";
 const FT_HEAD_SHA = "8bda518b0e52591177f9312cc6c7469355df4e27";
 const OPT_BASE_SHA = "70cd62be9e925056afac9b8fa005bb72573079f8";
-const OPT_HEAD_SHA = "f18e9b3ffc6e1d06da2ebe43eea0ee86e61138eb";
+const OPT_HEAD_SHA = "118041d934753ff775fc3a6d1dfc7867703d1a2f";
 
 export const Route = createFileRoute("/")({
   head: () => ({

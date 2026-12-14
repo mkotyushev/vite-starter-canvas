@@ -629,7 +629,7 @@ export function adaptOptMistral(raw: any): OptMistralBundle {
 
   return {
     base_commit: raw?.base_commit ?? "70cd62be9e925056afac9b8fa005bb72573079f8",
-    head_commit: raw?.head_commit ?? "f18e9b3ffc6e1d06da2ebe43eea0ee86e61138eb",
+    head_commit: raw?.head_commit ?? "118041d934753ff775fc3a6d1dfc7867703d1a2f",
     diff_stats: {
       halo_files: Number(dl.halo_core_files ?? 33),
       halo_added: Number(dl.halo_core_insertions ?? 5357),
